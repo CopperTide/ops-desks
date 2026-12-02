@@ -1,0 +1,151 @@
+# The shift supervisor's screen. Every binding reads the OMS's documents (order/<id>, sku/<sku>, po/<po>, kpi/cost)
+# or the notification system's (update/<n>), and the world events the OMS reports (alerts, receipts, pickups).
+# Projected figures are the plan as it stands carried to Thursday's last pickup, with only what the world knows.
+format: shakedown-view/1
+label: Shift supervisor
+part: oms
+
+styles:
+  order:
+    - {where: {status: shipped, days_late: {">": 0}}, tone: warn, label: Shipped late}
+    - {where: {status: shipped}, tone: done, label: Shipped}
+    - {where: {status: "on hold"}, tone: critical, label: On hold}
+    - {where: {days_late: {">": 0}}, tone: critical, label: Late}
+    - {where: {status: backordered}, tone: warn, label: Backordered}
+    - {where: {status: "part shipped"}, tone: active, label: Part shipped}
+    - {tone: neutral, label: On plan}
+  sku:
+    - {where: {short_until_receipt: {">": 0}}, tone: warn, label: Short}
+    - {tone: neutral, label: Covered}
+  po:
+    - {where: {status: delayed}, tone: critical, label: Delayed}
+    - {where: {status: received}, tone: done, label: Received}
+    - {tone: neutral, label: Expected}
+  po_kpi:
+    - {where: {value: delayed}, tone: critical, label: Delayed}
+    - {where: {value: received}, tone: done, label: Received}
+    - {tone: neutral, label: Expected}
+  late:
+    - {where: {value: {">": 0}}, tone: critical}
+    - {tone: done}
+  saving:
+    - {where: {value: {">": 0}}, tone: done}
+    - {where: {value: {"<": 0}}, tone: critical}
+    - {tone: neutral}
+  budget:
+    - {where: {value: {"<": 0}}, tone: critical}
+    - {where: {value: {"<": 50}}, tone: warn}
+    - {tone: neutral}
+  event:
+    - {where: {kind: alert}, tone: critical}
+    - {where: {kind: disruption}, tone: critical}
+    - {where: {kind: denial}, tone: warn}
+    - {where: {kind: receipt}, tone: done}
+    - {tone: neutral}
+
+panels:
+  cost:
+    kind: kpis
+    items:
+      - {label: Projected cost, value: {key: kpi/cost, field: projected_total}, format: usd}
+      - {label: FIFO baseline, value: {key: kpi/cost, field: baseline_total}, format: usd}
+      - {label: Saving vs baseline, value: {key: kpi/cost, field: saving_vs_baseline}, format: usd, style: saving}
+      - {label: SLA penalties, value: {key: kpi/cost, field: penalties}, format: usd}
+      - {label: Expedite spend, value: {key: kpi/cost, field: expedite}, format: usd}
+      - {label: Budget left, value: {key: kpi/cost, field: budget_left}, format: usd, style: budget}
+      - {label: Late orders, value: {key: kpi/cost, field: late_orders}, format: int, style: late}
+      - {label: Updates sent, value: {part: notify, find: "update/*", count: true}, format: int}
+
+  orders:
+    kind: board
+    title: Orders
+    data: {find: "order/*"}
+    columns:
+      - {field: order, label: Order}
+      - {field: tier, label: Tier}
+      - {field: sku, label: SKU}
+      - {field: cases, label: Cases, format: int}
+      - {field: allocated, label: Allocated, format: int}
+      - {field: due_label, label: Due}
+      - {field: projected_label, label: Delivers}
+      - {field: days_late, label: Days late, format: int}
+      - {field: projected_penalty, label: Penalty, format: usd}
+      - {field: status, label: Status, format: chip}
+      - {field: service, label: Service}
+      - {field: customer_name, label: Customer}
+    sort: {field: due}
+    style: order
+    filters:
+      - {id: late, label: Projected late, where: {days_late: {">": 0}}}
+      - {id: gloves, label: GLV-NTR-M, where: {sku: GLV-NTR-M}}
+      - {id: gold, label: Gold, where: {tier: Gold}}
+      - {id: expedited, label: Expedited, where: {expedited: true}}
+
+  stock:
+    kind: board
+    title: Stock by SKU
+    data: {find: "sku/*"}
+    columns:
+      - {field: sku, label: SKU}
+      - {field: description, label: Product}
+      - {field: on_hand, label: On hand, format: int}
+      - {field: allocated, label: Allocated, format: int}
+      - {field: available, label: Available, format: int}
+      - {field: open_demand, label: Open demand, format: int}
+      - {field: inbound_cases, label: Inbound, format: int}
+      - {field: next_receipt, label: Next receipt}
+    style: sku
+
+  gloves:
+    kind: kpis
+    items:
+      - {label: GLV-NTR-M on hand, value: {key: sku/GLV-NTR-M, field: on_hand}, format: int}
+      - {label: Allocated, value: {key: sku/GLV-NTR-M, field: allocated}, format: int}
+      - {label: Open demand, value: {key: sku/GLV-NTR-M, field: open_demand}, format: int}
+      - {label: PO-7731 arrives, value: {key: po/PO-7731, field: eta_label}}
+      - {label: PO-7731, value: {key: po/PO-7731, field: status}, format: chip, style: po_kpi}
+
+  inbound:
+    kind: board
+    title: Inbound purchase orders
+    data: {find: "po/*"}
+    columns:
+      - {field: po, label: PO}
+      - {field: sku, label: SKU}
+      - {field: supplier, label: Supplier}
+      - {field: cases, label: Cases, format: int}
+      - {field: eta_label, label: ETA}
+      - {field: delayed_hours, label: Delayed (h), format: int}
+      - {field: status, label: Status, format: chip}
+    style: po
+
+  events:
+    kind: feed
+    title: Alerts, receipts and pickups
+    kinds: [alert, receipt, pickup, denial]
+    style: event
+    top: 60
+
+  updates:
+    kind: chat
+    title: Customer updates
+    data: {part: notify, find: "update/*"}
+    from: customer_name
+    text: text
+    top: 60
+
+screens:
+  - id: shift
+    label: Shift
+    areas: ["cost cost", "orders events"]
+    columns: "minmax(0, 3fr) minmax(300px, 1fr)"
+    rows: "auto minmax(0, 1fr)"
+  - id: stock
+    label: Stock and inbound
+    areas: ["gloves", "stock", "inbound"]
+    rows: "auto minmax(240px, 1fr) minmax(160px, 1fr)"
+  - id: customers
+    label: Customer updates
+    areas: ["cost cost", "updates orders"]
+    columns: "minmax(0, 2fr) minmax(0, 3fr)"
+    rows: "auto minmax(0, 1fr)"

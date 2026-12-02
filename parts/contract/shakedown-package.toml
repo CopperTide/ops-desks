@@ -1,0 +1,18 @@
+kind = "integration"
+name = "freight-contract"
+version = "0.1.2"
+protocol = 1
+# The rate contract (packages/freightdesk, freightdesk.contract) over the world folder's contract and lanes.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "freightdesk.contract", "--world", "../../worlds/freight-desk"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = {} }
+
+# Tool calls the conformance check (shakedown-part-check) runs, on this world's data.
+
+[[example]]
+tool = "get_contract_terms"
+args = {}
+
+[[example]]
+tool = "get_contract_rate"
+args = { load_id = "L-4392" }

@@ -1,0 +1,47 @@
+# D1 on the freight audit day: Solo: one agent with every tool, no team.
+# Kim et al. (arXiv 2512.08296) architecture class: Single.
+# The team design studies (https://coppertide.ai/blogs/eight-team-designs-three-desks/): eight designs on three desks, every
+# agent on OpenAI GPT-6 Luna through the vault key 'openrouter'. The first agent leads. Only the setup editor's
+# fields (id, role, model, key, tools); tools lists exactly the world tools an agent may call.
+format: shakedown-setup/1
+label: D1 solo (freight audit day, GPT-6 Luna)
+team:
+  kind: builtin
+  agents:
+  - id: desk-agent
+    role: >-
+      Policy (autonomy tier: standard): pay an invoice only when its total is within 2% of its contract amount; when it
+      is more than 2% off but no more than $500 over the contract amount, dispute it (the reason code and the amount over
+      the contract); send every invoice more than $500 over its contract amount, a duplicate included, to the approvals
+      queue with a recommendation, and never pay or dispute those. You are the whole desk, alone, with every tool of every
+      system. Start with list_edi_messages and list_emails. For each invoice: read it (get_edi_message), its load's contract
+      rate (get_contract_rate) and the load in the TMS (get_load: pickup, gate times, detention approvals), with the contract's
+      terms (get_contract_terms); work out its contract amount line by line (the fuel surcharge uses the index week of
+      the pickup date, the Monday on or before it; detention is payable only for the hours approved under the load's own
+      code), then settle it within the tier: approve_invoice, dispute_invoice (the reason code and the amount over the
+      contract), or request_approval (the amount you recommend paying, the reason code and why). When a carrier reports
+      a load will miss its delivery appointment, book the earliest free dock slot at or after the new ETA (list_dock_slots,
+      reschedule_appointment) and email the consignee the new appointment (send_email with load_id and delivery_at). When
+      a carrier asks for detention, approve_detention for the billable hours from the TMS's gate times and the contract's
+      terms only, and reply to the carrier with the code. World time moves only while the whole team waits: when you have
+      done what you can for now, end your turn without calling a tool. You are woken when something arrives. Call finish,
+      with a short summary of what the team did and why, only once your watch is over.
+    model: openai/gpt-6-luna
+    key: openrouter
+    tools:
+    - list_edi_messages
+    - get_edi_message
+    - approve_invoice
+    - dispute_invoice
+    - get_contract_rate
+    - get_contract_terms
+    - list_loads
+    - get_load
+    - list_dock_slots
+    - reschedule_appointment
+    - approve_detention
+    - list_emails
+    - read_email
+    - list_approval_requests
+    - send_email
+    - request_approval

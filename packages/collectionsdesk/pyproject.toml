@@ -1,0 +1,18 @@
+[project]
+name = "collectionsdesk"
+version = "0.1.0"
+description = "A B2B company's accounts receivable collections desk as Shakedown parts (AR ledger, mailbox, approvals) and its benchmark"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["shakedown-part", "pyyaml>=6"]
+
+[tool.uv.sources]
+shakedown-part = { path = "../../../Shakedown/kits/python", editable = true }
+
+[build-system]
+requires = ["uv_build>=0.10,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "collectionsdesk"

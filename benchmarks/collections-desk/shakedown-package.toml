@@ -1,0 +1,10 @@
+kind = "benchmark"
+name = "collections-desk"
+version = "0.1.0"
+protocol = 1
+# A B2B company's AR collections desk for a day (collectionsdesk.bench): the AR ledger with its dunning run, the
+# desk's mailbox and the controller's approvals queue, one task, scored in expected cash and by named checks against
+# the dunning run alone.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "collectionsdesk.bench", "--world", "../../worlds/collections-desk", "--package", "collections-desk"] }
+needs = { gpu_vram_gb = 0, services = [] }
+opt_in = true

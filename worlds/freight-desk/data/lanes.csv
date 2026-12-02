@@ -1,0 +1,9 @@
+lane,carrier,origin,destination,miles,linehaul
+KC-IND,KSLQ,"Kansas City, MO","Indianapolis, IN",485,1540.00
+KC-NSH,TMKQ,"Kansas City, MO","Nashville, TN",555,1720.00
+KC-DAL,IBGQ,"Kansas City, MO","Dallas, TX",505,1610.00
+KC-COL,KSLQ,"Kansas City, MO","Columbus, OH",657,1980.00
+KC-DEN,IBGQ,"Kansas City, MO","Denver, CO",605,1890.00
+KC-ATL,TMKQ,"Kansas City, MO","Atlanta, GA",805,2410.00
+KC-MSP,KSLQ,"Kansas City, MO","Minneapolis, MN",440,1450.00
+KC-CHI,TMKQ,"Kansas City, MO","Chicago, IL",510,1620.00

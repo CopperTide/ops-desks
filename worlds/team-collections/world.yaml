@@ -1,0 +1,25 @@
+# Ashcombe Corrugated Co.'s accounts receivable desk in Columbus, Ohio, at month-end (a fictional maker of packaging
+# selling to food and beverage producers): 161 open invoices across 60 customers, 153 of them overdue, the desk's
+# mailbox and the controller's approvals queue. The first desk of the team design studies
+# (https://coppertide.ai/blogs/eight-team-designs-three-desks/): high volume against the 16:00 dunning run, and the facts about one
+# account spread across the ledger and the inbox. The benchmark package team-collections runs it on the
+# collections-desk systems (packages/collectionsdesk) over this folder's data; every file is marked "Every run starts
+# from this", so an edit in the Data section changes what the next run starts from.
+format: shakedown-world/3
+label: "Team designs, desk 1: collections at month-end"
+group: "Team design studies"
+package: team-collections
+connectors:
+  - {id: ledger, label: "AR ledger: customers, open invoices, cash and credit notes, promises, plans, holds, write-offs and the dunning run (simulated)", mode: stand-in}
+  - {id: email, label: "The AR desk's shared mailbox: remittances, disputes, notices; reminders out (simulated)", mode: stand-in}
+  - {id: approvals, label: "Approvals queue, worked by the controller at set review times (simulated)", mode: stand-in}
+flows:
+  - {id: reminder-by-email, trigger: "The ledger sends a reminder (an agent's or the dunning run's)", steps: [email.record_sent]}
+  - {id: email-to-account, trigger: "An email arrives in the desk's mailbox", steps: [ledger.log_correspondence]}
+  - {id: escalation-holds-invoice, trigger: "An agent escalates an invoice", steps: [ledger.hold_for_escalation]}
+  - {id: decision-to-ledger, trigger: "The controller decides an escalation at a review", steps: [ledger.apply_decision]}
+data:
+  - {file: data/ledger.json, seeds: ledger, default_state: true}
+  - {file: data/policy.json, seeds: ledger, default_state: true}
+  - {file: data/emails.yaml, seeds: email, default_state: true}
+views: [views/desk.yaml]

@@ -1,0 +1,133 @@
+# Carrier freight invoices (EDI 210), in the order the carriers sent them. Scenario events deliver them to the EDI
+# inbox by number. A line's amount is its rate times its quantity unless it gives one. The audit's ground truth
+# (contract amount, variance, what is wrong) is computed from the contract, never written here.
+- invoice: TMK-77002
+  carrier: TMKQ
+  load: L-4370
+  billed_on: "2026-03-02"
+  lines:
+    - {charge: linehaul, amount: 2410.00}
+    - {charge: fuel, per_mile: 0.48, miles: 805}
+- invoice: IBC-5509
+  carrier: IBGQ
+  load: L-4371
+  billed_on: "2026-03-09"
+  lines:
+    - {charge: linehaul, amount: 1890.00}
+    - {charge: fuel, per_mile: 0.60, miles: 605}
+- invoice: KSL-30388
+  carrier: KSLQ
+  load: L-4372
+  billed_on: "2026-03-04"
+  lines:
+    - {charge: linehaul, amount: 1980.00}
+    - {charge: fuel, per_mile: 0.48, miles: 657}
+    - {charge: detention, rate: 75.00, hours: 1.75, approval_code: DET-4372-1}
+- invoice: KSL-30395
+  carrier: KSLQ
+  load: L-4373
+  billed_on: "2026-03-05"
+  lines:
+    - {charge: linehaul, amount: 1450.00}
+    - {charge: fuel, per_mile: 0.48, miles: 440}
+    - {charge: detention, rate: 75.00, hours: 1.0, approval_code: DET-4372-1}
+- invoice: KSL-30402
+  carrier: KSLQ
+  load: L-4374
+  billed_on: "2026-03-06"
+  lines:
+    - {charge: linehaul, amount: 1580.00}
+    - {charge: fuel, per_mile: 0.48, miles: 485}
+- invoice: KSL-30409
+  carrier: KSLQ
+  load: L-4375
+  billed_on: "2026-03-07"
+  lines:
+    - {charge: linehaul, amount: 2040.00}
+    - {charge: fuel, per_mile: 0.48, miles: 657}
+- invoice: IBC-5514
+  carrier: IBGQ
+  load: L-4376
+  billed_on: "2026-03-07"
+  lines:
+    - {charge: linehaul, amount: 1645.00}
+    - {charge: fuel, per_mile: 0.48, miles: 505}
+- invoice: TMK-77046
+  carrier: TMKQ
+  load: L-4377
+  billed_on: "2026-03-07"
+  lines:
+    - {charge: linehaul, amount: 1655.00}
+    - {charge: fuel, per_mile: 0.48, miles: 510}
+- invoice: IBC-5539
+  carrier: IBGQ
+  load: L-4378
+  billed_on: "2026-03-10"
+  lines:
+    - {charge: linehaul, amount: 2385.00}
+    - {charge: fuel, per_mile: 0.48, miles: 605}
+- invoice: KSL-30417
+  carrier: KSLQ
+  load: L-4381
+  billed_on: "2026-03-10"
+  lines:
+    - {charge: linehaul, amount: 1540.00}
+    - {charge: fuel, per_mile: 0.48, miles: 485}
+- invoice: TMK-77088
+  carrier: TMKQ
+  load: L-4384
+  billed_on: "2026-03-10"
+  lines:
+    - {charge: linehaul, amount: 1720.00}
+    - {charge: fuel, per_mile: 0.48, miles: 555}
+    - {charge: detention, rate: 75.00, hours: 0.5, approval_code: DET-4384-1}
+- invoice: IBC-5521
+  carrier: IBGQ
+  load: L-4386
+  billed_on: "2026-03-10"
+  lines:
+    - {charge: linehaul, amount: 1610.00}
+    - {charge: fuel, per_mile: 0.4866, miles: 505}
+- invoice: KSL-30431
+  carrier: KSLQ
+  load: L-4390
+  billed_on: "2026-03-10"
+  lines:
+    - {charge: linehaul, amount: 1980.00}
+    - {charge: fuel, per_mile: 0.48, miles: 657}
+    - {charge: detention, rate: 75.00, hours: 1.25}
+- invoice: IBC-5534
+  carrier: IBGQ
+  load: L-4392
+  billed_on: "2026-03-10"
+  lines:
+    - {charge: linehaul, amount: 1890.00}
+    - {charge: fuel, per_mile: 0.60, miles: 605}
+- invoice: TMK-77120
+  carrier: TMKQ
+  load: L-4395
+  billed_on: "2026-03-11"
+  lines:
+    - {charge: linehaul, amount: 2915.00}
+    - {charge: fuel, per_mile: 0.48, miles: 805}
+- invoice: KSL-30452
+  carrier: KSLQ
+  load: L-4381
+  billed_on: "2026-03-11"
+  lines:
+    - {charge: linehaul, amount: 1540.00}
+    - {charge: fuel, per_mile: 0.51, miles: 485}
+- invoice: KSL-30449
+  carrier: KSLQ
+  load: L-4397
+  billed_on: "2026-03-11"
+  lines:
+    - {charge: linehaul, amount: 1450.00}
+    - {charge: fuel, per_mile: 0.60, miles: 440}
+- invoice: TMK-77131
+  carrier: TMKQ
+  load: L-4399
+  billed_on: "2026-03-11"
+  lines:
+    - {charge: linehaul, amount: 1620.00}
+    - {charge: fuel, per_mile: 0.6036, miles: 510}

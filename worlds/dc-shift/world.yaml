@@ -1,0 +1,19 @@
+# Larkspur Supply Co.'s Joliet distribution center over three days (a fictional distributor of lab and safety
+# supplies): 36 open orders, five SKUs, two inbound purchase orders, three carrier services and customers on Gold,
+# Silver and Standard contracts. The benchmark package ops-dc-shift runs it: the order management system and
+# customer notifications (packages/fulfillment) over this folder's data.
+format: shakedown-world/3
+label: "Start here: fulfillment operations, one DC over three days"
+group: "Start here: operations"
+package: ops-dc-shift
+connectors:
+  - {id: oms, label: "Order management: orders, inventory, inbound purchase orders, carrier rates and bookings (simulated)", mode: stand-in}
+  - {id: notify, label: "Customer notifications: order updates with a promised delivery date (simulated)", mode: stand-in}
+data:
+  - {file: data/network.yaml, seeds: oms}
+  - {file: data/orders.csv, seeds: oms, default_state: true}
+  - {file: data/skus.csv, seeds: oms}
+  - {file: data/inbound.csv, seeds: oms}
+  - {file: data/customers.csv, seeds: oms}
+# The shift supervisor's screen (a shakedown-view/1 file): the order board, the stock of each SKU and the cost tally.
+views: [views/shift.yaml]

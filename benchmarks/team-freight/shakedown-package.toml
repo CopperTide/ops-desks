@@ -1,0 +1,9 @@
+kind = "benchmark"
+name = "team-freight"
+version = "0.1.0"
+protocol = 1
+# Desk 3 of the team design studies: the freight-desk benchmark (freightdesk.bench, its task text and checks) on the
+# audit-heavy day in worlds/team-freight.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "freightdesk.bench", "--world", "../../worlds/team-freight", "--package", "team-freight"] }
+needs = { gpu_vram_gb = 0, services = [] }
+opt_in = true

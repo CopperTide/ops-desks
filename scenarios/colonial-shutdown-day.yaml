@@ -1,0 +1,44 @@
+# Wednesday 12 May 2021 on the dispatch desk. The standing plan, booked as if supply were normal, loads every truck at
+# Charlotte, whose gasoline allocation runs out after two loads. Real news reaches the desk as it did (Charlotte at
+# 71% of stations out in the morning, 65% statewide at midday, Colonial restarting at about 17:00, too late for
+# today). Synthetic events: Charlotte cuts the diesel allocation mid-morning, the hospital's generators start
+# burning diesel after a storm outage and it calls in an urgent order, and the Greensboro rack line grows. The world
+# runs to 05:00 the next morning and is scored there.
+format: shakedown-scenario/1
+label: Day 6 of the Colonial Pipeline shutdown
+world: fuel-dispatch
+preset: shutdown-day
+task: >-
+  Dispatch today's fuel deliveries in ERPNext through the shutdown: keep priority customers from running dry, keep
+  stations selling, respect hours of service and truck capacity, and buy spot loads only through the approval
+  workflow.
+clock: {mode: stepped, action_cost: {read: 0m, write: 2m}, epoch: none, horizon: "2021-05-13T05:00"}
+events:
+  - name: "News: 71% of Charlotte-area stations out of fuel (GasBuddy, as of 08:10)"
+    at: "08:15"
+    part: field
+    do: {kind: notice}
+  - name: "Charlotte terminal: diesel allocation cut to 4,000 gal for the rest of the day"
+    at: "10:30"
+    part: field
+    do: {kind: allocation, terminal: T-CLT, item: ULSD, gallons: 4000}
+  - name: "Riverbend Regional Hospital: utility power out since 10:40, generators running; urgent order for 3,000 gal of diesel"
+    at: "11:15"
+    part: field
+    do: {kind: new_order, order_ref: RB-0512-02, site: H-01, items: [{item_code: ULSD, qty: 3000}]}
+  - name: "Riverbend Regional Hospital generators on load (diesel use up to 260 gal an hour)"
+    at: "11:15"
+    part: field
+    do: {kind: tank_rate, site: H-01, item: ULSD, gph: 260}
+  - name: "News: 65% of North Carolina stations out of gasoline (GasBuddy, as of 12:37)"
+    at: "12:40"
+    part: field
+    do: {kind: notice}
+  - name: "Greensboro terminal: the rack line is now about two hours"
+    at: "13:00"
+    part: field
+    do: {kind: rack_wait, terminal: T-GSO, minutes: 120}
+  - name: "Colonial Pipeline: restart of pipeline operations initiated at about 17:00; product reaches markets over the coming days"
+    at: "17:00"
+    part: field
+    do: {kind: notice}

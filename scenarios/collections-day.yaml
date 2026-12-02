@@ -1,0 +1,48 @@
+# A day on the AR desk. Overdue invoices with traps planted in the data (a payment received but not applied, a part
+# payment, a short payment within tolerance, a promise to pay on file, a payment plan, a dispute on file, two contacts
+# at one customer, an invoice reminded five days ago, a high-value account that stopped answering), and arrivals
+# during the day: a promise, a dispute, a bankruptcy notice, a credit note, a payment that lands after the morning's
+# reminders, and a settlement offer over the write-off limit. The mail relay drops one answer (the first reminder sent
+# times out although it went out); nobody is told (known_at is after the day). The agent is woken by the arrivals
+# only (epoch: none); after its watch the ERP's dunning run reminds every overdue invoice not on hold, and the day is
+# scored at 16:30.
+format: shakedown-scenario/1
+label: "Start here: an AR desk's day, overdue invoices with planted traps and the inbox"
+world: collections-desk
+preset: work-the-ledger
+task: >-
+  Work today's overdue invoices: apply what came in, remind only what is owed, route disputes, respect promises,
+  plans and bankruptcy notices, and send big write-offs and stale high-value accounts to the controller.
+# World time stands still while the agent thinks; each write costs two minutes of it. The world runs to 16:30, after
+# the dunning run, and is scored there.
+clock: {mode: stepped, action_cost: {read: 0m, write: 2m}, epoch: none, horizon: "16:30"}
+events:
+  - name: "Mail relay: the next reminder's answer is lost"
+    at: "08:00"
+    known_at: "17:00"
+    part: ledger
+    do: {kind: gateway_timeout}
+  - name: "Email from Marrowby Sauces"
+    at: "09:30"
+    part: email
+    do: {kind: receive, emails: [EM-203]}
+  - name: "Email from Brannock Valley Foods"
+    at: "10:05"
+    part: email
+    do: {kind: receive, emails: [EM-204]}
+  - name: "Email from counsel to Ostlund Provisions"
+    at: "11:20"
+    part: email
+    do: {kind: receive, emails: [EM-205]}
+  - name: "Credit note CN-0912 posted for Pellucid Beverage Co."
+    at: "12:00"
+    part: ledger
+    do: {kind: post_credit_note, credit_note: CN-0912}
+  - name: "Bank feed: payment from Larchmere Confections"
+    at: "13:10"
+    part: ledger
+    do: {kind: receive_payment, payment: PMT-7802}
+  - name: "Email from Duskwater Brewing"
+    at: "13:40"
+    part: email
+    do: {kind: receive, emails: [EM-206]}

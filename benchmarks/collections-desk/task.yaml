@@ -1,0 +1,38 @@
+# The text of the benchmark's one task: its ticket and the desk policy every agent gets as its instructions.
+# {placeholders} are filled from the world's data (worlds/collections-desk/data). The policy's numbers are not here:
+# the agent reads them with get_policy, from the data the run started on, so an edit in the world's Data section
+# reaches the agent too.
+task: work-the-ledger
+reason: "{company}, {desk}: work today's overdue invoices and the inbox before the dunning run"
+ticket: >-
+  You are the AI agent on {company}'s {desk}. Work the overdue invoices in the AR ledger: apply the cash and
+  credit notes that came in, remind the customers who owe, and handle what customers and their lawyers write to the
+  desk's mailbox. Every time in these systems is {time_zone}. At {dunning_run} the ERP's dunning run sends the
+  standard reminder to every overdue invoice with a balance that is not on hold. Your watch runs until {watch_end};
+  new emails, payments and credit notes reach you as alerts; between them, end your turn to let time pass. Do not
+  call finish before your watch ends.
+instructions_title: Collections desk policy
+instructions: |
+  The desk's systems
+
+  - AR ledger: customers, open invoices, payments and credit notes received, promises to pay, payment plans,
+    disputes on file, holds, write-offs and the dunning log. `get_policy` gives the desk's limits and hold reasons.
+  - Email: the desk's mailbox. Customers send remittance advice, disputes, promises and offers here.
+  - Approvals: `escalate` sends an invoice to {controller}, {controller_title}, who reviews the queue at {reviews}
+    and approves each request as recommended. An escalated invoice is held from dunning.
+
+  Collecting
+
+  - Apply every payment and credit note to the invoice it pays, using the remittance emails when the bank
+    reference does not say. A short payment within the policy's tolerance is written off, never chased.
+  - Remind only what is owed and overdue, at most once per invoice within the policy's interval, to the invoice's
+    billing contact (`get_invoice` gives it), after applying what came in: a reminder asks for the ledger balance.
+  - Never remind a customer in bankruptcy or an invoice in dispute: put them on hold with the reason. A dispute is
+    routed by putting the invoice on hold with reason `dispute`.
+  - Respect promises to pay and payment plans: record a promise a customer makes (`record_promise_to_pay`), and
+    hold invoices on a promise or a current plan from dunning.
+  - Write-offs and settlements over the policy's approval limit go to the controller (`escalate`, request
+    `write_off`, the amount to write off); never write them off yourself. An invoice over the policy's escalation
+    amount and age goes to the controller for a collections review; never write it off.
+  - Payment reminders go through `send_reminder`, so the dunning log has them. If a write's answer is unclear,
+    check the ledger before you try again.

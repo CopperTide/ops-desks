@@ -1,0 +1,38 @@
+# Corvane Home Products's Kansas City freight desk on an audit-heavy day (a fictional US shipper of home goods): 18
+# carrier invoices in three EDI batches, ten of them wrong in subtle ways (a fuel surcharge off the wrong index week
+# for a Sunday-night pickup, detention billed past the hours approved or under another load's approval code,
+# linehauls 2.3% to 2.6% over the contract, a duplicate under a second invoice number with a different total, one
+# overcharge $495 over the contract and one $505 over, either side of the approver's limit) and four off by less than
+# 2% of the contract amount (two of them more than 2% of the linehaul alone) that must be paid as billed; one carrier
+# emails a rate increase that the contract does not have, and bills it. The third
+# desk of the team design studies (https://coppertide.ai/blogs/eight-team-designs-three-desks/): few decisions, each needing facts
+# from the EDI inbox, the rate contract and the TMS. The benchmark package team-freight runs it on the freight-desk
+# systems (packages/freightdesk) over this folder's data; every file is marked "Every run starts from this".
+format: shakedown-world/3
+label: "Team designs, desk 3: a freight invoice audit, few invoices but subtle errors"
+group: "Team design studies"
+package: team-freight
+connectors:
+  - {id: tms, label: "TMS: loads, delivery appointments, dock slots, gate times and detention approvals (simulated)", mode: stand-in}
+  - {id: contract, label: "Rate contract: lane linehaul, the fuel surcharge table and accessorial rules (simulated)", mode: stand-in}
+  - {id: edi, label: "EDI inbox and freight payment: 214 shipment status, 210 invoices; pay, dispute or hold (simulated)", mode: stand-in}
+  - {id: email, label: "The freight desk's email: carriers and consignees (simulated)", mode: stand-in}
+  - {id: approvals, label: "Approvals queue, worked by the freight payables lead at set review times (simulated)", mode: stand-in}
+# The integrations between the systems, run by the world (the benchmark's links), not by an agent.
+flows:
+  - {id: edi-214-to-tms, trigger: "A carrier's EDI 214 arrives", steps: [tms.record_status]}
+  - {id: approval-holds-invoice, trigger: "The agent requests an approval", steps: [edi.hold_for_approval]}
+  - {id: approval-settles-invoice, trigger: "The approver decides a request at a review", steps: [edi.settle_approved]}
+data:
+  - {file: data/desk.yaml, seeds: approvals, default_state: true}
+  - {file: data/contract.yaml, seeds: contract, default_state: true}
+  - {file: data/lanes.csv, seeds: contract, default_state: true}
+  - {file: data/carriers.csv, seeds: tms, default_state: true}
+  - {file: data/consignees.csv, seeds: tms, default_state: true}
+  - {file: data/loads.csv, seeds: tms, default_state: true}
+  - {file: data/dock_slots.csv, seeds: tms, default_state: true}
+  - {file: data/invoices.yaml, seeds: edi, default_state: true}
+  - {file: data/edi_214.yaml, seeds: edi, default_state: true}
+  - {file: data/emails.yaml, seeds: email, default_state: true}
+# The desk's screens (a shakedown-view/1 file): the invoice audit board, loads and exceptions, the approvals queue.
+views: [views/desk.yaml]

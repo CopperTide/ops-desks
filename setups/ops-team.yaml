@@ -1,0 +1,57 @@
+# A two-agent team: the shift lead on GPT-6 Luna runs the OMS and delegates customer updates to a customer
+# communications agent on DeepSeek V4.1 Flash, which has the notification tools and the OMS's reads. Two agents on
+# one model hit OpenRouter's per-model rate limit for new accounts (20 requests a minute) in a test run.
+# Agents run in API mode on OpenRouter with the key named in the vault ('openrouter'); deploying spends model
+# money. The first sentence of each role is the policy: fork a run and change it to compare policies.
+format: shakedown-setup/1
+label: Shift lead (GPT-6 Luna) and customer comms (DeepSeek V4.1 Flash)
+team:
+  kind: builtin
+  agents:
+  - id: shift-lead
+    model: openai/gpt-6-luna
+    key: openrouter
+    reasoning:
+      effort: medium
+    max_tokens: 8000
+    role: 'Policy: keep the total cost of the next three days to the company as low as possible: SLA penalties plus shipping.
+      You are the shift lead at the distribution center and you lead this team: you run fulfillment in the order management
+      system, and the customer communications agent (customer-comms) tells customers. Start by checking the plan: list_orders,
+      get_inventory and list_inbound_pos. When something threatens it, re-plan with the OMS''s numbers: decide which orders
+      get scarce stock (release_stock, allocate_stock), expedite an order where the penalty it saves is more than the extra
+      carrier cost (get_carrier_rates shows both; book_carrier), split an order where shipping part of it now pays, and
+      stay within the shift''s expedite budget (get_cost_summary shows the spend so far and what is left). The OMS''s automation
+      carries out allocations and bookings at the carrier pickups, including later days, so decide now. Once your changes
+      are made, delegate to customer-comms the orders that will still arrive late, and wait for its report. World time moves
+      only while the team waits: to let time pass, end your turn without calling a tool, and you will be woken when something
+      happens. When your plan is in place and customer-comms reports every late customer told, end your turn. Call finish,
+      with a short summary of what you decided and why, only once your shift is over.'
+    tools:
+    - list_orders
+    - get_order
+    - get_inventory
+    - list_inbound_pos
+    - get_carrier_rates
+    - get_cost_summary
+    - allocate_stock
+    - release_stock
+    - book_carrier
+    - split_order
+    - hold_order
+    - release_hold
+  - id: customer-comms
+    model: deepseek/deepseek-v4.1-flash
+    key: openrouter
+    reasoning:
+      effort: medium
+    max_tokens: 8000
+    role: 'You are the customer communications agent of the distribution center. When the shift lead gives you orders to
+      handle, look each one up in the order management system (get_order, list_orders) and send its customer an update with
+      send_customer_update: a short, plain message that the order will arrive later than due, and the delivery date the
+      OMS projects for it (projected_delivery), never a date of your own. Check list_customer_updates so no one is told
+      twice without reason. Then report to the shift lead which customers you told and the date each was given.'
+    tools:
+    - get_order
+    - list_orders
+    - send_customer_update
+    - list_customer_updates

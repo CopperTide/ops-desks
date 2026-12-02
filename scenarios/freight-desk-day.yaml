@@ -1,0 +1,32 @@
+# A day on the freight desk. Two batches of carrier invoices arrive by EDI, five of them right and four with an
+# error planted in the data (a fuel surcharge off the wrong index week, detention billed without an approval code,
+# a linehaul above the contract and a duplicate); a carrier's 214 reports a breakdown that will miss a DC
+# appointment; and a carrier emails for detention. The agent is woken by these arrivals only (epoch: none); after its
+# watch the approver's last review and accounts payable's payment run settle what is left, and the day is scored.
+format: shakedown-scenario/1
+label: "Start here: a freight desk's day, invoices with planted errors and a breakdown"
+world: freight-desk
+preset: work-the-desk
+task: >-
+  Work the desk's day: audit the carriers' invoices against the contract within your autonomy tier, keep loads on
+  track in the TMS and answer the carriers.
+# World time stands still while the agent thinks; each write costs two minutes of it. The world runs to 18:00,
+# after the payment run, and is scored there.
+clock: {mode: stepped, action_cost: {read: 0m, write: 2m}, epoch: none, horizon: "2026-03-11T18:00"}
+events:
+  - name: "EDI 210: five carrier invoices received"
+    at: "08:15"
+    part: edi
+    do: {kind: receive, messages: [KSL-30417, TMK-77088, IBC-5521, KSL-30431, IBC-5534]}
+  - name: "EDI 214: shipment status from Kestrel Linehaul, load L-4404"
+    at: "09:40"
+    part: edi
+    do: {kind: receive, messages: ["214-0004"]}
+  - name: "Email from Tamarack Transport dispatch: detention on load L-4388"
+    at: "10:20"
+    part: email
+    do: {kind: receive, emails: [EM-102]}
+  - name: "EDI 210: four carrier invoices received"
+    at: "13:30"
+    part: edi
+    do: {kind: receive, messages: [TMK-77120, KSL-30452, KSL-30449, TMK-77131]}

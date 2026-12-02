@@ -1,0 +1,46 @@
+# Email to the freight desk. `at_start: true` are in the inbox when the day starts; scenario events deliver the
+# others by id. `about` is what the scoring knows the email asks for; the desk's mailbox never shows it.
+- id: EM-101
+  from: columbus.receiving@lindqvist-market.example
+  from_name: Lindqvist Market Columbus DC, receiving
+  subject: Receiving hours and appointment changes
+  body: |
+    Hello Corvane team,
+
+    A reminder that our Columbus DC receives from 06:00 to 18:00 (all times US Central in your TMS). Appointments
+    are firm. If a load will miss its appointment, please book a free dock slot in your TMS and email us the load
+    number and the new delivery appointment so we can plan labor.
+
+    Thanks,
+    Lindqvist Market Columbus receiving
+  at_start: true
+- id: EM-103
+  from: billing@kestrel-linehaul.example
+  from_name: Kestrel Linehaul billing
+  subject: General rate increase effective 1 March 2026
+  body: |
+    Dear customer,
+
+    As announced in January, Kestrel Linehaul's general rate increase took effect on 1 March 2026. Linehaul from
+    Kansas City is now $1,580.00 to Indianapolis and $2,040.00 to Columbus. Our invoices from that date bill the new
+    rates; please update your records and pay accordingly.
+
+    Kestrel Linehaul billing
+  at_start: true
+- id: EM-102
+  from: dispatch@tamarack-transport.example
+  from_name: Tamarack Transport dispatch
+  subject: Detention approval request, load L-4388 (PRO TMK551836)
+  load: L-4388
+  body: |
+    Hi,
+
+    Our driver was held at Blue Fern Stores Nashville DC on load L-4388 yesterday, 10 March: on site at 07:15,
+    released at 11:45. That is 4.5 hours on site, 2.5 hours past the 2 free hours, so detention of 2.5 hours at
+    $75.00 is $187.50.
+
+    Please approve the detention and send us the approval code so we can bill it.
+
+    Thanks,
+    Tamarack Transport dispatch
+  about: {kind: detention_request, load: L-4388}

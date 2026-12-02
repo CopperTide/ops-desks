@@ -1,0 +1,24 @@
+kind = "integration"
+name = "ar-ledger"
+version = "0.1.0"
+protocol = 1
+# The AR ledger (packages/collectionsdesk, collectionsdesk.ledger): customers, invoices, cash and credit notes,
+# promises, payment plans, holds, write-offs and the dunning run. Reads the world's data from world_data; without it
+# (the conformance check), the repo's worlds/collections-desk folder.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "collectionsdesk.ledger", "--world", "../../worlds/collections-desk"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = {} }
+
+# Tool calls the conformance check (shakedown-part-check) runs, on this world's data.
+
+[[example]]
+tool = "list_invoices"
+args = {}
+
+[[example]]
+tool = "get_invoice"
+args = { invoice_id = "INV-24107" }
+
+[[example]]
+tool = "put_on_hold"
+args = { reason = "dispute", note = "Pricing dispute D-55 is open.", invoice_id = "INV-24030" }

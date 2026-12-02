@@ -1,0 +1,9 @@
+# This repository is a Shakedown project folder (SHAKEDOWN_PROJECT=<this folder>, or imported from git):
+# worlds/<id>/world.yaml, scenarios/<id>.yaml, setups/<id>.yaml and experiments/<id>.yaml. See README.md.
+format: shakedown-project/1
+name: Operations worlds (a DC fulfillment shift, a freight desk, fuel dispatch and an AR collections desk)
+defaults:
+  world: dc-shift
+permissions:
+  edit: diff_first
+  spend: always_ask

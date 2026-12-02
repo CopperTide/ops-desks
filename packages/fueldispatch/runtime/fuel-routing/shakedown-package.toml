@@ -1,0 +1,17 @@
+kind = "integration"
+name = "fuel-routing"
+version = "0.1.0"
+protocol = 1
+# Road routing (fueldispatch.routing): OSRM on the OpenStreetMap road network of central North Carolina. Needs the
+# preprocessed graph (scripts/prepare-osrm.sh) and Docker.
+run = { command = ["uv", "run", "--project", "../../../..", "python", "-m", "fueldispatch.routing", "--world", "../../../../worlds/fuel-dispatch"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = { osrm = { type = "object", description = "where OSRM is: url, or dir/port/container for the container the part starts" } } }
+
+[[example]]
+tool = "list_places"
+args = {}
+
+[[example]]
+tool = "route"
+args = { places = ["YARD", "T-CLT", "H-01", "YARD"] }

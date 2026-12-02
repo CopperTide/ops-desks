@@ -1,0 +1,9 @@
+consignee,name,city,email,receiving
+CN-IND,Hartwell Grocers Indianapolis DC,"Indianapolis, IN",receiving.ind@hartwell-grocers.example,06:00-18:00
+CN-NSH,Blue Fern Stores Nashville DC,"Nashville, TN",dock.nashville@bluefern.example,06:00-18:00
+CN-DAL,Sunfield Supply Dallas DC,"Dallas, TX",appointments@sunfield-supply.example,06:00-18:00
+CN-COL,Lindqvist Market Columbus DC,"Columbus, OH",columbus.receiving@lindqvist-market.example,06:00-18:00
+CN-DEN,High Plains Mercantile Denver DC,"Denver, CO",receiving@highplains-merc.example,06:00-18:00
+CN-ATL,Marlow & Finch Atlanta DC,"Atlanta, GA",atl.dock@marlowfinch.example,06:00-18:00
+CN-MSP,Lakewater Goods Minneapolis DC,"Minneapolis, MN",msp.receiving@lakewater.example,06:00-18:00
+CN-CHI,Prairie Lane Stores Chicago DC,"Chicago, IL",chicago.dc@prairielane.example,06:00-18:00

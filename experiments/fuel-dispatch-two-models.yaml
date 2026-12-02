@@ -1,0 +1,9 @@
+# Day 6 of the Colonial Pipeline shutdown with the one-agent dispatch desk on two models, once each. Each run is
+# scored against the standing plan run unchanged and capped at $3 of model spend.
+format: shakedown-experiment/1
+label: "Fuel dispatch through the Colonial shutdown: GPT-6 Luna vs DeepSeek V4.1 Flash"
+world: fuel-dispatch
+scenario: colonial-shutdown-day
+setups: [fuel-dispatcher-gpt-luna, fuel-dispatcher-deepseek]
+repeats: {per_setup: 1, paired_seeds: true}
+budget: {per_run_usd: 3}

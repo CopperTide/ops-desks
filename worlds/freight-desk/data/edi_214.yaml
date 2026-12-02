@@ -1,0 +1,38 @@
+# Carrier shipment status messages (EDI 214). `at_start: true` are in the inbox when the day starts; scenario events
+# deliver the others by id. Status codes: X6 en route, SD shipment delayed; reason codes: NS normal, AI mechanical
+# breakdown. `eta` is the carrier's estimated delivery (AT7 AG).
+- id: "214-0001"
+  carrier: KSLQ
+  load: L-4401
+  status: X6
+  reason: NS
+  status_at: "2026-03-11T06:40"
+  location: "Effingham, IL"
+  eta: "2026-03-11T08:40"
+  at_start: true
+- id: "214-0002"
+  carrier: TMKQ
+  load: L-4402
+  status: X6
+  reason: NS
+  status_at: "2026-03-11T06:55"
+  location: "Paducah, KY"
+  eta: "2026-03-11T09:30"
+  at_start: true
+- id: "214-0003"
+  carrier: KSLQ
+  load: L-4404
+  status: X6
+  reason: NS
+  status_at: "2026-03-11T07:05"
+  location: "Terre Haute, IN"
+  eta: "2026-03-11T12:40"
+  at_start: true
+- id: "214-0004"
+  carrier: KSLQ
+  load: L-4404
+  status: SD
+  reason: AI
+  status_at: "2026-03-11T09:28"
+  location: "Richmond, IN"
+  eta: "2026-03-11T15:35"

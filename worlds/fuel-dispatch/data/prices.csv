@@ -1,0 +1,9 @@
+price_list,kind,supplier,terminal_id,item_code,rate_usd_per_gal,derivation
+Rack Contract - Charlotte,contract,Tidewell Rack Supply,T-CLT,UNL87,2.180,"EIA Gulf Coast conventional regular spot 2021-05-11 ($2.060) + $0.12 pipeline and terminal differential (derived)"
+Rack Contract - Charlotte,contract,Tidewell Rack Supply,T-CLT,ULSD,2.114,"EIA Gulf Coast ULSD spot 2021-05-11 ($1.994) + $0.12 (derived)"
+Rack Contract - Greensboro,contract,Tidewell Rack Supply,T-GSO,UNL87,2.190,"as Charlotte + $0.01 (derived)"
+Rack Contract - Greensboro,contract,Tidewell Rack Supply,T-GSO,ULSD,2.124,"as Charlotte + $0.01 (derived)"
+Spot - Selma,spot,Eastfield Spot Supply,T-SEL,UNL87,2.407,"EIA NY Harbor conventional regular spot 2021-05-11 ($2.137) + $0.12 differential + $0.15 shortage premium (derived)"
+Spot - Selma,spot,Eastfield Spot Supply,T-SEL,ULSD,2.323,"EIA NY Harbor ULSD spot 2021-05-11 ($2.053) + $0.12 + $0.15 (derived)"
+Dealer Tank Wagon,sell,,,UNL87,2.300,"Charlotte contract + $0.12 freight and margin (derived)"
+Dealer Tank Wagon,sell,,,ULSD,2.234,"Charlotte contract + $0.12 (derived)"

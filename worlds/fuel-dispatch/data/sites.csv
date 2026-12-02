@@ -1,0 +1,18 @@
+site_id,customer,site_name,segment,address_line1,city,state,pincode,lat,lon,osm_ref,osm_name
+S-01,Larkwood Markets,Huntersville,retail,101 South Statesville Road,Huntersville,NC,28078,35.409558,-80.854025,way/1072760572,BP
+S-02,Larkwood Markets,Concord Parkway,retail,475 Concord Parkway North,Concord,NC,28027,35.409379,-80.611815,node/6532728572,Speedway
+S-03,Larkwood Markets,Harrisburg,retail,4050 Harris Square Drive,Harrisburg,NC,28075,35.321864,-80.645792,node/13821734729,Circle K
+S-04,Larkwood Markets,University City,retail,8644 University City Boulevard,Charlotte,NC,28213,35.297365,-80.738473,way/1102664114,Harris Teeter Fuel
+S-05,Pinebrook Fuel Stops,Mint Hill,retail,4300 Wilgrove-Mint Hill Road,Mint Hill,NC,28227,35.180761,-80.647504,way/1263871945,Exxon
+S-06,Pinebrook Fuel Stops,Matthews,retail,11130 East Independence Boulevard,Matthews,NC,28105,35.119104,-80.698956,way/323181902,Shell
+S-07,Halvorsen Petroleum,Pineville,retail,105 South Polk Street,Pineville,NC,28134,35.084891,-80.886347,node/7235218961,Mobil
+S-08,Halvorsen Petroleum,Carowinds,retail,13209 Carowinds Boulevard,Charlotte,NC,28273,35.117305,-80.956877,way/545766423,Shell
+S-09,Halvorsen Petroleum,Gastonia,retail,2483 East Franklin Boulevard,Gastonia,NC,28054,35.260689,-81.134012,node/5883165571,Shell
+S-10,Halvorsen Petroleum,Mount Holly Road,retail,221 Mount Holly-Huntersville Road,Charlotte,NC,28214,35.301742,-80.987338,way/865761717,BP
+S-11,Mabry Corner Stores,Charlottetowne,retail,935 Charlottetowne Avenue,Charlotte,NC,28204,35.214019,-80.831638,way/993691221,Marathon
+S-12,Mabry Corner Stores,Central Avenue,retail,1920 Central Avenue,Charlotte,NC,28205,35.219748,-80.807136,way/323193194,Exxon
+S-13,Pinebrook Fuel Stops,Indian Trail,retail,5701 US 74,Indian Trail,NC,28079,35.062209,-80.635844,node/2757541191,Exxon
+S-14,Mabry Corner Stores,Brawley School Road,retail,1100 Brawley School Road,Mooresville,NC,28117,35.569267,-80.901915,node/4059098471,Amoco
+H-01,Riverbend Regional Hospital,Riverbend Regional Hospital,hospital,(synthetic) 2400 Riverbend Medical Drive,Charlotte,NC,28212,35.205000,-80.770000,,
+F-01,County Emergency Fleet Services,County fleet depot,emergency fleet,(synthetic) 600 Fleet Services Way,Charlotte,NC,28206,35.261000,-80.890000,,
+B-01,Northside School Transportation,Northside bus yard,school buses,(synthetic) 1800 Transportation Lane,Charlotte,NC,28262,35.324000,-80.805000,,

@@ -1,0 +1,17 @@
+kind = "integration"
+name = "ops-notify"
+version = "0.1.0"
+protocol = 1
+# The DC's customer notifications (packages/fulfillment, fulfillment.notify) over the world folder's orders.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "fulfillment.notify", "--world", "../../worlds/dc-shift"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = {} }
+
+# Tool calls the conformance check (shakedown-part-check) runs, on this world's data.
+[[example]]
+tool = "list_customer_updates"
+args = {}
+
+[[example]]
+tool = "send_customer_update"
+args = { order_id = "O-1001", new_delivery_date = "2026-03-14", message = "Your order ships today." }

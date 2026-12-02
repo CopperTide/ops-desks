@@ -1,0 +1,159 @@
+# The freight desk's screens for whoever watches a run: the customer's freight payables lead, or the engineer
+# debugging the agent with them. Every binding reads a part's documents: the EDI system's invoices and money tally
+# (invoice/<id>, kpi/money, with the audit's ground truth beside what was billed), the TMS's loads and dock slots,
+# the approvals queue and the mailbox, and the world events the parts report.
+format: shakedown-view/1
+label: Freight desk
+part: edi
+
+styles:
+  invoice:
+    - {where: {status: "paid as billed", error: true}, tone: critical, label: Overpaid}
+    - {where: {status: paid, error: true}, tone: critical, label: Paid with error}
+    - {where: {status: "awaiting approval"}, tone: active, label: With approver}
+    - {where: {status: disputed}, tone: done, label: Disputed}
+    - {where: {status: approved}, tone: done, label: Settled by person}
+    - {where: {status: "paid as billed"}, tone: warn, label: Paid as billed}
+    - {where: {status: paid}, tone: neutral, label: Paid}
+    - {where: {error: true}, tone: warn, label: "Open, wrong"}
+    - {tone: neutral, label: Open}
+  load:
+    - {where: {exception: {exists: true}}, tone: critical, label: Will miss}
+    - {where: {rescheduled_from: {exists: true}}, tone: done, label: Rebooked}
+    - {where: {status: delivered}, tone: neutral, label: Delivered}
+    - {tone: active, label: In transit}
+  slot:
+    - {where: {free: true}, tone: done, label: Free}
+    - {where: {booked_by: other}, tone: neutral, label: Booked}
+    - {tone: accent, label: Ours}
+  request:
+    - {where: {status: pending}, tone: active, label: Pending}
+    - {tone: done, label: Approved}
+  saving:
+    - {where: {value: {">": 0}}, tone: done}
+    - {tone: neutral}
+  leak:
+    - {where: {value: {">": 0}}, tone: critical}
+    - {tone: done}
+  event:
+    - {where: {kind: alert}, tone: critical}
+    - {where: {kind: dispute}, tone: done}
+    - {where: {kind: payment_run}, tone: warn}
+    - {where: {kind: approval_requested}, tone: active}
+    - {where: {kind: approval_decided}, tone: done}
+    - {tone: neutral}
+
+panels:
+  money:
+    kind: kpis
+    items:
+      - {label: Billed, value: {key: kpi/money, field: billed}, format: usd}
+      - {label: Contract amount, value: {key: kpi/money, field: contract}, format: usd}
+      - {label: Will be paid, value: {key: kpi/money, field: projected_paid}, format: usd}
+      - {label: Overpayment prevented, value: {key: kpi/money, field: prevented}, format: usd, style: saving}
+      - {label: Billed over contract, value: {key: kpi/money, field: pay_as_billed_over}, format: usd}
+      - {label: Paid over 2%, value: {key: kpi/money, field: over_tolerance}, format: usd, style: leak}
+      - {label: Approval requests, value: {part: approvals, key: kpi/approvals, field: requests}, format: int}
+      - {label: Approver minutes, value: {part: approvals, key: kpi/approvals, field: approver_minutes}, format: int}
+
+  invoices:
+    kind: board
+    title: Invoice audit
+    data: {find: "invoice/*"}
+    columns:
+      - {field: invoice, label: Invoice}
+      - {field: carrier_name, label: Carrier}
+      - {field: load, label: Load}
+      - {field: total, label: Billed, format: usd}
+      - {field: contract, label: Contract, format: usd}
+      - {field: variance, label: Variance, format: usd}
+      - {field: finding, label: Audit finding}
+      - {field: action, label: Action}
+      - {field: status, label: Status, format: chip}
+    style: invoice
+    filters:
+      - {id: wrong, label: Wrong, where: {error: true}}
+      - {id: over, label: Over $500, where: {over_limit: true}}
+      - {id: open, label: Open, where: {status: open}}
+
+  loads:
+    kind: board
+    title: Loads
+    data: {part: tms, find: "load/*", where: {status: in_transit}}
+    columns:
+      - {field: load, label: Load}
+      - {field: consignee_name, label: Consignee}
+      - {field: carrier_name, label: Carrier}
+      - {field: appointment_label, label: Appointment}
+      - {field: eta_label, label: ETA}
+      - {field: rescheduled_from, label: Was}
+      - {field: status_note, label: Carrier status}
+      - {field: status, label: State, format: chip}
+    sort: {field: appointment}
+    style: load
+    filters:
+      - {id: exceptions, label: Exceptions, where: {late_for_appointment: true}}
+
+  slots:
+    kind: board
+    title: Dock slots shared by consignees
+    data: {part: tms, find: "slot/*"}
+    columns:
+      - {field: consignee, label: Consignee}
+      - {field: label, label: Slot}
+      - {field: booked_by, label: Booked by}
+      - {field: free, label: Free, format: chip}
+    sort: {field: start}
+    style: slot
+
+  queue:
+    kind: board
+    title: Approvals queue
+    data: {part: approvals, find: "request/*"}
+    columns:
+      - {field: id, label: Request}
+      - {field: invoice_id, label: Invoice}
+      - {field: carrier_name, label: Carrier}
+      - {field: billed, label: Billed, format: usd}
+      - {field: recommended_pay, label: Recommended pay, format: usd}
+      - {field: disputed, label: Disputed, format: usd}
+      - {field: reason_code, label: Reason}
+      - {field: note, label: Agent's note}
+      - {field: requested, label: Asked}
+      - {field: decided, label: Decided}
+      - {field: status, label: Status, format: chip}
+    style: request
+
+  events:
+    kind: feed
+    title: Arrivals, payments and approvals
+    kinds: [alert, edi_214, payment, dispute, approval_requested, approval_decided, payment_run, detention_approved]
+    style: event
+    top: 60
+
+  mail:
+    kind: chat
+    title: Email
+    data: {part: email, find: "email/*"}
+    from: sender
+    text: text
+    sort: {field: n}
+    right: [Kansas City freight desk]
+    top: 40
+
+screens:
+  - id: audit
+    label: Invoice audit
+    areas: ["money money", "invoices events"]
+    columns: "minmax(0, 3fr) minmax(300px, 1fr)"
+    rows: "auto minmax(0, 1fr)"
+  - id: loads
+    label: Loads and exceptions
+    areas: ["loads mail", "slots mail"]
+    columns: "minmax(0, 3fr) minmax(320px, 2fr)"
+    rows: "minmax(0, 3fr) minmax(0, 2fr)"
+  - id: approvals
+    label: Approvals
+    areas: ["money money", "queue events"]
+    columns: "minmax(0, 3fr) minmax(300px, 1fr)"
+    rows: "auto minmax(0, 1fr)"

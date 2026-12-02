@@ -1,0 +1,20 @@
+# The team design study on the freight audit day: the eight designs, two runs each on paired seeds, each run capped
+# at $0.50 of model spend. See https://coppertide.ai/blogs/eight-team-designs-three-desks/
+format: shakedown-experiment/1
+label: 'Team designs on the freight audit day: eight designs, two runs each'
+world: team-freight
+scenario: team-freight-audit
+setups:
+- team-freight-d1-solo
+- team-freight-d2-supervisor
+- team-freight-d3-peers
+- team-freight-d4-owners
+- team-freight-d5-single-writer
+- team-freight-d6-maker-checker
+- team-freight-d7-pipeline
+- team-freight-d8-independent
+repeats:
+  per_setup: 2
+  paired_seeds: true
+budget:
+  per_run_usd: 0.5

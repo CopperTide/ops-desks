@@ -1,0 +1,22 @@
+kind = "integration"
+name = "freight-tms"
+version = "0.1.2"
+protocol = 1
+# The shipper's TMS (packages/freightdesk, freightdesk.tms) over the world folder's loads and dock slots.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "freightdesk.tms", "--world", "../../worlds/freight-desk"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = {} }
+
+# Tool calls the conformance check (shakedown-part-check) runs, on this world's data.
+
+[[example]]
+tool = "list_loads"
+args = {}
+
+[[example]]
+tool = "get_load"
+args = { load_id = "L-4404" }
+
+[[example]]
+tool = "reschedule_appointment"
+args = { load_id = "L-4404", slot_start = "2026-03-11T17:00" }

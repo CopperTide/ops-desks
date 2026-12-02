@@ -1,0 +1,27 @@
+# The freight desk's day as one batch, for an agent that runs once: your own agent behind a URL (an HTTP setup) or
+# Shakedown's agents in a chain. Shakedown wakes only its own lead agents on a stepped clock, so this scenario has none:
+# everything the day brings (the nine invoices with four planted errors, the breakdown's 214 and the detention
+# email) is in the inbox when the desk opens at 07:30. The world runs on wall time while the agent works and is
+# scored when it is done; an approval request still waiting then counts as the person's decision it recommends.
+# Arrivals due when the day starts come with the task's setup, before the agent starts, so a fork from the agent's
+# start (an HTTP agent's fork always is) finds them there too, the 214 already in the TMS.
+format: shakedown-scenario/1
+label: "Bring your own agent: the freight desk's day in one batch"
+world: freight-desk
+preset: work-the-desk
+task: >-
+  Work the desk's day in one pass: everything has arrived. Audit the carriers' invoices against the contract within
+  your autonomy tier, keep loads on track in the TMS and answer the carriers.
+events:
+  - name: "EDI 210: the day's nine carrier invoices received"
+    at: "07:30"
+    part: edi
+    do: {kind: receive, messages: [KSL-30417, TMK-77088, IBC-5521, KSL-30431, IBC-5534, TMK-77120, KSL-30452, KSL-30449, TMK-77131]}
+  - name: "EDI 214: shipment status from Kestrel Linehaul, load L-4404"
+    at: "07:30"
+    part: edi
+    do: {kind: receive, messages: ["214-0004"]}
+  - name: "Email from Tamarack Transport dispatch: detention on load L-4388"
+    at: "07:30"
+    part: email
+    do: {kind: receive, emails: [EM-102]}

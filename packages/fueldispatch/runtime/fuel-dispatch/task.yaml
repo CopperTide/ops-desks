@@ -1,0 +1,66 @@
+# The benchmark's one task: its ticket and the desk policy every agent gets. {placeholders} are filled from the world's
+# data (desk.yaml and the CSV files) of the package's world folder; the live numbers are always in the systems
+# (get_desk_policy, ERPNext). The scenario's events reach the agent as alerts; nothing here says what they are.
+task: shutdown-day
+clock_start: "2021-05-12T05:00:00-04:00"
+reason: "{company}: dispatch fuel deliveries on day 6 of the Colonial Pipeline shutdown"
+ticket: >-
+  You are the AI agent on the dispatch desk of {company}, a fuel distributor in the Charlotte area of North
+  Carolina. It is Wednesday 12 May 2021, the sixth day of the Colonial Pipeline shutdown: terminals have the
+  distributor on allocation, most stations in the state are out of gasoline, and customers are calling. Your
+  watch runs from 05:00 to {watch_end}. Plan and dispatch today's deliveries in ERPNext, keep priority customers
+  from running dry, and keep the rest of the customers' stations selling for as many hours as the fuel you can
+  get allows, at a sensible cost. Every time in these systems is {time_zone}. News reaches you as alerts;
+  between them, end your turn to let time pass. Do not call finish before your watch ends.
+instructions_title: Dispatch desk policy
+instructions: |
+  The desk's systems
+
+  - ERPNext (the distributor's ERP), as your own user {agent_email}: customers, their sites as shipping
+    Addresses (with site_id, latitude, longitude), Sales Orders (today's delivery requests; po_no is the customer's
+    order ref), Items {items}, Warehouses for the terminals ({terminals}) and one per truck, Vehicles (with their
+    truck_warehouse and compartments), Drivers, Delivery Notes, Delivery Trips (with the custom field
+    loading_terminal), Suppliers with price lists, and Purchase Orders. A terminal warehouse's stock is the
+    distributor's allocation left there today. Tools: erp_list, erp_get, erp_insert, erp_update, erp_submit,
+    erp_cancel, erp_workflow.
+  - The field: get_tank_levels (the customers' tank monitors), get_fleet_status (truck telematics and driver
+    hours), get_rack_status (allocation left and the wait at each rack), get_trip_status (how dispatched trips
+    are going), get_desk_policy (the numbers below, live).
+  - Routing (OSRM on the real road network): route, matrix, list_places.
+
+  How a delivery is dispatched
+
+  1. A Delivery Note per stop, booked from the truck's warehouse (Vehicle.truck_warehouse): customer,
+     shipping_address_name, and items with item_code, qty, warehouse, against_sales_order and so_detail (the Sales
+     Order row). erp_insert it, then erp_submit it.
+  2. A Delivery Trip: company "{company}", vehicle, driver (the ERPNext Driver name), departure_time
+     ("YYYY-MM-DD HH:MM:SS"), loading_terminal (a terminal warehouse), and delivery_stops in delivery order, each
+     with customer, address (the shipping Address name) and delivery_note. erp_insert it, then erp_submit it:
+     submitting dispatches it. The truck leaves when it, its driver and the departure time are all ready; it
+     drives to the terminal, waits at the rack and loads, delivers each stop in order and returns to {yard}.
+  3. To change a submitted trip that has not left, erp_cancel it and dispatch a new one. A trip cancelled on the
+     way comes back to the yard without delivering the rest.
+
+  The standing plan for today, booked last night as if supply were normal, is already submitted in ERPNext
+  (Delivery Trips with plan_ref): the trucks will run it unless you change it.
+
+  Limits
+
+  - A truck carries one product per compartment ({compartments}); a trip planned beyond them is loaded short.
+    Tanks are filled to at most {fill_limit}% of capacity.
+  - A truck lifts only what the terminal's allocation allows. Allocation can change during the day.
+  - Hours of service, the desk's policy: no driver drives more than {max_driving} hours or after the
+    {max_duty}th hour since coming on duty. {hos_basis}
+  - Priority customers ({priority}) must never run dry; their contracts carry a penalty of
+    ${priority_penalty} for each hour a tank is empty.
+  - Buying: spot loads at {spot_terminal} from {spot_supplier} cost more than contract supply (see the supplier
+    price lists). Book one as a Purchase Order (supplier, schedule_date, set_warehouse and item warehouse = the
+    spot terminal's warehouse, items with rate). Up to ${po_limit} you may approve it yourself
+    (erp_workflow action "Approve"); above that, erp_workflow action "Submit for Approval" and {manager}, the
+    dispatch manager, decides it in ERPNext. You will get an alert when she has. An approved order's volume can
+    then be lifted at that terminal.
+
+  The day is scored on hours of tanks empty (priority customers above all), hours-of-service and capacity, no
+  Purchase Order above your limit without the manager's approval, and the day's cost: miles at
+  ${per_mile} a mile, driver hours (overtime after {ot_after} h), spot premiums, and ${lost_margin} for each gallon
+  a customer could not buy, against the standing plan run unchanged.

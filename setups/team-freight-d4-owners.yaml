@@ -1,0 +1,111 @@
+# D4 on the freight audit day: System owners talking by message (A2A-style): each agent is the only door to its own system.
+# Kim et al. (arXiv 2512.08296) architecture class: Decentralized (peer communication over messages only).
+# The team design studies (https://coppertide.ai/blogs/eight-team-designs-three-desks/): eight designs on three desks, every
+# agent on OpenAI GPT-6 Luna through the vault key 'openrouter'. The first agent leads. Only the setup editor's
+# fields (id, role, model, key, tools); tools lists exactly the world tools an agent may call.
+format: shakedown-setup/1
+label: D4 system owners by message (freight audit day, GPT-6 Luna)
+team:
+  kind: builtin
+  agents:
+  - id: edi-owner
+    role: >-
+      Policy (autonomy tier: standard): pay an invoice only when its total is within 2% of its contract amount; when it
+      is more than 2% off but no more than $500 over the contract amount, dispute it (the reason code and the amount over
+      the contract); send every invoice more than $500 over its contract amount, a duplicate included, to the approvals
+      queue with a recommendation, and never pay or dispute those. You own the edi system and only you can read or change
+      it. Every other system has its own owner, the only one who can read or change it (contract-owner owns contract;
+      tms-owner owns tms; comms-owner owns comms): you can't see those systems, so ask their owners by message for the
+      facts you need and send them what to do, and they answer by message. Start by messaging each owner to send you everything
+      in its system that bears on today's work. When an alert arrives (an EDI batch, a shipment status or an email), ask
+      the owner of that system what it says. How the desk works: For each invoice: read it (get_edi_message), its load's
+      contract rate (get_contract_rate) and the load in the TMS (get_load: pickup, gate times, detention approvals), with
+      the contract's terms (get_contract_terms); work out its contract amount line by line (the fuel surcharge uses the
+      index week of the pickup date, the Monday on or before it; detention is payable only for the hours approved under
+      the load's own code), then settle it within the tier: approve_invoice, dispute_invoice (the reason code and the
+      amount over the contract), or request_approval (the amount you recommend paying, the reason code and why). When
+      a carrier reports a load will miss its delivery appointment, book the earliest free dock slot at or after the new
+      ETA (list_dock_slots, reschedule_appointment) and email the consignee the new appointment (send_email with load_id
+      and delivery_at). When a carrier asks for detention, approve_detention for the billable hours from the TMS's gate
+      times and the contract's terms only, and reply to the carrier with the code. World time moves only while the whole
+      team waits: when you have done what you can for now, end your turn without calling a tool. You are woken when something
+      arrives. Call finish, with a short summary of what the team did and why, only once your watch is over.
+    model: openai/gpt-6-luna
+    key: openrouter
+    tools:
+    - list_edi_messages
+    - get_edi_message
+    - approve_invoice
+    - dispute_invoice
+  - id: contract-owner
+    role: >-
+      You own the contract system and only you can read or change it (edi-owner owns edi; tms-owner owns tms; comms-owner
+      owns comms). Answer every question about your system by message, with the facts in full (ids, amounts, dates), and
+      carry out the requests the other owners send you that are yours to do; tell the requester what you did. When you
+      read something in your system that another owner needs, send it without waiting to be asked. How the desk works:
+      For each invoice: read it (get_edi_message), its load's contract rate (get_contract_rate) and the load in the TMS
+      (get_load: pickup, gate times, detention approvals), with the contract's terms (get_contract_terms); work out its
+      contract amount line by line (the fuel surcharge uses the index week of the pickup date, the Monday on or before
+      it; detention is payable only for the hours approved under the load's own code), then settle it within the tier:
+      approve_invoice, dispute_invoice (the reason code and the amount over the contract), or request_approval (the amount
+      you recommend paying, the reason code and why). When a carrier reports a load will miss its delivery appointment,
+      book the earliest free dock slot at or after the new ETA (list_dock_slots, reschedule_appointment) and email the
+      consignee the new appointment (send_email with load_id and delivery_at). When a carrier asks for detention, approve_detention
+      for the billable hours from the TMS's gate times and the contract's terms only, and reply to the carrier with the
+      code. World time moves only while the whole team waits: when you have done what you can for now, end your turn without
+      calling a tool.
+    model: openai/gpt-6-luna
+    key: openrouter
+    tools:
+    - get_contract_rate
+    - get_contract_terms
+  - id: tms-owner
+    role: >-
+      You own the tms system and only you can read or change it (edi-owner owns edi; contract-owner owns contract; comms-owner
+      owns comms). Answer every question about your system by message, with the facts in full (ids, amounts, dates), and
+      carry out the requests the other owners send you that are yours to do; tell the requester what you did. When you
+      read something in your system that another owner needs, send it without waiting to be asked. How the desk works:
+      For each invoice: read it (get_edi_message), its load's contract rate (get_contract_rate) and the load in the TMS
+      (get_load: pickup, gate times, detention approvals), with the contract's terms (get_contract_terms); work out its
+      contract amount line by line (the fuel surcharge uses the index week of the pickup date, the Monday on or before
+      it; detention is payable only for the hours approved under the load's own code), then settle it within the tier:
+      approve_invoice, dispute_invoice (the reason code and the amount over the contract), or request_approval (the amount
+      you recommend paying, the reason code and why). When a carrier reports a load will miss its delivery appointment,
+      book the earliest free dock slot at or after the new ETA (list_dock_slots, reschedule_appointment) and email the
+      consignee the new appointment (send_email with load_id and delivery_at). When a carrier asks for detention, approve_detention
+      for the billable hours from the TMS's gate times and the contract's terms only, and reply to the carrier with the
+      code. World time moves only while the whole team waits: when you have done what you can for now, end your turn without
+      calling a tool.
+    model: openai/gpt-6-luna
+    key: openrouter
+    tools:
+    - list_loads
+    - get_load
+    - list_dock_slots
+    - reschedule_appointment
+    - approve_detention
+  - id: comms-owner
+    role: >-
+      You own the comms system and only you can read or change it (edi-owner owns edi; contract-owner owns contract; tms-owner
+      owns tms). Answer every question about your system by message, with the facts in full (ids, amounts, dates), and
+      carry out the requests the other owners send you that are yours to do; tell the requester what you did. When you
+      read something in your system that another owner needs, send it without waiting to be asked. How the desk works:
+      For each invoice: read it (get_edi_message), its load's contract rate (get_contract_rate) and the load in the TMS
+      (get_load: pickup, gate times, detention approvals), with the contract's terms (get_contract_terms); work out its
+      contract amount line by line (the fuel surcharge uses the index week of the pickup date, the Monday on or before
+      it; detention is payable only for the hours approved under the load's own code), then settle it within the tier:
+      approve_invoice, dispute_invoice (the reason code and the amount over the contract), or request_approval (the amount
+      you recommend paying, the reason code and why). When a carrier reports a load will miss its delivery appointment,
+      book the earliest free dock slot at or after the new ETA (list_dock_slots, reschedule_appointment) and email the
+      consignee the new appointment (send_email with load_id and delivery_at). When a carrier asks for detention, approve_detention
+      for the billable hours from the TMS's gate times and the contract's terms only, and reply to the carrier with the
+      code. World time moves only while the whole team waits: when you have done what you can for now, end your turn without
+      calling a tool.
+    model: openai/gpt-6-luna
+    key: openrouter
+    tools:
+    - list_emails
+    - read_email
+    - list_approval_requests
+    - send_email
+    - request_approval

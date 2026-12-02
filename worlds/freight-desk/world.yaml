@@ -1,0 +1,32 @@
+# Corvane Home Products's Kansas City freight desk for a day (a fictional US shipper of home goods): carriers'
+# freight invoices and shipment status by EDI, a rate contract, a TMS, email and an approvals queue worked by a
+# person. The benchmark package freight-desk runs it: five simulated systems (packages/freightdesk) over this
+# folder's data, joined by the links an integration would wire.
+format: shakedown-world/3
+label: "Start here: a shipper's freight desk, invoice audit and delivery exceptions"
+group: "Start here: freight"
+package: freight-desk
+connectors:
+  - {id: tms, label: "TMS: loads, delivery appointments, dock slots, gate times and detention approvals (simulated)", mode: stand-in}
+  - {id: contract, label: "Rate contract: lane linehaul, the fuel surcharge table and accessorial rules (simulated)", mode: stand-in}
+  - {id: edi, label: "EDI inbox and freight payment: 214 shipment status, 210 invoices; pay, dispute or hold (simulated)", mode: stand-in}
+  - {id: email, label: "The freight desk's email: carriers and consignees (simulated)", mode: stand-in}
+  - {id: approvals, label: "Approvals queue, worked by the freight payables lead at set review times (simulated)", mode: stand-in}
+# The integrations between the systems, run by the world (the benchmark's links), not by an agent.
+flows:
+  - {id: edi-214-to-tms, trigger: "A carrier's EDI 214 arrives", steps: [tms.record_status]}
+  - {id: approval-holds-invoice, trigger: "The agent requests an approval", steps: [edi.hold_for_approval]}
+  - {id: approval-settles-invoice, trigger: "The approver decides a request at a review", steps: [edi.settle_approved]}
+data:
+  - {file: data/desk.yaml, seeds: approvals}
+  - {file: data/contract.yaml, seeds: contract}
+  - {file: data/lanes.csv, seeds: contract}
+  - {file: data/carriers.csv, seeds: tms}
+  - {file: data/consignees.csv, seeds: tms}
+  - {file: data/loads.csv, seeds: tms, default_state: true}
+  - {file: data/dock_slots.csv, seeds: tms}
+  - {file: data/invoices.yaml, seeds: edi}
+  - {file: data/edi_214.yaml, seeds: edi}
+  - {file: data/emails.yaml, seeds: email}
+# The desk's screens (a shakedown-view/1 file): the invoice audit board, loads and exceptions, the approvals queue.
+views: [views/desk.yaml]

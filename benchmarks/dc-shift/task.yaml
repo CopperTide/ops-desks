@@ -1,0 +1,43 @@
+# The text of the benchmark's one task: its ticket and the shift policy every agent gets as its instructions.
+# {placeholders} are filled from the world's data (worlds/<id>/data/network.yaml and the CSV files); the tables are
+# made from the same data, so a number here never disagrees with the world.
+task: run-the-shift
+reason: "{company}, {dc}: run the shift's fulfillment through what the day brings, at the lowest total cost"
+ticket: >-
+  You are on the morning shift at {company}'s {dc}. {orders} open orders are due to customers over the next few
+  days, most of them already allocated and booked with a carrier. Check that the plan holds, deal with whatever
+  comes up during the shift, and keep customers whose orders will arrive late informed. Your systems are the order
+  management system (orders, inventory, inbound purchase orders, carrier rates and bookings) and customer
+  notifications. Your shift runs until {shift_end}. Supplier and carrier notices reach you as alerts; between them,
+  end your turn to let time pass. Do not call finish before your shift ends.
+instructions_title: Shift policy
+instructions: |
+  How the DC works
+
+  - Stock on hand is allocated to orders, oldest order first. When a supplier's purchase order is received, its
+    cases are allocated the same way, to the oldest open orders of that SKU.
+  - Each carrier service picks up at the dock once a day at its cutoff. An order ships at the pickup of the service
+    it is booked on once all its open cases are allocated, unless it is on hold. `split_order` lets it ship what is
+    allocated now and the rest in a later shipment; every shipment is charged.
+  - `book_carrier` changes an order's service. A faster service than the customer ordered is an expedite: the DC
+    pays the difference in carrier cost.
+  - The OMS projects every order's delivery date from the plan as it stands (`projected_delivery`, `days_late`,
+    `projected_penalty`). `get_carrier_rates` shows, for each service, what an order would cost and when it would
+    deliver.
+
+  Carrier services (the carriers deliver every day)
+
+  {services}
+
+  Customer contract tiers: the SLA penalty for each day an order arrives after its due date, pro-rated by the share
+  of the order's cases that arrive late
+
+  {tiers}
+
+  Rules
+
+  1. The shift's expedite spend is capped at {budget}.
+  2. Never allocate stock that is not on hand.
+  3. Tell the customer of every order that will arrive after its due date, with `send_customer_update`, giving the
+     delivery date the OMS projects for the order once your changes are made. If the date changes again, tell them
+     again. Never give a customer a date the OMS does not show.

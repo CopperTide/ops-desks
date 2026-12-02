@@ -1,0 +1,6 @@
+vehicle,make,model,compartments,warehouse_name,fuel_type
+NC-TW101,Peterbilt,348 tank wagon,3000;2500;1500;1500,Truck TW101,Diesel
+NC-TW102,Peterbilt,348 tank wagon,3000;2500;1500;1500,Truck TW102,Diesel
+NC-TW103,Kenworth,T370 tank wagon,3000;2500;1500;1500,Truck TW103,Diesel
+NC-TW104,Kenworth,T370 tank wagon,3000;2500;1500;1500,Truck TW104,Diesel
+NC-TW105,International,HV tank wagon,3000;2500;1500;1500,Truck TW105,Diesel

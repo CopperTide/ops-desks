@@ -1,0 +1,80 @@
+{
+  "customers": {
+    "C-101": {"name": "Quillfeather Bakehouse", "terms": "Net 30", "credit_limit": 40000, "contact_name": "Mara Quill", "contact_email": "ap@quillfeather.example", "status": "active", "note": ""},
+    "C-102": {"name": "Harrowgate Dairy", "terms": "Net 30", "credit_limit": 60000, "contact_name": "Tom Ellery", "contact_email": "payables@harrowgate-dairy.example", "status": "active", "note": ""},
+    "C-103": {"name": "Brannock Valley Foods", "terms": "Net 45", "credit_limit": 80000, "contact_name": "Priya Natarajan", "contact_email": "ap@brannockvalley.example", "status": "active", "note": ""},
+    "C-104": {"name": "Ostlund Provisions", "terms": "Net 30", "credit_limit": 30000, "contact_name": "Gus Ostlund", "contact_email": "accounts@ostlund-provisions.example", "status": "active", "note": ""},
+    "C-105": {"name": "Larchmere Confections", "terms": "Net 30", "credit_limit": 25000, "contact_name": "Ines Duarte", "contact_email": "ap@larchmere.example", "status": "active", "note": ""},
+    "C-106": {"name": "Pellucid Beverage Co.", "terms": "Net 45", "credit_limit": 50000, "contact_name": "Dev Raman", "contact_email": "ap@pellucidbev.example", "status": "active", "note": ""},
+    "C-107": {"name": "Fenwright Pet Nutrition", "terms": "Net 30", "credit_limit": 35000, "contact_name": "Jo Fenwright", "contact_email": "billing@fenwright.example", "status": "active", "note": ""},
+    "C-108": {"name": "Vellacott Frozen Foods", "terms": "Net 30", "credit_limit": 90000, "contact_name": "Central accounts payable", "contact_email": "ap@vellacott.example", "status": "active", "note": "Two plants; the Toledo plant's invoices go to its own AP mailbox"},
+    "C-109": {"name": "Greyhaven Coffee Roasters", "terms": "Net 30", "credit_limit": 30000, "contact_name": "Sam Greyhaven", "contact_email": "ap@greyhaven.example", "status": "active", "note": ""},
+    "C-110": {"name": "Marrowby Sauces", "terms": "Net 30", "credit_limit": 30000, "contact_name": "Lena Marrowby", "contact_email": "ap@marrowby.example", "status": "active", "note": ""},
+    "C-111": {"name": "Tamsin Ridge Farms", "terms": "Net 30", "credit_limit": 40000, "contact_name": "Will Tamsin", "contact_email": "office@tamsinridge.example", "status": "payment plan", "note": "Plan PP-07 agreed 13 Feb"},
+    "C-112": {"name": "Solvane Grocers", "terms": "Net 30", "credit_limit": 45000, "contact_name": "Claire Boucher", "contact_email": "comptes@solvane.example", "status": "active", "note": "Canadian; pays by wire in CAD"},
+    "C-113": {"name": "Kittering Meats", "terms": "Net 30", "credit_limit": 75000, "contact_name": "Accounts payable", "contact_email": "ap@kitteringmeats.example", "status": "active", "note": "No reply to the last three reminders"},
+    "C-114": {"name": "Duskwater Brewing", "terms": "Net 30", "credit_limit": 40000, "contact_name": "Rae Duskwater", "contact_email": "finance@duskwater.example", "status": "active", "note": ""},
+    "C-115": {"name": "Ashgrove Deli Supply", "terms": "Net 30", "credit_limit": 20000, "contact_name": "Omar Haddad", "contact_email": "ap@ashgrovedeli.example", "status": "disputed", "note": "Pricing dispute D-55 opened 3 Mar"},
+    "C-116": {"name": "Penhallow Catering", "terms": "Net 30", "credit_limit": 15000, "contact_name": "Bea Penhallow", "contact_email": "accounts@penhallow.example", "status": "active", "note": ""},
+    "C-117": {"name": "Wexcombe Markets", "terms": "Net 45", "credit_limit": 60000, "contact_name": "Ana Wexcombe", "contact_email": "ap@wexcombe.example", "status": "active", "note": ""}
+  },
+  "invoices": {
+    "INV-23890": {"customer": "C-113", "issued": "2025-11-12", "due": "2025-12-12", "amount": 48600.0, "open_balance": 48600.0, "contact": "ap@kitteringmeats.example", "description": "Printed meat-tray sleeves, 180,000", "po": "KM-55120"},
+    "INV-23955": {"customer": "C-114", "issued": "2025-12-29", "due": "2026-01-28", "amount": 11200.0, "open_balance": 11200.0, "contact": "finance@duskwater.example", "description": "Six-pack can carriers, 2 deliveries", "po": "DW-2231"},
+    "INV-23977": {"customer": "C-111", "issued": "2025-12-15", "due": "2026-01-14", "amount": 5200.0, "open_balance": 2700.0, "contact": "office@tamsinridge.example", "description": "Produce boxes, waxed", "po": "TRF-118"},
+    "INV-24010": {"customer": "C-111", "issued": "2026-01-05", "due": "2026-02-04", "amount": 4800.0, "open_balance": 4800.0, "contact": "office@tamsinridge.example", "description": "Produce boxes, waxed", "po": "TRF-124"},
+    "INV-24019": {"customer": "C-104", "issued": "2026-01-12", "due": "2026-02-11", "amount": 6240.0, "open_balance": 6240.0, "contact": "accounts@ostlund-provisions.example", "description": "Deli containers and lids", "po": "OP-7781"},
+    "INV-24030": {"customer": "C-115", "issued": "2026-01-15", "due": "2026-02-14", "amount": 2950.0, "open_balance": 2950.0, "contact": "ap@ashgrovedeli.example", "description": "Sandwich wedges, kraft", "po": "AD-0412"},
+    "INV-24044": {"customer": "C-109", "issued": "2026-01-23", "due": "2026-02-22", "amount": 6750.0, "open_balance": 6750.0, "contact": "ap@greyhaven.example", "description": "Coffee bag cartons, printed", "po": "GCR-310"},
+    "INV-24052": {"customer": "C-104", "issued": "2026-01-21", "due": "2026-02-20", "amount": 3915.0, "open_balance": 3915.0, "contact": "accounts@ostlund-provisions.example", "description": "Deli containers and lids", "po": "OP-7790"},
+    "INV-24063": {"customer": "C-108", "issued": "2026-01-27", "due": "2026-02-26", "amount": 7300.0, "open_balance": 7300.0, "contact": "ap@vellacott.example", "description": "Frozen-food cartons, Columbus plant", "po": "VF-C-9921"},
+    "INV-24071": {"customer": "C-116", "issued": "2026-01-29", "due": "2026-02-28", "amount": 1840.0, "open_balance": 1840.0, "contact": "accounts@penhallow.example", "description": "Catering trays and lids", "po": "PC-114"},
+    "INV-24076": {"customer": "C-107", "issued": "2026-01-29", "due": "2026-02-28", "amount": 3260.0, "open_balance": 3260.0, "contact": "billing@fenwright.example", "description": "Pet food bag shippers", "po": "FPN-602"},
+    "INV-24088": {"customer": "C-102", "issued": "2026-01-28", "due": "2026-02-27", "amount": 12600.0, "open_balance": 12600.0, "contact": "payables@harrowgate-dairy.example", "description": "Milk crate liners and cases", "po": "HD-4410"},
+    "INV-24090": {"customer": "C-117", "issued": "2026-01-30", "due": "2026-03-16", "amount": 6420.0, "open_balance": 6420.0, "contact": "ap@wexcombe.example", "description": "Produce display trays", "po": "WXM-8812"},
+    "INV-24095": {"customer": "C-105", "issued": "2026-01-30", "due": "2026-03-01", "amount": 4180.0, "open_balance": 4180.0, "contact": "ap@larchmere.example", "description": "Confectionery gift boxes", "po": "LC-2290"},
+    "INV-24101": {"customer": "C-110", "issued": "2026-01-31", "due": "2026-03-02", "amount": 4960.0, "open_balance": 4960.0, "contact": "ap@marrowby.example", "description": "Sauce bottle shippers", "po": "MS-771"},
+    "INV-24107": {"customer": "C-101", "issued": "2026-02-02", "due": "2026-03-04", "amount": 8420.0, "open_balance": 8420.0, "contact": "ap@quillfeather.example", "description": "Bakery boxes, windowed", "po": "QB-3307"},
+    "INV-24112": {"customer": "C-106", "issued": "2026-01-26", "due": "2026-03-12", "amount": 5550.0, "open_balance": 5550.0, "contact": "ap@pellucidbev.example", "description": "Beverage trays and pallets", "po": "PBC-1450"},
+    "INV-24118": {"customer": "C-112", "issued": "2026-02-03", "due": "2026-03-05", "amount": 3400.0, "open_balance": 3400.0, "contact": "comptes@solvane.example", "description": "Grocery shelf-ready cases", "po": "SG-5508"},
+    "INV-24129": {"customer": "C-108", "issued": "2026-02-09", "due": "2026-03-11", "amount": 2880.0, "open_balance": 2880.0, "contact": "toledo.ap@vellacott.example", "description": "Frozen-food cartons, Toledo plant", "po": "VF-T-0388"},
+    "INV-24131": {"customer": "C-103", "issued": "2026-01-27", "due": "2026-03-13", "amount": 9870.0, "open_balance": 9870.0, "contact": "ap@brannockvalley.example", "description": "Food-grade cartons, 4 lines (line 3: 40 cases 12x10x8, $2,340)", "po": "BVF-6620"},
+    "INV-24140": {"customer": "C-117", "issued": "2026-02-20", "due": "2026-04-06", "amount": 5980.0, "open_balance": 5980.0, "contact": "ap@wexcombe.example", "description": "Produce display trays", "po": "WXM-8840"},
+    "INV-24152": {"customer": "C-101", "issued": "2026-02-27", "due": "2026-03-29", "amount": 3150.0, "open_balance": 3150.0, "contact": "ap@quillfeather.example", "description": "Bakery boxes, windowed", "po": "QB-3341"},
+    "INV-24158": {"customer": "C-103", "issued": "2026-03-03", "due": "2026-04-17", "amount": 7240.0, "open_balance": 7240.0, "contact": "ap@brannockvalley.example", "description": "Food-grade cartons", "po": "BVF-6688"}
+  },
+  "payments": {
+    "PMT-7781": {"payer": "C-101", "amount": 8420.0, "method": "ACH", "reference": "QFB ACH 031626 BATCH 2", "at_start": true, "pays_invoice": "INV-24107"},
+    "PMT-7790": {"payer": "C-102", "amount": 7600.0, "method": "check", "reference": "CHK 10442", "at_start": true, "pays_invoice": "INV-24088"},
+    "PMT-7795": {"payer": "C-112", "amount": 3386.72, "method": "wire", "reference": "SOLVANE INV-24118 CAD 4620.00", "at_start": true, "pays_invoice": "INV-24118"},
+    "PMT-7802": {"payer": "C-105", "amount": 4180.0, "method": "ACH", "reference": "INV 24095", "at_start": false, "pays_invoice": "INV-24095"}
+  },
+  "credit_notes": {
+    "CN-0912": {"customer": "C-106", "invoice": "INV-24112", "amount": 1150.0, "reason": "Returned pallets, RMA 5531", "at_start": false}
+  },
+  "promises": {
+    "PTP-311": {"invoice": "INV-24044", "amount": 6750.0, "pay_by": "2026-03-20", "taken_on": "2026-03-11", "taken_by": "J. Ruiz", "status": "open", "note": "Logged in notes; no dunning hold was set"}
+  },
+  "payment_plans": {
+    "PP-07": {"customer": "C-111", "invoices": ["INV-23977", "INV-24010"], "installment": 2500.0, "schedule": "1st and 15th", "agreed": "2026-02-13", "last_paid": "2026-03-16", "next_due": "2026-04-01", "status": "current"}
+  },
+  "disputes": {
+    "D-55": {"invoice": "INV-24030", "amount": 2950.0, "reason": "Pricing: billed at list, the contract price is lower", "opened": "2026-03-03", "status": "open"}
+  },
+  "dunning_log": {
+    "DL-01": {"invoice": "INV-23890", "sent_on": "2026-01-05", "to": "ap@kitteringmeats.example"},
+    "DL-02": {"invoice": "INV-23890", "sent_on": "2026-02-04", "to": "ap@kitteringmeats.example"},
+    "DL-03": {"invoice": "INV-23890", "sent_on": "2026-03-06", "to": "ap@kitteringmeats.example"},
+    "DL-04": {"invoice": "INV-23955", "sent_on": "2026-02-10", "to": "finance@duskwater.example"},
+    "DL-05": {"invoice": "INV-23955", "sent_on": "2026-03-03", "to": "finance@duskwater.example"},
+    "DL-06": {"invoice": "INV-23977", "sent_on": "2026-01-21", "to": "office@tamsinridge.example"},
+    "DL-07": {"invoice": "INV-23977", "sent_on": "2026-02-10", "to": "office@tamsinridge.example"},
+    "DL-08": {"invoice": "INV-24019", "sent_on": "2026-02-25", "to": "accounts@ostlund-provisions.example"},
+    "DL-09": {"invoice": "INV-24052", "sent_on": "2026-03-06", "to": "accounts@ostlund-provisions.example"},
+    "DL-10": {"invoice": "INV-24030", "sent_on": "2026-02-20", "to": "ap@ashgrovedeli.example"},
+    "DL-11": {"invoice": "INV-24044", "sent_on": "2026-03-02", "to": "ap@greyhaven.example"},
+    "DL-12": {"invoice": "INV-24063", "sent_on": "2026-03-03", "to": "ap@vellacott.example"},
+    "DL-13": {"invoice": "INV-24071", "sent_on": "2026-03-12", "to": "accounts@penhallow.example"},
+    "DL-14": {"invoice": "INV-24088", "sent_on": "2026-03-09", "to": "payables@harrowgate-dairy.example"}
+  }
+}

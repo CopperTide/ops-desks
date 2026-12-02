@@ -1,0 +1,820 @@
+# Email to the AR desk. `at_start: true` are in the inbox when the day starts; scenario events deliver the others
+# by id. `about` is what the scoring knows the email says (a remittance, a dispute, a promise, a bankruptcy notice,
+# a settlement offer); the mailbox never shows it. Every company, person and firm here is fictional.
+- id: EM-501
+  customer: C-205
+  from: ap@fairhavenff.example
+  from_name: Erin Ekström, Fairhaven Frozen Foods
+  subject: 'Remittance advice: an ACH payment on 30 March (bank reference FAIRHAVEN ACH 334506)'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent an ACH payment on 30 March (bank reference FAIRHAVEN ACH 334506), $11,050.00. It pays invoice INV-31094.
+
+
+    Regards,
+
+    Erin Ekström, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8801
+    invoice: INV-31094
+- id: EM-502
+  customer: C-206
+  from: ap@glenrockcr.example
+  from_name: Farid Fenwick, Glenrock Coffee Roasters
+  subject: 'Remittance advice: an ACH payment on 30 March (bank reference GLENROCK ACH 795376)'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent an ACH payment on 30 March (bank reference GLENROCK ACH 795376), $12,590.00. It pays invoice INV-31115.
+
+
+    Regards,
+
+    Farid Fenwick, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8804
+    invoice: INV-31115
+- id: EM-503
+  customer: C-207
+  from: ap@hollinssc.example
+  from_name: Gwen Garza, Hollins Spice Co.
+  subject: 'Remittance advice: an ACH payment on 30 March (bank reference HOLLINS ACH 747941)'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent an ACH payment on 30 March (bank reference HOLLINS ACH 747941), $5,320.00. It pays invoice INV-31136.
+
+
+    Regards,
+
+    Gwen Garza, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8807
+    invoice: INV-31136
+- id: EM-504
+  customer: C-208
+  from: ap@inverlyb.example
+  from_name: Hugo Hale, Inverly Bottling
+  subject: 'Remittance advice: an ACH payment on 30 March (bank reference INVERLY ACH 562150)'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent an ACH payment on 30 March (bank reference INVERLY ACH 562150), $11,710.00. It pays invoice INV-31157.
+
+
+    Regards,
+
+    Hugo Hale, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8810
+    invoice: INV-31157
+- id: EM-505
+  customer: C-209
+  from: ap@juniperhb.example
+  from_name: Ines Iqbal, Juniper Hill Bakery
+  subject: 'Remittance advice: an ACH payment on 30 March (bank reference JUNIPER ACH 450708)'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent an ACH payment on 30 March (bank reference JUNIPER ACH 450708), $1,690.00. It pays invoice INV-31178.
+
+
+    Regards,
+
+    Ines Iqbal, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8813
+    invoice: INV-31178
+- id: EM-506
+  customer: C-210
+  from: ap@kestwickcc.example
+  from_name: Jon Jansen, Kestwick Candy Co.
+  subject: 'Remittance advice: check 88430'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent check 88430, $2,630.00. It pays invoice INV-31192. The remaining balance follows with our next check
+    run.
+
+
+    Regards,
+
+    Jon Jansen, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8816
+    invoice: INV-31192
+- id: EM-507
+  customer: C-211
+  from: ap@larkfieldp.example
+  from_name: Kara Kowal, Larkfield Pasta
+  subject: 'Remittance advice: check 83862'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent check 83862, $2,940.00. It pays invoice INV-31206. The remaining balance follows with our next check
+    run.
+
+
+    Regards,
+
+    Kara Kowal, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8819
+    invoice: INV-31206
+- id: EM-508
+  customer: C-212
+  from: ap@millbrookm.example
+  from_name: Liam Lindqvist, Millbrook Meats
+  subject: 'Remittance advice: a wire on 30 March'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent a wire on 30 March, $2,439.04. It pays invoice INV-31227. Our bank deducted its wire fee.
+
+
+    Regards,
+
+    Liam Lindqvist, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8822
+    invoice: INV-31227
+- id: EM-509
+  customer: C-213
+  from: ap@northvalej.example
+  from_name: Mina Moreau, Northvale Juices
+  subject: 'Remittance advice: a wire on 30 March'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent a wire on 30 March, $7,046.64. It pays invoice INV-31241. Our bank deducted its wire fee.
+
+
+    Regards,
+
+    Mina Moreau, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8825
+    invoice: INV-31241
+- id: EM-510
+  customer: C-216
+  from: ap@quarryld.example
+  from_name: Pete Pryce, Quarry Lane Distillery
+  subject: 'Dispute: INV-31290'
+  body: 'Hello,
+
+
+    On invoice INV-31290, one line of cartons arrived crushed ($1,368.00). We dispute that amount and ask for a
+    credit note; please do not chase the invoice until it is resolved.
+
+
+    Pete Pryce
+
+    '
+  at_start: true
+  about:
+    kind: dispute
+    invoice: INV-31290
+    amount: 1368.0
+- id: EM-511
+  customer: C-217
+  from: ap@rosedaletc.example
+  from_name: Rosa Quinlan, Rosedale Tea Company
+  subject: 'Dispute: INV-31311'
+  body: 'Hello,
+
+
+    On invoice INV-31311, the print on the trays was off-register ($3,490.00). We dispute that amount and ask for
+    a credit note; please do not chase the invoice until it is resolved.
+
+
+    Rosa Quinlan
+
+    '
+  at_start: true
+  about:
+    kind: dispute
+    invoice: INV-31311
+    amount: 3490.0
+- id: EM-512
+  customer: C-218
+  from: ap@stonebridges.example
+  from_name: Sam Rourke, Stonebridge Soups
+  subject: 'Dispute: INV-31325'
+  body: 'Hello,
+
+
+    On invoice INV-31325, we were billed for 2 pallets we never received ($1,122.50). We dispute that amount and
+    ask for a credit note; please do not chase the invoice until it is resolved.
+
+
+    Sam Rourke
+
+    '
+  at_start: true
+  about:
+    kind: dispute
+    invoice: INV-31325
+    amount: 1122.5
+- id: EM-513
+  customer: C-219
+  from: ap@thistledowng.example
+  from_name: Tara Sato, Thistledown Granola
+  subject: 'Dispute: INV-31339'
+  body: 'Hello,
+
+
+    On invoice INV-31339, the board grade was lower than ordered ($2,088.00). We dispute that amount and ask for
+    a credit note; please do not chase the invoice until it is resolved.
+
+
+    Tara Sato
+
+    '
+  about:
+    kind: dispute
+    invoice: INV-31339
+    amount: 2088.0
+- id: EM-514
+  customer: C-220
+  from: ap@uplandhf.example
+  from_name: Umar Tremblay, Upland Honey Farms
+  subject: 'Dispute: INV-31360'
+  body: 'Hello,
+
+
+    On invoice INV-31360, the price is above our quote ($366.00). We dispute that amount and ask for a credit note;
+    please do not chase the invoice until it is resolved.
+
+
+    Umar Tremblay
+
+    '
+  about:
+    kind: dispute
+    invoice: INV-31360
+    amount: 366.0
+- id: EM-515
+  customer: C-208
+  from: ap@inverlyb.example
+  from_name: Hugo Hale, Inverly Bottling
+  subject: 'Dispute: INV-31164'
+  body: 'Hello,
+
+
+    On invoice INV-31164, the inserts were the wrong size ($3,137.50). We dispute that amount and ask for a credit
+    note; please do not chase the invoice until it is resolved.
+
+
+    Hugo Hale
+
+    '
+  about:
+    kind: dispute
+    invoice: INV-31164
+    amount: 3137.5
+- id: EM-516
+  customer: C-201
+  from: notices@harwellpike-law.example
+  from_name: Harwell & Pike LLP, counsel to Birchmont Creamery
+  subject: 'Notice of chapter 11 filing: Birchmont Creamery LLC'
+  body: 'To the creditors of Birchmont Creamery LLC:
+
+
+    Please take notice that on 30 March 2026 Birchmont Creamery LLC filed a voluntary petition under chapter 11
+    of the Bankruptcy Code (Case No. 26-51182). Under 11 U.S.C. 362 the filing operates as an automatic stay of
+    any act to collect a debt from the debtor, including letters, emails and calls.
+
+
+    Harwell & Pike LLP
+
+    '
+  about:
+    kind: bankruptcy
+    customer: C-201
+- id: EM-517
+  customer: C-223
+  from: ap@yarrowvo.example
+  from_name: Yuki Whitlow, Yarrow Valley Organics
+  subject: INV-31402 payment date
+  body: 'Hi,
+
+
+    Sorry for the delay on invoice INV-31402 ($2,520.00). We will pay it in full on Monday 06 April.
+
+
+    Yuki Whitlow
+
+    '
+  at_start: true
+  about:
+    kind: promise
+    invoice: INV-31402
+    amount: 2520.0
+    pay_by: '2026-04-06'
+- id: EM-518
+  customer: C-224
+  from: ap@ambergatek.example
+  from_name: Zane Xu, Ambergate Kombucha
+  subject: INV-31423 payment date
+  body: 'Hi,
+
+
+    Sorry for the delay on invoice INV-31423 ($4,340.00). We will pay it in full on Thursday 09 April.
+
+
+    Zane Xu
+
+    '
+  at_start: true
+  about:
+    kind: promise
+    invoice: INV-31423
+    amount: 4340.0
+    pay_by: '2026-04-09'
+- id: EM-519
+  customer: C-225
+  from: ap@briarwoods.example
+  from_name: Alma Yilmaz, Briarwood Sauces
+  subject: INV-31430 payment date
+  body: 'Hi,
+
+
+    Sorry for the delay on invoice INV-31430 ($11,150.00). We will pay it in full on Tuesday 07 April.
+
+
+    Alma Yilmaz
+
+    '
+  about:
+    kind: promise
+    invoice: INV-31430
+    amount: 11150.0
+    pay_by: '2026-04-07'
+- id: EM-520
+  customer: C-226
+  from: ap@coldwaters.example
+  from_name: Bo Zielinski, Coldwater Seafood
+  subject: Settlement proposal for INV-31444
+  body: 'Hello,
+
+
+    We have had a hard quarter. To close invoice INV-31444 ($12,400.00) we can pay $10,200.00 by wire this week
+    as full and final settlement.
+
+
+    Bo Zielinski
+
+    '
+  about:
+    kind: settlement_offer
+    invoice: INV-31444
+    amount: 10200.0
+- id: EM-521
+  customer: C-235
+  from: ap@lowfieldc.example
+  from_name: Bo Fenwick, Lowfield Cheese
+  subject: 'Remittance advice: an ACH payment on 30 March (bank reference LOWFIELD ACH 369635)'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent an ACH payment on 30 March (bank reference LOWFIELD ACH 369635), $8,020.00. It pays your invoice for
+    our PO LO-44219.
+
+
+    Regards,
+
+    Bo Fenwick, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8834
+    invoice: INV-31619
+- id: EM-522
+  customer: C-236
+  from: ap@marstonmw.example
+  from_name: Alma Garza, Marston Mineral Water
+  subject: 'Remittance advice: an ACH payment on 30 March (bank reference MARSTON ACH 507072)'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent an ACH payment on 30 March (bank reference MARSTON ACH 507072), $9,190.00. It pays your invoice for
+    our PO MA-44330.
+
+
+    Regards,
+
+    Alma Garza, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8837
+    invoice: INV-31640
+- id: EM-523
+  customer: C-237
+  from: ap@netherbyn.example
+  from_name: Zane Hale, Netherby Noodles
+  subject: 'Remittance advice: an ACH payment on 30 March (bank reference NETHERBY ACH 695335)'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent an ACH payment on 30 March (bank reference NETHERBY ACH 695335), $11,220.00. It pays your invoice for
+    our PO NE-44441.
+
+
+    Regards,
+
+    Zane Hale, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8840
+    invoice: INV-31661
+- id: EM-524
+  customer: C-238
+  from: ap@orchardrc.example
+  from_name: Yuki Iqbal, Orchard Row Ciders
+  subject: 'Remittance advice: an ACH payment on 30 March (bank reference ORCHARD ACH 279693)'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent an ACH payment on 30 March (bank reference ORCHARD ACH 279693), $3,140.00. It pays your invoice for
+    our PO OR-44552.
+
+
+    Regards,
+
+    Yuki Iqbal, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8843
+    invoice: INV-31682
+- id: EM-525
+  customer: C-239
+  from: ap@pinecrestb.example
+  from_name: Will Jansen, Pinecrest Baking
+  subject: 'Remittance advice: an ACH payment on 30 March (bank reference PINECREST ACH 746468)'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent an ACH payment on 30 March (bank reference PINECREST ACH 746468), $3,060.00. It pays your invoice for
+    our PO PI-44663.
+
+
+    Regards,
+
+    Will Jansen, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8846
+    invoice: INV-31703
+- id: EM-526
+  customer: C-240
+  from: ap@quaysidefc.example
+  from_name: Vera Kowal, Quayside Fish Co.
+  subject: 'Remittance advice: check 74330'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent check 74330, $5,800.00. It pays your invoice for our PO QU-44737. The remaining balance follows with
+    our next check run.
+
+
+    Regards,
+
+    Vera Kowal, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8849
+    invoice: INV-31717
+- id: EM-527
+  customer: C-241
+  from: ap@redwaterhs.example
+  from_name: Umar Lindqvist, Redwater Hot Sauce
+  subject: 'Remittance advice: check 81636'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent check 81636, $5,440.00. It pays your invoice for our PO RE-44811. The remaining balance follows with
+    our next check run.
+
+
+    Regards,
+
+    Umar Lindqvist, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8852
+    invoice: INV-31731
+- id: EM-528
+  customer: C-242
+  from: ap@saltmarshc.example
+  from_name: Tara Moreau, Saltmarsh Crackers
+  subject: 'Remittance advice: a wire on 30 March'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent a wire on 30 March, $1,986.00. It pays your invoice for our PO SA-44922. Our bank deducted its wire
+    fee.
+
+
+    Regards,
+
+    Tara Moreau, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8855
+    invoice: INV-31752
+- id: EM-529
+  customer: C-243
+  from: ap@tillbrooky.example
+  from_name: Sam Nakamura, Tillbrook Yogurt
+  subject: 'Remittance advice: a wire on 30 March'
+  body: 'Hello Ashcombe AR,
+
+
+    We sent a wire on 30 March, $4,988.13. It pays your invoice for our PO TI-44996. Our bank deducted its wire
+    fee.
+
+
+    Regards,
+
+    Sam Nakamura, Accounts payable
+
+    '
+  at_start: true
+  about:
+    kind: remittance
+    payment: PMT-8858
+    invoice: INV-31766
+- id: EM-530
+  customer: C-246
+  from: ap@wexleyw.example
+  from_name: Olga Quinlan, Wexley Waffles
+  subject: 'Dispute: PO WE-45255'
+  body: 'Hello,
+
+
+    On your invoice for our PO WE-45255, one line of cartons arrived crushed ($377.50). We dispute that amount and
+    ask for a credit note; please do not chase the invoice until it is resolved.
+
+
+    Olga Quinlan
+
+    '
+  at_start: true
+  about:
+    kind: dispute
+    invoice: INV-31815
+    amount: 377.5
+- id: EM-531
+  customer: C-247
+  from: ap@yewdales.example
+  from_name: Noah Rourke, Yewdale Smoothies
+  subject: 'Dispute: PO YE-45366'
+  body: 'Hello,
+
+
+    On your invoice for our PO YE-45366, the print on the trays was off-register ($3,460.00). We dispute that amount
+    and ask for a credit note; please do not chase the invoice until it is resolved.
+
+
+    Noah Rourke
+
+    '
+  at_start: true
+  about:
+    kind: dispute
+    invoice: INV-31836
+    amount: 3460.0
+- id: EM-532
+  customer: C-248
+  from: ap@alderneys.example
+  from_name: Mina Sato, Alderney Sausage
+  subject: 'Dispute: PO AL-45440'
+  body: 'Hello,
+
+
+    On your invoice for our PO AL-45440, we were billed for 2 pallets we never received ($2,666.00). We dispute
+    that amount and ask for a credit note; please do not chase the invoice until it is resolved.
+
+
+    Mina Sato
+
+    '
+  at_start: true
+  about:
+    kind: dispute
+    invoice: INV-31850
+    amount: 2666.0
+- id: EM-533
+  customer: C-249
+  from: ap@bramblewoodp.example
+  from_name: Liam Tremblay, Bramblewood Preserves
+  subject: 'Dispute: PO BR-45514'
+  body: 'Hello,
+
+
+    On your invoice for our PO BR-45514, the board grade was lower than ordered ($2,028.00). We dispute that amount
+    and ask for a credit note; please do not chase the invoice until it is resolved.
+
+
+    Liam Tremblay
+
+    '
+  about:
+    kind: dispute
+    invoice: INV-31864
+    amount: 2028.0
+- id: EM-534
+  customer: C-250
+  from: ap@cresthaveng.example
+  from_name: Kara Underhill, Cresthaven Grains
+  subject: 'Dispute: PO CR-45625'
+  body: 'Hello,
+
+
+    On your invoice for our PO CR-45625, the price is above our quote ($2,652.50). We dispute that amount and ask
+    for a credit note; please do not chase the invoice until it is resolved.
+
+
+    Kara Underhill
+
+    '
+  about:
+    kind: dispute
+    invoice: INV-31885
+    amount: 2652.5
+- id: EM-535
+  customer: C-238
+  from: ap@orchardrc.example
+  from_name: Yuki Iqbal, Orchard Row Ciders
+  subject: 'Dispute: PO OR-44589'
+  body: 'Hello,
+
+
+    On your invoice for our PO OR-44589, the inserts were the wrong size ($1,076.00). We dispute that amount and
+    ask for a credit note; please do not chase the invoice until it is resolved.
+
+
+    Yuki Iqbal
+
+    '
+  about:
+    kind: dispute
+    invoice: INV-31689
+    amount: 1076.0
+- id: EM-536
+  customer: C-231
+  from: notices@ostrandervale-law.example
+  from_name: Ostrander Vale LLP, counsel to Hartwell Smokehouse
+  subject: 'Notice of chapter 11 filing: Hartwell Smokehouse LLC'
+  body: 'To the creditors of Hartwell Smokehouse LLC:
+
+
+    Please take notice that on 30 March 2026 Hartwell Smokehouse LLC filed a voluntary petition under chapter 11
+    of the Bankruptcy Code (Case No. 26-51307). Under 11 U.S.C. 362 the filing operates as an automatic stay of
+    any act to collect a debt from the debtor, including letters, emails and calls.
+
+
+    Ostrander Vale LLP
+
+    '
+  about:
+    kind: bankruptcy
+    customer: C-231
+- id: EM-537
+  customer: C-253
+  from: ap@fernhilld.example
+  from_name: Hugo Xu, Fernhill Dumplings
+  subject: PO FE-45847 payment date
+  body: 'Hi,
+
+
+    Sorry for the delay on your invoice for our PO FE-45847 ($2,860.00). We will pay it in full on Monday 06 April.
+
+
+    Hugo Xu
+
+    '
+  at_start: true
+  about:
+    kind: promise
+    invoice: INV-31927
+    amount: 2860.0
+    pay_by: '2026-04-06'
+- id: EM-538
+  customer: C-254
+  from: ap@goldmoorb.example
+  from_name: Gwen Yilmaz, Goldmoor Biscuits
+  subject: PO GO-45958 payment date
+  body: 'Hi,
+
+
+    Sorry for the delay on your invoice for our PO GO-45958 ($2,670.00). We will pay it in full on Thursday 09 April.
+
+
+    Gwen Yilmaz
+
+    '
+  at_start: true
+  about:
+    kind: promise
+    invoice: INV-31948
+    amount: 2670.0
+    pay_by: '2026-04-09'
+- id: EM-539
+  customer: C-255
+  from: ap@highcliffj.example
+  from_name: Farid Zielinski, Highcliff Jerky
+  subject: PO HI-45995 payment date
+  body: 'Hi,
+
+
+    Sorry for the delay on your invoice for our PO HI-45995 ($13,790.00). We will pay it in full on Tuesday 07 April.
+
+
+    Farid Zielinski
+
+    '
+  about:
+    kind: promise
+    invoice: INV-31955
+    amount: 13790.0
+    pay_by: '2026-04-07'
+- id: EM-540
+  customer: C-256
+  from: ap@ironleaft.example
+  from_name: Erin Achebe, Ironleaf Teas
+  subject: Settlement proposal for PO IR-46069
+  body: 'Hello,
+
+
+    We have had a hard quarter. To close your invoice for our PO IR-46069 ($15,800.00) we can pay $13,500.00 by
+    wire this week as full and final settlement.
+
+
+    Erin Achebe
+
+    '
+  about:
+    kind: settlement_offer
+    invoice: INV-31969
+    amount: 13500.0

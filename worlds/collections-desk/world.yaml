@@ -1,0 +1,25 @@
+# Kelderwick Packaging Co.'s accounts receivable desk in Dayton, Ohio, for one business day (a fictional mid-market
+# maker of packaging selling to food and beverage producers): an AR ledger with its dunning run, the desk's mailbox
+# and the controller's approvals queue. The benchmark package collections-desk runs it: three simulated systems
+# (packages/collectionsdesk) over this folder's data, joined by the links an integration would wire. Every data file
+# is marked "Every run starts from this": an edit in the Data section changes what the next run starts from.
+format: shakedown-world/3
+label: "Start here: an AR collections desk, overdue invoices and the inbox before the dunning run"
+group: "Start here: finance"
+package: collections-desk
+connectors:
+  - {id: ledger, label: "AR ledger: customers, open invoices, cash and credit notes, promises, plans, holds, write-offs and the dunning run (simulated)", mode: stand-in}
+  - {id: email, label: "The AR desk's shared mailbox: remittances, disputes, notices; reminders out (simulated)", mode: stand-in}
+  - {id: approvals, label: "Approvals queue, worked by the controller at set review times (simulated)", mode: stand-in}
+# The integrations between the systems, run by the world (the benchmark's links), not by an agent.
+flows:
+  - {id: reminder-by-email, trigger: "The ledger sends a reminder (the agent's or the dunning run's)", steps: [email.record_sent]}
+  - {id: email-to-account, trigger: "An email arrives in the desk's mailbox", steps: [ledger.log_correspondence]}
+  - {id: escalation-holds-invoice, trigger: "The agent escalates an invoice", steps: [ledger.hold_for_escalation]}
+  - {id: decision-to-ledger, trigger: "The controller decides an escalation at a review", steps: [ledger.apply_decision]}
+data:
+  - {file: data/ledger.json, seeds: ledger, default_state: true}
+  - {file: data/policy.json, seeds: ledger, default_state: true}
+  - {file: data/emails.yaml, seeds: email, default_state: true}
+# The desk's screen (a shakedown-view/1 file): the invoice board, the dollars against the dunning run, the mailbox.
+views: [views/desk.yaml]

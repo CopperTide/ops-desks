@@ -1,0 +1,9 @@
+kind = "benchmark"
+name = "ops-dc-shift"
+version = "0.1.0"
+protocol = 1
+# The shift at the DC (fulfillment.bench): the OMS and customer notifications, one task, scored in dollars and by
+# the shift policy's rules against the do-nothing FIFO baseline.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "fulfillment.bench", "--world", "../../worlds/dc-shift", "--package", "ops-dc-shift"] }
+needs = { gpu_vram_gb = 0, services = [] }
+opt_in = true

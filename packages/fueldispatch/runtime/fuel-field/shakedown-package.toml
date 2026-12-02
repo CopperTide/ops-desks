@@ -1,0 +1,22 @@
+kind = "integration"
+name = "fuel-field"
+version = "0.1.0"
+protocol = 1
+# The fuel distributor's field (fueldispatch.field): customers' tank monitors, truck telematics and the terminals'
+# racks on the world clock. Reads the world's data from world_data; without it (the conformance check), the repo's
+# worlds/fuel-dispatch folder.
+run = { command = ["uv", "run", "--project", "../../../..", "python", "-m", "fueldispatch.field", "--world", "../../../../worlds/fuel-dispatch"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = { osrm = { type = "object", description = "where OSRM is: url, or dir/port/container for the container the part starts" } } }
+
+[[example]]
+tool = "get_tank_levels"
+args = { site_id = "H-01" }
+
+[[example]]
+tool = "get_rack_status"
+args = {}
+
+[[example]]
+tool = "start_day"
+args = {}

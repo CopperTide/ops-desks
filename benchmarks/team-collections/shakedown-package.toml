@@ -1,0 +1,9 @@
+kind = "benchmark"
+name = "team-collections"
+version = "0.1.0"
+protocol = 1
+# Desk 1 of the team design studies: the collections-desk benchmark (collectionsdesk.bench, its task text and checks)
+# on the month-end book in worlds/team-collections.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "collectionsdesk.bench", "--world", "../../worlds/team-collections", "--package", "team-collections"] }
+needs = { gpu_vram_gb = 0, services = [] }
+opt_in = true

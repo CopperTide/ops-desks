@@ -1,0 +1,15 @@
+# The pilot of the team design study on the freight audit day: D1 and D2 once each, to check the desk is neither
+# trivial nor impossible before the full experiment (team-freight-designs).
+format: shakedown-experiment/1
+label: 'Team designs on the freight audit day: pilot, D1 and D2 once'
+world: team-freight
+scenario: team-freight-audit
+setups:
+- team-freight-d1-solo
+- team-freight-d2-supervisor
+repeats:
+  per_setup: 1
+  paired_seeds: true
+budget:
+  per_run_usd: 0.5
+parent: team-freight-designs

@@ -1,0 +1,19 @@
+kind = "integration"
+name = "ar-approvals"
+version = "0.1.0"
+protocol = 1
+# The controller's approvals queue (packages/collectionsdesk, collectionsdesk.approvals). Reads the world's data from
+# world_data; without it (the conformance check), the repo's worlds/collections-desk folder.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "collectionsdesk.approvals", "--world", "../../worlds/collections-desk"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = {} }
+
+# Tool calls the conformance check (shakedown-part-check) runs, on this world's data.
+
+[[example]]
+tool = "list_escalations"
+args = {}
+
+[[example]]
+tool = "escalate"
+args = { invoice_id = "INV-23890", request = "collections_review", amount = 48600.0, note = "95 days overdue, no reply to three reminders." }

@@ -1,0 +1,20 @@
+# The team design study on the two-slip warehouse shift: the eight designs, two runs each on paired seeds, each run capped
+# at $0.50 of model spend. See https://coppertide.ai/blogs/eight-team-designs-three-desks/
+format: shakedown-experiment/1
+label: 'Team designs on the two-slip warehouse shift: eight designs, two runs each'
+world: team-warehouse
+scenario: team-warehouse-two-slips
+setups:
+- team-warehouse-d1-solo
+- team-warehouse-d2-supervisor
+- team-warehouse-d3-peers
+- team-warehouse-d4-owners
+- team-warehouse-d5-single-writer
+- team-warehouse-d6-maker-checker
+- team-warehouse-d7-pipeline
+- team-warehouse-d8-independent
+repeats:
+  per_setup: 2
+  paired_seeds: true
+budget:
+  per_run_usd: 0.5

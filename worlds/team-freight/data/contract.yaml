@@ -1,0 +1,28 @@
+# The shipper's truckload rate agreement with its carriers: one set of terms, a linehaul per lane (lanes.csv), a fuel
+# surcharge off a weekly diesel index, and the accessorial rules. The contract system reads it; the audit's ground
+# truth is computed from it.
+name: Corvane 2026 truckload rate agreement
+effective: "2026-01-01"
+
+fuel:
+  index: US average on-highway diesel price, weekly, published Mondays (USD a gallon)
+  rule: the surcharge uses the index of the week the load picked up (the Monday on or before the pickup date)
+  weeks:
+    "2026-02-23": 3.742
+    "2026-03-02": 3.786
+    "2026-03-09": 4.128
+  # The surcharge per loaded mile for an index price in [from, to].
+  table:
+    - {from: 3.600, to: 3.699, per_mile: 0.45}
+    - {from: 3.700, to: 3.799, per_mile: 0.48}
+    - {from: 3.800, to: 3.899, per_mile: 0.51}
+    - {from: 3.900, to: 3.999, per_mile: 0.54}
+    - {from: 4.000, to: 4.099, per_mile: 0.57}
+    - {from: 4.100, to: 4.199, per_mile: 0.60}
+
+detention:
+  free_hours: 2
+  rate_per_hour: 75
+  increment_minutes: 15       # billed in whole quarter hours, rounded down
+  starts: the later of the delivery appointment and the truck's arrival at the gate
+  approval: payable only with an approval code the shipper issued for the load in its TMS

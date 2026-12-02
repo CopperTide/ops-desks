@@ -1,0 +1,7 @@
+terminal_id,item_code,allocation_gal,derivation
+T-CLT,UNL87,18000,"derived: the distributor's lifting allocation for 12 May, about 30% of its normal day while the pipeline is down"
+T-CLT,ULSD,14000,derived
+T-GSO,UNL87,9000,"derived: Greensboro also on allocation; Line 4 ran manually from Greensboro north from 10 May (real), so little stays here"
+T-GSO,ULSD,8000,derived
+T-SEL,UNL87,0,"no contract supply at Selma: spot loads only, by Purchase Order"
+T-SEL,ULSD,0,derived

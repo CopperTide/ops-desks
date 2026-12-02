@@ -1,0 +1,8 @@
+customer,customer_group,priority,contract,contact_name,contact_phone
+Larkwood Markets,Retail Station,false,Supply agreement: keep-full deliveries at four stations,Priya Raman,704-555-0141
+Pinebrook Fuel Stops,Retail Station,false,Supply agreement: keep-full deliveries at three stations,Marcus Ellery,704-555-0187
+Halvorsen Petroleum,Retail Station,false,Supply agreement: keep-full deliveries at four stations,Jo Halvorsen,704-555-0123
+Mabry Corner Stores,Retail Station,false,Supply agreement: keep-full deliveries at three stations,Terrence Mabry,704-555-0166
+Riverbend Regional Hospital,Priority,true,"Priority contract: ambulance fleet and emergency generators are never to run dry; $750 an hour penalty",Facilities desk,704-555-0110
+County Emergency Fleet Services,Priority,true,"Priority contract: police, fire and EMS fueling depot is never to run dry; $750 an hour penalty",Fleet duty officer,704-555-0199
+Northside School Transportation,Fleet,false,School bus yard: diesel for the morning and afternoon routes,Transportation office,704-555-0152

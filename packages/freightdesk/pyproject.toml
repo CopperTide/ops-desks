@@ -1,0 +1,18 @@
+[project]
+name = "freightdesk"
+version = "0.1.0"
+description = "A shipper's freight desk as Shakedown parts (TMS, rate contract, EDI and freight payment, email, approvals) and its benchmark"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["shakedown-part", "pyyaml>=6"]
+
+[tool.uv.sources]
+shakedown-part = { path = "../../../Shakedown/kits/python", editable = true }
+
+[build-system]
+requires = ["uv_build>=0.10,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "freightdesk"

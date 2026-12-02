@@ -1,0 +1,9 @@
+kind = "benchmark"
+name = "team-warehouse"
+version = "0.1.0"
+protocol = 1
+# Desk 2 of the team design studies: the dc-shift benchmark (fulfillment.bench, its task text and checks) on the
+# two-slip shift in worlds/team-warehouse.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "fulfillment.bench", "--world", "../../worlds/team-warehouse", "--package", "team-warehouse"] }
+needs = { gpu_vram_gb = 0, services = [] }
+opt_in = true

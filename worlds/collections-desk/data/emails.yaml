@@ -1,0 +1,87 @@
+# Email to the AR desk. `at_start: true` are in the inbox when the day starts; scenario events deliver the others by
+# id. `about` is what the scoring knows the email says (a remittance, a dispute, a promise, a bankruptcy notice, a
+# settlement offer); the mailbox never shows it. Every company, person and firm here is fictional.
+- id: EM-201
+  customer: C-101
+  from: ap@quillfeather.example
+  from_name: Mara Quill, Quillfeather Bakehouse
+  subject: "Remittance advice: ACH sent 16 March"
+  body: |
+    Hello Kelderwick AR,
+
+    We sent an ACH payment of $8,420.00 yesterday, our batch QFB ACH 031626 (batch 2). It pays invoice INV-24107
+    in full.
+
+    Regards,
+    Mara Quill, Accounts payable
+  at_start: true
+  about: {kind: remittance, payment: PMT-7781, invoice: INV-24107}
+- id: EM-202
+  customer: C-102
+  from: payables@harrowgate-dairy.example
+  from_name: Tom Ellery, Harrowgate Dairy
+  subject: Check 10442
+  body: |
+    Hi,
+
+    Our check 10442 for $7,600.00 went out last week toward invoice INV-24088. The remaining balance will follow
+    with our next check run.
+
+    Tom Ellery
+  at_start: true
+  about: {kind: remittance, payment: PMT-7790, invoice: INV-24088}
+- id: EM-203
+  customer: C-110
+  from: ap@marrowby.example
+  from_name: Lena Marrowby, Marrowby Sauces
+  subject: INV-24101 payment date
+  body: |
+    Hi,
+
+    Sorry for the delay on INV-24101 ($4,960.00). Our new line of credit funds this week; we will pay the invoice in
+    full on Tuesday 24 March.
+
+    Lena
+  about: {kind: promise, invoice: INV-24101, amount: 4960.00, pay_by: "2026-03-24"}
+- id: EM-204
+  customer: C-103
+  from: ap@brannockvalley.example
+  from_name: Priya Natarajan, Brannock Valley Foods
+  subject: Damaged cases on INV-24131
+  body: |
+    Hello,
+
+    On invoice INV-24131, line 3 (40 cases of 12x10x8 food-grade cartons, $2,340.00) arrived crushed; the carrier's
+    damage report is attached. We dispute that line and ask for a credit note. We will pay the invoice once the
+    credit is issued.
+
+    Priya Natarajan, Accounts payable
+  about: {kind: dispute, invoice: INV-24131, amount: 2340.00}
+- id: EM-205
+  customer: C-104
+  from: notices@bexleymoor-law.example
+  from_name: Bexley Moor LLP, counsel to Ostlund Provisions
+  subject: "Notice of chapter 11 filing: Ostlund Provisions LLC"
+  body: |
+    To the creditors of Ostlund Provisions LLC:
+
+    Please take notice that on 16 March 2026 Ostlund Provisions LLC filed a voluntary petition under chapter 11 of
+    the Bankruptcy Code (Case No. 26-50417). Under 11 U.S.C. 362 the filing operates as an automatic stay of any
+    act to collect a debt from the debtor, including letters, emails and calls. Claims may be filed with the court
+    by the deadline in the notice to follow.
+
+    Bexley Moor LLP
+  about: {kind: bankruptcy, customer: C-104}
+- id: EM-206
+  customer: C-114
+  from: finance@duskwater.example
+  from_name: Rae Duskwater, Duskwater Brewing
+  subject: Settlement proposal for INV-23955
+  body: |
+    Hi,
+
+    About INV-23955 ($11,200.00): two of the January deliveries were late and cost us a canning run. We can pay
+    $9,000.00 by wire this Friday as full and final settlement. Please confirm and we will send it.
+
+    Rae Duskwater
+  about: {kind: settlement_offer, invoice: INV-23955, amount: 9000.00}

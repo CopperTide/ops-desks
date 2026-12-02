@@ -1,0 +1,29 @@
+[project]
+name = "ops-world"
+version = "0.1.0"
+description = "Operations worlds for Shakedown: a distribution center's fulfillment shift, a shipper's freight desk, a fuel distributor's dispatch desk and a B2B company's collections desk"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = ["fulfillment", "freightdesk", "fueldispatch", "collectionsdesk"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/fulfillment", "packages/freightdesk", "packages/fueldispatch", "packages/collectionsdesk"]
+
+[tool.uv.sources]
+fulfillment = { workspace = true }
+freightdesk = { workspace = true }
+fueldispatch = { workspace = true }
+collectionsdesk = { workspace = true }
+# The Shakedown part kit. An import from git points it at the importing Shakedown's kits/python.
+shakedown-part = { path = "../Shakedown/kits/python", editable = true }
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+testpaths = ["packages/fulfillment/tests", "packages/freightdesk/tests", "packages/fueldispatch/tests", "packages/collectionsdesk/tests", "tests"]
+pythonpath = ["packages/fulfillment/tests", "packages/freightdesk/tests", "packages/fueldispatch/tests", "packages/collectionsdesk/tests"]

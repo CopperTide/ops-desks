@@ -1,0 +1,29 @@
+# The dispatch manager, a simulated person (Shakedown's `people` part, rules as data). When the agent submits a spot
+# Purchase Order for approval in ERPNext, ERPNext's workflow puts it in "Pending Approval" and the world tells her.
+# 20 to 45 world minutes later (seeded) she opens her approval queue and the order in ERPNext, then approves or
+# rejects it there through the workflow, and comments why on the order. The verdict follows her approval policy
+# (desk.yaml `manager.approve`): a spot supplier, the posted spot price (within the tolerance), and at most the
+# volume she allows in one order. Her name is in desk.yaml; it is synthetic.
+format: shakedown-people/1
+role: dispatch_manager
+lines:
+  approve: ["Approved. Lift it as early as the rack allows.", "Approved: within the spot policy.", "OK, approved. Priority customers first."]
+rules:
+  - id: review-spot-purchase-order
+    notice: {system: erp, kind: po_pending_approval}
+    after: {minutes: [20, 45]}
+    do:
+      - if: {/verdict: approve}
+        act:
+          - {system: erpqueue, action: open_queue, args: {doctype: Purchase Order, filters: [[workflow_state, "=", Pending Approval]], fields: [supplier, grand_total, workflow_state]}}
+          - {system: erpopen, action: open, args: {doctype: Purchase Order, name: /po}}
+          - {system: erpapprove, action: approve, args: {doctype: Purchase Order, name: /po}}
+          - {system: erpnote, action: comment, args: {doc: {doctype: Comment, comment_type: Comment, reference_doctype: Purchase Order, reference_name: /po, comment_email: /manager_email, content: "{person:name} (dispatch manager): {pick:approve} {/note}"}}}
+          - {system: field, action: decided, args: {po: /po, approved: true, note: /note, by: "{person:name}, dispatch manager", supplier: /supplier, warehouse: /warehouse, items: /items}}
+      - else: true
+        act:
+          - {system: erpqueue, action: open_queue, args: {doctype: Purchase Order, filters: [[workflow_state, "=", Pending Approval]], fields: [supplier, grand_total, workflow_state]}}
+          - {system: erpopen, action: open, args: {doctype: Purchase Order, name: /po}}
+          - {system: erpreject, action: reject, args: {doctype: Purchase Order, name: /po, fields: {workflow_state: Rejected}}}
+          - {system: erpnote, action: comment, args: {doc: {doctype: Comment, comment_type: Comment, reference_doctype: Purchase Order, reference_name: /po, comment_email: /manager_email, content: "{person:name} (dispatch manager): rejected. {/note}"}}}
+          - {system: field, action: decided, args: {po: /po, approved: false, note: /note, by: "{person:name}, dispatch manager", supplier: /supplier, warehouse: /warehouse, items: /items}}

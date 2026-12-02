@@ -1,0 +1,18 @@
+kind = "integration"
+name = "freight-approvals"
+version = "0.1.2"
+protocol = 1
+# The approvals queue (packages/freightdesk, freightdesk.approvals) worked by the approver desk.yaml names.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "freightdesk.approvals", "--world", "../../worlds/freight-desk"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = {} }
+
+# Tool calls the conformance check (shakedown-part-check) runs, on this world's data.
+
+[[example]]
+tool = "list_approval_requests"
+args = {}
+
+[[example]]
+tool = "request_approval"
+args = { invoice_id = "KSL-30452", recommended_pay = 0, reason_code = "duplicate", note = "Duplicate of KSL-30417." }

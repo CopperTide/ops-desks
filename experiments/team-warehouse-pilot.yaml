@@ -1,0 +1,15 @@
+# The pilot of the team design study on the two-slip warehouse shift: D1 and D2 once each, to check the desk is neither
+# trivial nor impossible before the full experiment (team-warehouse-designs).
+format: shakedown-experiment/1
+label: 'Team designs on the two-slip warehouse shift: pilot, D1 and D2 once'
+world: team-warehouse
+scenario: team-warehouse-two-slips
+setups:
+- team-warehouse-d1-solo
+- team-warehouse-d2-supervisor
+repeats:
+  per_setup: 1
+  paired_seeds: true
+budget:
+  per_run_usd: 0.5
+parent: team-warehouse-designs

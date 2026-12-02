@@ -1,0 +1,9 @@
+# The AR desk's day with the one-agent desk on two models, once each. Each run is scored in expected cash against the
+# dunning run alone (no agent) and capped at $1 of model spend.
+format: shakedown-experiment/1
+label: "Start here: AR collections day, collections agent on DeepSeek vs GPT-6 Luna"
+world: collections-desk
+scenario: collections-day
+setups: [collections-agent-deepseek, collections-agent-gpt-luna]
+repeats: {per_setup: 1, paired_seeds: true}
+budget: {per_run_usd: 1}

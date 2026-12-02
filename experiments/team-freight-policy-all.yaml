@@ -1,0 +1,18 @@
+# Follow-up on the freight audit day: the four designs in which an agent other than the lead settles invoices
+# without the lead's review (D2, D3, D7, D8), rerun with the autonomy tier in every agent's role. Two runs each, $0.50 a
+# run. See https://coppertide.ai/blogs/eight-team-designs-three-desks/
+format: shakedown-experiment/1
+label: 'Team designs on the freight audit day: the tier in every role (D2, D3, D7, D8)'
+world: team-freight
+scenario: team-freight-audit
+setups:
+- team-freight-d2-supervisor-policy-all
+- team-freight-d3-peers-policy-all
+- team-freight-d7-pipeline-policy-all
+- team-freight-d8-independent-policy-all
+repeats:
+  per_setup: 2
+  paired_seeds: true
+budget:
+  per_run_usd: 0.5
+parent: team-freight-designs

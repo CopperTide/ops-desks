@@ -1,0 +1,18 @@
+kind = "integration"
+name = "freight-email"
+version = "0.1.2"
+protocol = 1
+# The freight desk's email (packages/freightdesk, freightdesk.mail) over the world folder's emails.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "freightdesk.mail", "--world", "../../worlds/freight-desk"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = {} }
+
+# Tool calls the conformance check (shakedown-part-check) runs, on this world's data.
+
+[[example]]
+tool = "list_emails"
+args = {}
+
+[[example]]
+tool = "send_email"
+args = { to = "columbus.receiving@lindqvist-market.example", subject = "L-4404 delivery", body = "New appointment.", load_id = "L-4404", delivery_at = "2026-03-11T17:00" }

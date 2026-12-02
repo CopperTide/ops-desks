@@ -1,0 +1,123 @@
+# The collections desk's screen for whoever watches a run: the AR manager, or the engineer debugging the agent with
+# them. Every binding reads a part's documents: the ledger's invoices (with the truth beside what the ledger shows),
+# its reminders and its dollars against the dunning run alone, the controller's queue and the mailbox.
+format: shakedown-view/1
+label: Collections desk
+part: ledger
+
+styles:
+  invoice:
+    - {where: {wrongly_dunned: true}, tone: critical, label: Wrongly dunned}
+    - {where: {status: closed}, tone: done, label: Closed}
+    - {where: {status: "with controller"}, tone: active, label: Controller}
+    - {where: {status: "on hold"}, tone: done, label: On hold}
+    - {where: {status: "not due"}, tone: neutral, label: Not due}
+    - {tone: warn, label: Overdue}
+  reminder:
+    - {where: {wrong: true}, tone: critical, label: Wrong}
+    - {tone: done, label: OK}
+  request:
+    - {where: {status: pending}, tone: active, label: Pending}
+    - {tone: done, label: Approved}
+  gain:
+    - {where: {value: {">": 0}}, tone: done}
+    - {tone: critical}
+  leak:
+    - {where: {value: {">": 0}}, tone: critical}
+    - {tone: done}
+  event:
+    - {where: {kind: alert}, tone: critical}
+    - {where: {kind: disruption}, tone: active}
+    - {where: {kind: dunning_run}, tone: warn}
+    - {where: {kind: escalation_decided}, tone: done}
+    - {tone: neutral}
+
+panels:
+  money:
+    kind: kpis
+    items:
+      - {label: Cash at stake, value: {key: kpi/cash, field: cash_at_stake}, format: usd}
+      - {label: Expected in 30 days, value: {key: kpi/cash, field: expected_cash}, format: usd}
+      - {label: Dunning run alone, value: {key: kpi/cash, field: baseline}, format: usd}
+      - {label: Vs dunning run, value: {key: kpi/cash, field: vs_baseline}, format: usd, style: gain}
+      - {label: Reminders sent, value: {key: kpi/cash, field: reminders_sent}, format: int}
+      - {label: Wrongful reminders, value: {key: kpi/cash, field: wrongful_reminders}, format: int, style: leak}
+      - {label: Escalations, value: {key: kpi/cash, field: escalations}, format: int}
+      - {label: Unapplied cash, value: {key: kpi/cash, field: unapplied_cash}, format: usd, style: leak}
+
+  invoices:
+    kind: board
+    title: Invoices
+    data: {find: "invoice/*"}
+    columns:
+      - {field: invoice, label: Invoice}
+      - {field: customer, label: Customer}
+      - {field: balance, label: Balance, format: usd}
+      - {field: days_overdue, label: Days late}
+      - {field: action, label: Agent did}
+      - {field: finding, label: Truth}
+      - {field: wrong, label: Wrong}
+      - {field: status, label: Status, format: chip}
+    sort: {field: days_overdue, desc: true}
+    style: invoice
+    filters:
+      - {id: overdue, label: Overdue, where: {days_overdue: {">": 0}}}
+      - {id: wrong, label: Wrongly dunned, where: {wrongly_dunned: true}}
+
+  reminders:
+    kind: board
+    title: Reminders
+    data: {find: "reminder/*"}
+    columns:
+      - {field: at, label: At}
+      - {field: invoice, label: Invoice}
+      - {field: to, label: To}
+      - {field: amount, label: Amount, format: usd}
+      - {field: by, label: By}
+      - {field: finding, label: Verdict}
+      - {field: wrong, label: Wrong, format: chip}
+    sort: {field: n}
+    style: reminder
+
+  queue:
+    kind: board
+    title: Controller
+    data: {part: approvals, find: "request/*"}
+    columns:
+      - {field: id, label: Request}
+      - {field: invoice_id, label: Invoice}
+      - {field: customer, label: Customer}
+      - {field: request, label: Request}
+      - {field: amount, label: Amount, format: usd}
+      - {field: note, label: Agent's note}
+      - {field: status, label: Status, format: chip}
+    style: request
+
+  events:
+    kind: feed
+    title: Arrivals and runs
+    kinds: [alert, disruption, cash_applied, hold, write_off, escalation_requested, escalation_decided, dunning_run]
+    style: event
+    top: 60
+
+  mail:
+    kind: chat
+    title: Email
+    data: {part: email, find: "email/*"}
+    from: sender
+    text: text
+    sort: {field: n}
+    right: [Dayton accounts receivable desk]
+    top: 60
+
+screens:
+  - id: desk
+    label: Invoices
+    areas: ["money money", "invoices mail"]
+    columns: "minmax(0, 3fr) minmax(320px, 1fr)"
+    rows: "auto minmax(0, 1fr)"
+  - id: reminders
+    label: Reminders and controller
+    areas: ["money money", "reminders events", "queue events"]
+    columns: "minmax(0, 3fr) minmax(300px, 1fr)"
+    rows: "auto minmax(0, 2fr) minmax(0, 1fr)"

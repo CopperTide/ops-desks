@@ -1,0 +1,3 @@
+item_code,item_name,uom,valuation_rate,eia_series
+UNL87,Regular unleaded gasoline 87 (E10),Gallon Liquid (US),2.18,EER_EPMRU_PF4_RGC_DPG
+ULSD,Ultra-low sulfur diesel No. 2,Gallon Liquid (US),2.11,EER_EPD2DXL0_PF4_RGC_DPG

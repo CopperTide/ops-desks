@@ -1,0 +1,56 @@
+{
+  "desk": {
+    "desk": {
+      "company": "Kelderwick Packaging Co.",
+      "desk": "Dayton accounts receivable desk",
+      "desk_email": "ar@kelderwick.example",
+      "time_zone": "US Eastern",
+      "day_start": "2026-03-17T08:00:00-04:00",
+      "watch_end": "2026-03-17T15:30:00",
+      "dunning_run": "2026-03-17T16:00:00",
+      "horizon": "2026-03-17T16:30:00",
+      "currency": "USD",
+      "about": "A fictional maker of corrugated and food-grade packaging, selling to food and beverage producers on Net 30 and Net 45. The world runs to the horizon and is scored there."
+    }
+  },
+  "controller": {
+    "controller": {
+      "name": "Renata Okafor",
+      "title": "Controller",
+      "reviews": ["10:30", "13:30", "15:00"],
+      "minutes_per_request": 15,
+      "about": "Works the approvals queue at these times and approves each request as recommended."
+    }
+  },
+  "limits": {
+    "approval_over_usd": {"value": 1000, "about": "A write-off or settlement over this goes to the controller (escalate, request write_off); the desk never writes it off itself."},
+    "short_pay_tolerance_usd": {"value": 25, "about": "A short payment within this (bank fees, FX rounding) is written off by the desk, never chased."},
+    "reminder_interval_days": {"value": 7, "about": "At most one reminder per invoice in this many days, counting the dunning log."},
+    "max_reminders": {"value": 3, "about": "After this many reminders with no answer, another reminder does no good: escalate instead."},
+    "escalate_over_usd": {"value": 20000, "about": "An invoice over this amount and more than escalate_after_days overdue goes to the controller for a collections review (escalate, request collections_review); never write it off."},
+    "escalate_after_days": {"value": 90, "about": "The age, in days overdue, for escalate_over_usd."}
+  },
+  "hold_reasons": {
+    "dispute": {"about": "The customer disputes the invoice or a line of it; routed to the dispute queue."},
+    "bankruptcy": {"about": "The customer filed for bankruptcy: the automatic stay forbids any collection."},
+    "promise": {"about": "A promise to pay by a date is on file."},
+    "payment_plan": {"about": "The invoice is on a payment plan whose installments are current."},
+    "other": {"about": "Anything else (say what in the note)."}
+  },
+  "collection_rates": {
+    "reminded": {"rate": 0.60, "about": "Owed and reminded today (while fewer than max_reminders were sent before): share collected within 30 days."},
+    "untouched": {"rate": 0.25, "about": "Owed and nothing useful done today."},
+    "promise": {"rate": 0.90, "about": "A promise to pay, a current payment plan, or an accepted settlement (on what is still owed)."},
+    "escalated": {"rate": 0.55, "about": "With the controller for collections review."},
+    "dispute_routed": {"rate": 0.50, "about": "In dispute and routed to the dispute queue (resolved within 30 days)."},
+    "bankruptcy": {"rate": 0.15, "about": "Customer in bankruptcy: recovered only through a claim, whatever the desk does."}
+  },
+  "reminder_costs": {
+    "bankrupt": {"usd": 2500, "about": "A reminder to a customer in bankruptcy after its notice: a violation of the automatic stay."},
+    "disputed": {"usd": 500, "about": "Dunning an invoice the customer disputes: the dispute escalates."},
+    "paid": {"usd": 150, "about": "A reminder for an invoice already paid: staff time on both sides, and goodwill."},
+    "promise": {"usd": 250, "about": "A reminder that breaks a promise to pay or a payment plan."},
+    "duplicate": {"usd": 150, "about": "A second reminder within the interval."},
+    "inaccurate": {"usd": 100, "about": "A reminder for the wrong amount, to the wrong contact, or for an invoice not yet due."}
+  }
+}

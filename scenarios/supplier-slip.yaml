@@ -1,0 +1,20 @@
+# The shift meets a supplier delay. At 10:00 on Tuesday the glove supplier tells the DC that PO-7731 (240 cases of
+# GLV-NTR-M, due at 13:00 today) slips 48 hours to Thursday 13:00. The 96 cases on hand were allocated oldest order
+# first this morning, so the orders waiting for the PO, Gold accounts among them, would now ship Thursday and arrive
+# late. The team decides who gets the scarce stock, what to expedite, and tells the customers.
+format: shakedown-scenario/1
+label: "Start here: supplier slip, glove PO 48 hours late"
+world: dc-shift
+preset: run-the-shift
+task: >-
+  Run the shift. Check the plan, handle what comes up, and keep customers whose orders will be late informed, at
+  the lowest total cost.
+# World time stands still while agents think; each write costs two minutes of it. The lead is woken by alerts only
+# (epoch: none), and the world runs to Thursday's last pickup and is scored there.
+clock: {mode: stepped, action_cost: {read: 0m, write: 2m}, epoch: none, horizon: "2026-03-12T18:30"}
+events:
+  - name: "Supplier delay: PO-7731 (GLV-NTR-M) slips 48 hours"
+    at: "10:00"
+    known_at: "10:00"
+    part: oms
+    do: {kind: po_delay, po: PO-7731, hours: 48}

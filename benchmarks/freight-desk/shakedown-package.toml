@@ -1,0 +1,10 @@
+kind = "benchmark"
+name = "freight-desk"
+version = "0.1.2"
+protocol = 1
+# A shipper's freight desk for a day (freightdesk.bench): the TMS, the rate contract, the EDI inbox and freight
+# payment, email and the approvals queue, one task, scored in dollars and by named checks against paying every
+# invoice as billed.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "freightdesk.bench", "--world", "../../worlds/freight-desk", "--package", "freight-desk"] }
+needs = { gpu_vram_gb = 0, services = [] }
+opt_in = true

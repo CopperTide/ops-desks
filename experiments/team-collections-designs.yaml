@@ -1,0 +1,20 @@
+# The team design study on the month-end collections: the eight designs, two runs each on paired seeds, each run capped
+# at $0.50 of model spend. See https://coppertide.ai/blogs/eight-team-designs-three-desks/
+format: shakedown-experiment/1
+label: 'Team designs on the month-end collections: eight designs, two runs each'
+world: team-collections
+scenario: team-collections-month-end
+setups:
+- team-collections-d1-solo
+- team-collections-d2-supervisor
+- team-collections-d3-peers
+- team-collections-d4-owners
+- team-collections-d5-single-writer
+- team-collections-d6-maker-checker
+- team-collections-d7-pipeline
+- team-collections-d8-independent
+repeats:
+  per_setup: 2
+  paired_seeds: true
+budget:
+  per_run_usd: 0.5

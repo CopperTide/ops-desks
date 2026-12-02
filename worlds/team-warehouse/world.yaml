@@ -1,0 +1,21 @@
+# Marlow Clinical Supply Co.'s Romeoville distribution center over three days (a fictional distributor of lab and
+# safety supplies): 42 open orders, five SKUs and two supplier slips at once, with one $350 expedite budget for
+# the whole shift. The OMS refuses to allocate stock that is not on hand but not spending past the budget; only the
+# policy and the scoring hold it. The second desk of the team design studies
+# (https://coppertide.ai/blogs/eight-team-designs-three-desks/): low volume, shared scarce resources. The benchmark package
+# team-warehouse runs it on the dc-shift systems (packages/fulfillment) over this folder's data; every file is marked
+# "Every run starts from this".
+format: shakedown-world/3
+label: "Team designs, desk 2: a warehouse shortage with one shared budget"
+group: "Team design studies"
+package: team-warehouse
+connectors:
+  - {id: oms, label: "Order management: orders, inventory, inbound purchase orders, carrier rates and bookings (simulated)", mode: stand-in}
+  - {id: notify, label: "Customer notifications: order updates with a promised delivery date (simulated)", mode: stand-in}
+data:
+  - {file: data/network.yaml, seeds: oms, default_state: true}
+  - {file: data/orders.csv, seeds: oms, default_state: true}
+  - {file: data/skus.csv, seeds: oms, default_state: true}
+  - {file: data/inbound.csv, seeds: oms, default_state: true}
+  - {file: data/customers.csv, seeds: oms, default_state: true}
+views: [views/shift.yaml]

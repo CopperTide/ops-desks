@@ -1,0 +1,15 @@
+customer,name,tier
+C-01,Riverbend Health Network,gold
+C-02,Alder Peak Laboratories,gold
+C-03,Northgate Surgical Centers,gold
+C-04,Lakeshore Dental Group,silver
+C-05,Prairie View Veterinary,silver
+C-06,Bellwood Senior Living,silver
+C-07,Fox Valley Urgent Care,standard
+C-08,Maple Street Clinic,standard
+C-09,Ironwood Manufacturing,standard
+C-10,Cobalt Food Processing,silver
+C-11,Harlow Janitorial Services,standard
+C-12,Elm Court Pharmacy,standard
+C-13,Granite Ridge Schools,standard
+C-14,Tidewater Research Institute,gold

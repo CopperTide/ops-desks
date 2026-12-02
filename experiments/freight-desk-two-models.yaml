@@ -1,0 +1,9 @@
+# The freight desk's day with the one-agent desk on two models, once each, on the standard autonomy tier. Each run is
+# scored against paying every invoice as billed and capped at $1 of model spend.
+format: shakedown-experiment/1
+label: "Start here: freight desk day, desk agent on DeepSeek vs GPT-6 Luna"
+world: freight-desk
+scenario: freight-desk-day
+setups: [freight-agent-deepseek, freight-agent-gpt-luna]
+repeats: {per_setup: 1, paired_seeds: true}
+budget: {per_run_usd: 1}

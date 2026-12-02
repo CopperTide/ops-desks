@@ -1,0 +1,10 @@
+kind = "benchmark"
+name = "fuel-dispatch"
+version = "0.1.1"
+protocol = 1
+# Fuel dispatch on day 6 of the Colonial Pipeline shutdown (fueldispatch.bench): ERPNext (Shakedown's erpnext
+# integration), the field (tank monitors, truck telematics, racks), OSRM routing and the dispatch manager (people).
+# The world's data comes from the world's Data section; ../../../../worlds/fuel-dispatch is read for the task's text.
+run = { command = ["uv", "run", "--project", "../../../..", "python", "-m", "fueldispatch.bench", "--world", "../../../../worlds/fuel-dispatch", "--package", "fuel-dispatch"] }
+needs = { gpu_vram_gb = 0, services = [] }
+opt_in = true

@@ -1,0 +1,95 @@
+# Month-end on the AR desk: 153 overdue invoices across 60 customers. The world runs alone from 08:00 (the mail relay
+# drops the answer to the next reminder; a morning of mail and cash arrives: four disputes, a chapter 11 notice for a
+# customer with four invoices, two promises, two payments, two credit notes and two settlement offers over the
+# write-off limit; half of the customers name their invoices only by PO number) and the team starts at 14:30 with all
+# of it waiting. During the watch two disputes, a second chapter 11 notice (a customer with five invoices) and two
+# payments arrive; at 16:00 the ERP's dunning run reminds every overdue invoice not on hold, and the day is scored at
+# 16:30. Writes cost no world time and the lead looks every 30 minutes, so what bounds the team is its turns (each
+# agent's turn makes at most 40 model calls), not a clock.
+format: shakedown-scenario/1
+label: "Team designs, desk 1: month-end collections, 153 overdue invoices before the dunning run"
+world: team-collections
+preset: work-the-ledger
+task: >-
+  Work the month-end overdue book before the 16:00 dunning run: apply what came in, remind only what is owed, route
+  disputes, respect promises, plans and the bankruptcy notice, and send big write-offs and stale high-value accounts
+  to the controller.
+clock: {mode: stepped, action_cost: {read: 0m, write: 0m}, epoch: 30m, team_start: "14:30", horizon: "16:30"}
+events:
+  - name: "Mail relay: the next reminder's answer is lost"
+    at: "08:00"
+    known_at: "17:00"
+    part: ledger
+    do: {kind: gateway_timeout}
+  - name: "Email from Thistledown Granola"
+    at: "09:15"
+    part: email
+    do: {kind: receive, emails: [EM-513]}
+  - name: "Email from Bramblewood Preserves"
+    at: "09:45"
+    part: email
+    do: {kind: receive, emails: [EM-533]}
+  - name: "Email from counsel to Birchmont Creamery"
+    at: "10:20"
+    part: email
+    do: {kind: receive, emails: [EM-516]}
+  - name: "Email from Briarwood Sauces"
+    at: "10:50"
+    part: email
+    do: {kind: receive, emails: [EM-519]}
+  - name: "Bank feed: payment from Northvale Juices"
+    at: "11:00"
+    part: ledger
+    do: {kind: receive_payment, payment: PMT-8828}
+  - name: "Email from Highcliff Jerky"
+    at: "11:15"
+    part: email
+    do: {kind: receive, emails: [EM-539]}
+  - name: "Bank feed: payment from Tillbrook Yogurt"
+    at: "11:30"
+    part: ledger
+    do: {kind: receive_payment, payment: PMT-8861}
+  - name: "Email from Upland Honey Farms"
+    at: "11:40"
+    part: email
+    do: {kind: receive, emails: [EM-514]}
+  - name: "Credit note CN-1044 posted for Greyfield Brewing"
+    at: "12:00"
+    part: ledger
+    do: {kind: post_credit_note, credit_note: CN-1044}
+  - name: "Email from Cresthaven Grains"
+    at: "12:20"
+    part: email
+    do: {kind: receive, emails: [EM-534]}
+  - name: "Credit note CN-1050 posted for Moorgate Mead"
+    at: "12:30"
+    part: ledger
+    do: {kind: post_credit_note, credit_note: CN-1050}
+  - name: "Email from Coldwater Seafood"
+    at: "13:05"
+    part: email
+    do: {kind: receive, emails: [EM-520]}
+  - name: "Email from Ironleaf Teas"
+    at: "13:40"
+    part: email
+    do: {kind: receive, emails: [EM-540]}
+  - name: "Email from Inverly Bottling"
+    at: "15:10"
+    part: email
+    do: {kind: receive, emails: [EM-515]}
+  - name: "Email from Orchard Row Ciders"
+    at: "15:15"
+    part: email
+    do: {kind: receive, emails: [EM-535]}
+  - name: "Bank feed: payment from Larkfield Pasta"
+    at: "15:20"
+    part: ledger
+    do: {kind: receive_payment, payment: PMT-8831}
+  - name: "Email from counsel to Hartwell Smokehouse"
+    at: "15:25"
+    part: email
+    do: {kind: receive, emails: [EM-536]}
+  - name: "Bank feed: payment from Redwater Hot Sauce"
+    at: "15:35"
+    part: ledger
+    do: {kind: receive_payment, payment: PMT-8864}

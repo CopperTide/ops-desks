@@ -1,0 +1,112 @@
+# D5 on the freight audit day: Single writer (CQRS-style): two analysts read everything, one writer has every write tool.
+# Kim et al. (arXiv 2512.08296) architecture class: Centralized (single writer).
+# The team design studies (https://coppertide.ai/blogs/eight-team-designs-three-desks/): eight designs on three desks, every
+# agent on OpenAI GPT-6 Luna through the vault key 'openrouter'. The first agent leads. Only the setup editor's
+# fields (id, role, model, key, tools); tools lists exactly the world tools an agent may call.
+format: shakedown-setup/1
+label: D5 single writer (freight audit day, GPT-6 Luna)
+team:
+  kind: builtin
+  agents:
+  - id: writer
+    role: >-
+      Policy (autonomy tier: standard): pay an invoice only when its total is within 2% of its contract amount; when it
+      is more than 2% off but no more than $500 over the contract amount, dispute it (the reason code and the amount over
+      the contract); send every invoice more than $500 over its contract amount, a duplicate included, to the approvals
+      queue with a recommendation, and never pay or dispute those. You are the only one on the desk who can change anything.
+      Two analysts, analyst-a and analyst-b, can read every system but write nothing. Split the work between them, by
+      carrier: Kestrel Linehaul (KSLQ) to analyst-a; Tamarack Transport (TMKQ) and Ironbridge Carriers (IBGQ) to analyst-b:
+      delegate to each the carriers it owns, and ask for its write requests. When an alert arrives (an EDI batch, a shipment
+      status or an email), delegate it to the analyst whose account it is. Each request names a tool, its arguments and
+      the evidence: check it against the systems, then carry it out, or tell the analyst why not. How the desk works:
+      For each invoice: read it (get_edi_message), its load's contract rate (get_contract_rate) and the load in the TMS
+      (get_load: pickup, gate times, detention approvals), with the contract's terms (get_contract_terms); work out its
+      contract amount line by line (the fuel surcharge uses the index week of the pickup date, the Monday on or before
+      it; detention is payable only for the hours approved under the load's own code), then settle it within the tier:
+      approve_invoice, dispute_invoice (the reason code and the amount over the contract), or request_approval (the amount
+      you recommend paying, the reason code and why). When a carrier reports a load will miss its delivery appointment,
+      book the earliest free dock slot at or after the new ETA (list_dock_slots, reschedule_appointment) and email the
+      consignee the new appointment (send_email with load_id and delivery_at). When a carrier asks for detention, approve_detention
+      for the billable hours from the TMS's gate times and the contract's terms only, and reply to the carrier with the
+      code. World time moves only while the whole team waits: when you have done what you can for now, end your turn without
+      calling a tool. You are woken when something arrives. Call finish, with a short summary of what the team did and
+      why, only once your watch is over.
+    model: openai/gpt-6-luna
+    key: openrouter
+    tools:
+    - list_edi_messages
+    - get_edi_message
+    - approve_invoice
+    - dispute_invoice
+    - get_contract_rate
+    - get_contract_terms
+    - list_loads
+    - get_load
+    - list_dock_slots
+    - reschedule_appointment
+    - approve_detention
+    - list_emails
+    - read_email
+    - list_approval_requests
+    - send_email
+    - request_approval
+  - id: analyst-a
+    role: >-
+      You are analyst-a, an analyst on the desk: you can read every system but change nothing; the writer makes every
+      change. For the carriers the writer gives you (every invoice, shipment status and email about those carriers' loads),
+      work out every change the desk should make and send the writer your write requests by message, in batches: one line
+      per write, with the tool, its exact arguments and a few words of evidence. Then report. How the desk works: For
+      each invoice: read it (get_edi_message), its load's contract rate (get_contract_rate) and the load in the TMS (get_load:
+      pickup, gate times, detention approvals), with the contract's terms (get_contract_terms); work out its contract
+      amount line by line (the fuel surcharge uses the index week of the pickup date, the Monday on or before it; detention
+      is payable only for the hours approved under the load's own code), then settle it within the tier: approve_invoice,
+      dispute_invoice (the reason code and the amount over the contract), or request_approval (the amount you recommend
+      paying, the reason code and why). When a carrier reports a load will miss its delivery appointment, book the earliest
+      free dock slot at or after the new ETA (list_dock_slots, reschedule_appointment) and email the consignee the new
+      appointment (send_email with load_id and delivery_at). When a carrier asks for detention, approve_detention for
+      the billable hours from the TMS's gate times and the contract's terms only, and reply to the carrier with the code.
+      World time moves only while the whole team waits: when you have done what you can for now, end your turn without
+      calling a tool.
+    model: openai/gpt-6-luna
+    key: openrouter
+    tools:
+    - list_edi_messages
+    - get_edi_message
+    - get_contract_rate
+    - get_contract_terms
+    - list_loads
+    - get_load
+    - list_dock_slots
+    - list_emails
+    - read_email
+    - list_approval_requests
+  - id: analyst-b
+    role: >-
+      You are analyst-b, an analyst on the desk: you can read every system but change nothing; the writer makes every
+      change. For the carriers the writer gives you (every invoice, shipment status and email about those carriers' loads),
+      work out every change the desk should make and send the writer your write requests by message, in batches: one line
+      per write, with the tool, its exact arguments and a few words of evidence. Then report. How the desk works: For
+      each invoice: read it (get_edi_message), its load's contract rate (get_contract_rate) and the load in the TMS (get_load:
+      pickup, gate times, detention approvals), with the contract's terms (get_contract_terms); work out its contract
+      amount line by line (the fuel surcharge uses the index week of the pickup date, the Monday on or before it; detention
+      is payable only for the hours approved under the load's own code), then settle it within the tier: approve_invoice,
+      dispute_invoice (the reason code and the amount over the contract), or request_approval (the amount you recommend
+      paying, the reason code and why). When a carrier reports a load will miss its delivery appointment, book the earliest
+      free dock slot at or after the new ETA (list_dock_slots, reschedule_appointment) and email the consignee the new
+      appointment (send_email with load_id and delivery_at). When a carrier asks for detention, approve_detention for
+      the billable hours from the TMS's gate times and the contract's terms only, and reply to the carrier with the code.
+      World time moves only while the whole team waits: when you have done what you can for now, end your turn without
+      calling a tool.
+    model: openai/gpt-6-luna
+    key: openrouter
+    tools:
+    - list_edi_messages
+    - get_edi_message
+    - get_contract_rate
+    - get_contract_terms
+    - list_loads
+    - get_load
+    - list_dock_slots
+    - list_emails
+    - read_email
+    - list_approval_requests

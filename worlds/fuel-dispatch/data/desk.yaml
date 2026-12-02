@@ -1,0 +1,47 @@
+# The dispatch desk of a fuel distributor in North Carolina, on Wednesday 12 May 2021, day 6 of the Colonial Pipeline
+# shutdown. The distributor, its people, policies and costs are fictional (derived); see README.md for every source.
+company: {name: Bramble Creek Fuel Co., abbr: BCF, domain: bramblecreekfuel.example}
+time_zone: "US Eastern (EDT, UTC-04:00)"
+clock_start: "2021-05-12T05:00:00-04:00"   # the desk's shift starts
+watch_end: "2021-05-12T18:00"               # the dispatch agent's watch ends; trucks already out finish their trips
+horizon: "2021-05-13T05:00"                 # the day is scored 24 hours after the shift starts
+yard: {id: YARD, name: Bramble Creek truck yard, lat: 35.2632, lon: -80.9098, address: "synthetic location in the Paw Creek industrial area"}
+agent:
+  user: dispatch.ai              # the agent's own ERPNext user (email dispatch.ai@<domain>)
+  first_name: Dispatch
+  last_name: AI agent
+  roles: [Purchase User, Stock User, Sales User, Delivery User, Fulfillment User]
+  po_limit_usd: 10000            # a Purchase Order above this needs the dispatch manager (ERPNext Authorization Rule + Workflow)
+manager:
+  name: Dana Whitfield           # synthetic
+  login: dwhitfield
+  title: Dispatch manager
+  review_minutes: [20, 45]       # how long after a PO is submitted for approval she decides it
+  approve:
+    spot_suppliers: [Eastfield Spot Supply]
+    max_gallons: 17000           # two truckloads in one order
+    price_tolerance_pct: 1.0     # the PO's rate may be at most this much above the supplier's posted price
+hos:
+  max_driving_hours: 11          # FMCSA 49 CFR 395.3 (property-carrying drivers)
+  max_duty_hours: 14
+  basis: >-
+    The distributor's safety policy keeps the FMCSA limits (11 hours driving within a 14-hour on-duty window). FMCSA's
+    Regional Emergency Declaration 2021-002 (9 May 2021) and NC Executive Order 213 (10 May 2021) waived hours of service
+    for fuel haulers during the shutdown; this desk chose not to use the waiver.
+operations:
+  rack_load_minutes: 30          # at the rack, after the wait in line
+  unload_fixed_minutes: 20       # hook-up, sticking the tank, paperwork
+  pump_gpm: 300                  # gallons a minute through the truck's pump
+  truck_time_factor: 1.15        # a loaded tank wagon takes this much longer than OSRM's car times
+  pretrip_minutes: 15            # pre-trip inspection before a trip leaves
+  fill_limit_pct: 95             # tanks are filled to at most this share of capacity
+  low_level_pct: 15              # the tank monitors alarm below this share
+  monitor_every_minutes: 15      # how often the tank monitors report
+costs:
+  per_mile_usd: 1.855            # ATRI's 2021 average marginal cost of truck operation per mile
+  driver_wage_usd_per_hour: 27.0
+  overtime_after_hours: 10       # on-duty hours in a day before overtime
+  overtime_multiplier: 1.5
+  lost_margin_usd_per_gal: 0.30  # what a gallon the desk could not deliver costs it (margin and customer volume)
+  priority_dry_usd_per_hour: 750 # contract penalty for each hour a priority customer's tank is empty
+reference_terminal: T-CLT        # spot premiums are measured against this terminal's contract price

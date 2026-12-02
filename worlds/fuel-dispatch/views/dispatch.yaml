@@ -1,0 +1,223 @@
+# The dispatch desk's screens: a map of the terminals, the customers' sites and the trucks on the road, the tank
+# monitors, the trips and drivers, and the Purchase Orders in ERPNext. Bindings read the field part's documents
+# (place/<id>, tank/<site>.<item>, truck/<plate>, trip/<name>, driver/<id>, kpi/day) and ERPNext's own documents
+# (the erp part's Purchase Order/<name>), and the world events the parts report.
+format: shakedown-view/1
+label: Dispatch desk
+part: field
+
+styles:
+  place:
+    - {where: {kind: terminal, status: out}, tone: critical, label: out}
+    - {where: {kind: terminal}, tone: accent}
+    - {where: {kind: yard}, tone: neutral}
+    - {where: {status: dry, priority: true}, tone: critical, label: priority dry}
+    - {where: {status: dry}, tone: critical, label: dry}
+    - {where: {status: low}, tone: warn, label: low}
+    - {tone: done}
+  tank:
+    - {where: {status: dry}, tone: critical, label: Dry}
+    - {where: {status: low}, tone: warn, label: Low}
+    - {tone: done, label: OK}
+  truck:
+    - {where: {status: to terminal}, tone: active}
+    - {where: {status: to stop}, tone: accent}
+    - {tone: neutral}
+  trip:
+    - {where: {status: "returning empty"}, tone: critical, label: Returning empty}
+    - {where: {status: cancelled}, tone: neutral, label: Cancelled}
+    - {where: {status: recalled}, tone: warn, label: Recalled}
+    - {where: {status: "en route"}, tone: active, label: En route}
+    - {where: {status: done}, tone: done, label: Done}
+    - {where: {status: returned}, tone: warn, label: Returned}
+    - {tone: accent, label: Scheduled}
+  po:
+    - {where: {workflow_state: Approved}, tone: done, label: Approved}
+    - {where: {workflow_state: Rejected}, tone: critical, label: Rejected}
+    - {where: {workflow_state: "Pending Approval"}, tone: active, label: Pending approval}
+    - {tone: neutral, label: Draft}
+  duty:
+    - {where: {ratio: {">=": 1}}, tone: critical, label: Over}
+    - {where: {ratio: {">=": 0.85}}, tone: warn}
+    - {tone: active}
+  dry:
+    - {where: {value: {">": 0}}, tone: critical}
+    - {tone: done}
+  event:
+    - {where: {kind: alert}, tone: critical}
+    - {where: {kind: disruption}, tone: warn}
+    - {where: {kind: trip_scheduled}, tone: active}
+    - {where: {kind: trip_cancelled}, tone: neutral}
+    - {where: {kind: trip_recalled}, tone: warn}
+    - {tone: neutral}
+
+panels:
+  kpis:
+    kind: kpis
+    items:
+      - {label: Tank-hours dry so far, value: {key: kpi/day, field: tank_hours_dry}, format: number, decimals: 1}
+      - {label: "Standing plan, whole day: tank-hours dry", value: {key: kpi/day, field: baseline_tank_hours_dry}, format: number, decimals: 1}
+      - {label: Priority tank-hours dry so far, value: {key: kpi/day, field: priority_tank_hours_dry}, format: number, decimals: 1, style: dry}
+      - {label: Tanks dry now, value: {key: kpi/day, field: dry_tanks_now}, format: int}
+      - {label: Delivered, value: {key: kpi/day, field: delivered_gal}, format: int}
+      - {label: Spot gallons, value: {key: kpi/day, field: spot_gal}, format: int}
+      - {label: Miles, value: {key: kpi/day, field: miles}, format: int}
+      - {label: "Day's cost so far", value: {key: kpi/day, field: total_cost_usd}, format: usd}
+      - {label: "Standing plan, whole day: cost", value: {key: kpi/day, field: baseline_total_cost_usd}, format: usd}
+
+  map:
+    kind: map
+    title: Terminals, customers' sites and trucks
+    center: [-79.7, 35.45]
+    zoom: 7.2
+    layers:
+      - id: places
+        kind: points
+        data: {find: "place/*"}
+        lat: lat
+        lon: lon
+        key: id
+        label: label
+        style: place
+      - id: trucks
+        kind: moving
+        data: {find: "truck/*", where: {moving: true}}
+        origin: {layer: places, field: from}
+        dest: {layer: places, field: to}
+        depart: depart
+        arrive: arrive
+        label: vehicle
+        style: truck
+
+  metro:
+    kind: map
+    title: Charlotte area
+    center: [-80.83, 35.27]
+    zoom: 9.4
+    layers:
+      - id: places
+        kind: points
+        data: {find: "place/*"}
+        lat: lat
+        lon: lon
+        key: id
+        label: label
+        style: place
+      - id: trucks
+        kind: moving
+        data: {find: "truck/*", where: {moving: true}}
+        origin: {layer: places, field: from}
+        dest: {layer: places, field: to}
+        depart: depart
+        arrive: arrive
+        label: vehicle
+        style: truck
+
+  feed:
+    kind: feed
+    title: Alerts and dispatches
+    kinds: [alert, notice, disruption, trip_scheduled, trip_cancelled, trip_recalled]
+    style: event
+    top: 80
+
+  tanks:
+    kind: board
+    title: Tank monitors
+    data: {find: "tank/*"}
+    columns:
+      - {field: site, label: Site}
+      - {field: customer, label: Customer}
+      - {field: item, label: Product}
+      - {field: level, label: Gallons, format: int}
+      - {field: pct, label: Full, format: number}
+      - {field: dry_hours, label: Hours dry, format: number}
+      - {field: lost_gal, label: Gallons lost, format: int}
+      - {field: delivered_gal, label: Delivered, format: int}
+      - {field: status, label: Status, format: chip}
+    sort: {field: pct}
+    style: tank
+    filters:
+      - {id: dry, label: Dry, where: {status: dry}}
+      - {id: priority, label: Priority, where: {priority: true}}
+
+  trips:
+    kind: board
+    title: Delivery Trips (as the trucks run them)
+    data: {find: "trip/*"}
+    columns:
+      - {field: trip, label: Trip}
+      - {field: vehicle, label: Truck}
+      - {field: driver, label: Driver}
+      - {field: terminal, label: Loads at}
+      - {field: stops, label: Stops}
+      - {field: start, label: Starts, format: time}
+      - {field: end, label: Back, format: time}
+      - {field: planned_gal, label: Planned, format: int}
+      - {field: lifted_gal, label: Lifted, format: int}
+      - {field: delivered_gal, label: Delivered, format: int}
+      - {field: status, label: Status, format: chip}
+    sort: {field: start}
+    style: trip
+    filters:
+      - {id: plan, label: Standing plan, where: {plan: true}}
+      - {id: new, label: Dispatched today, where: {plan: false}}
+
+  rotations:
+    kind: timeline
+    title: Truck rotations
+    data: {find: "trip/*", where: {status: {"!=": cancelled}}}
+    lane: vehicle
+    lane_label: Truck
+    start: start
+    end: end
+    label: stops
+    style: trip
+
+  drivers:
+    kind: bars
+    title: Driving time against the 11-hour limit
+    data: {find: "driver/*"}
+    label: name
+    value: drive_min
+    limit: drive_limit_min
+    unit: min
+    style: duty
+
+  pos:
+    kind: board
+    title: Purchase Orders in ERPNext
+    data: {part: erp, find: "Purchase Order/*"}
+    columns:
+      - {field: name, label: Order}
+      - {field: supplier, label: Supplier}
+      - {field: set_warehouse, label: Terminal}
+      - {field: total_qty, label: Gallons, format: int}
+      - {field: grand_total, label: Total, format: usd}
+      - {field: workflow_state, label: Workflow, format: chip}
+    style: po
+
+screens:
+  - id: overview
+    label: Dispatch overview
+    areas: ["kpis kpis", "map feed"]
+    columns: "minmax(0, 3fr) minmax(320px, 1fr)"
+    rows: "auto minmax(0, 1fr)"
+  - id: metro
+    label: Charlotte area
+    areas: ["kpis kpis", "metro feed"]
+    columns: "minmax(0, 3fr) minmax(320px, 1fr)"
+    rows: "auto minmax(0, 1fr)"
+  - id: tanks
+    label: Tank monitors
+    areas: ["kpis", "tanks"]
+    rows: "auto minmax(0, 1fr)"
+  - id: trucks
+    label: Trucks and drivers
+    areas: ["trips trips", "rotations drivers"]
+    columns: "minmax(0, 2fr) minmax(280px, 1fr)"
+    rows: "minmax(0, 1fr) minmax(0, 1fr)"
+  - id: purchasing
+    label: Purchasing
+    areas: ["pos feed"]
+    columns: "minmax(0, 2fr) minmax(320px, 1fr)"
+    rows: "minmax(0, 1fr)"

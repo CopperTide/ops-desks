@@ -1,0 +1,13 @@
+# How the stations sell fuel (derived; see README.md). A tank sells base_gph (tanks.csv) x the hour's share
+# (hourly_profile, 24 values from midnight, averaging 1.0) x the day's surge for its product.
+hourly_profile: [0.25, 0.18, 0.15, 0.15, 0.25, 0.6, 1.2, 1.7, 1.6, 1.3, 1.2, 1.25, 1.35, 1.3, 1.3, 1.45, 1.7, 1.75, 1.5, 1.2, 0.95, 0.75, 0.55, 0.35]
+surge:
+  UNL87: 1.5
+  ULSD: 1.1
+derivation: >-
+  The hourly shape is a typical convenience-store fuel day (morning and evening peaks), the builder's assumption.
+  The surge is the builder's assumption for panic buying in the Charlotte area on 12 May 2021, when about 65% of North
+  Carolina's stations were out of gasoline (GasBuddy, as reported by the News & Observer and WFAE; see timeline.yaml).
+  For scale, EIA's weekly U.S. product supplied of finished motor gasoline rose from 8,800 to 9,224 thousand barrels a
+  day in the week ending 14 May 2021 (series WGFUPUS2), a national figure; local demand in the affected states rose far
+  more. Diesel buying rose less.

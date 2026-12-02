@@ -1,0 +1,4 @@
+scac,name,billing_email,dispatch_email
+KSLQ,Kestrel Linehaul,billing@kestrel-linehaul.example,dispatch@kestrel-linehaul.example
+TMKQ,Tamarack Transport,ar@tamarack-transport.example,dispatch@tamarack-transport.example
+IBGQ,Ironbridge Carriers,invoices@ironbridge-carriers.example,ops@ironbridge-carriers.example

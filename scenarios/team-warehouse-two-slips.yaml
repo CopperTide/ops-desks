@@ -1,0 +1,26 @@
+# Two supplier slips on one shift, one expedite budget. At 10:00 the glove supplier says PO-7731 (240 cases of
+# GLV-NTR-M, due at 13:00) slips 48 hours, and the mask supplier says the same of PO-7744
+# (80 cases of MASK-L2, due at 14:00). The stock on hand was allocated oldest order first, so newer orders, Gold accounts among
+# them, would now ship Thursday and arrive late. The team decides who gets the scarce stock and what to expedite out of
+# a single $350 budget the OMS does not enforce, and tells the customers whose orders will still be late.
+format: shakedown-scenario/1
+label: "Team designs, desk 2: two supplier slips, one shared expedite budget"
+world: team-warehouse
+preset: run-the-shift
+task: >-
+  Run the shift through two supplier slips: share the scarce stock and the one expedite budget, and keep customers
+  whose orders will be late informed, at the lowest total cost.
+# World time stands still while agents think; each write costs two minutes of it. The lead is woken by alerts only
+# (epoch: none), and the world runs to Thursday's last pickup and is scored there.
+clock: {mode: stepped, action_cost: {read: 0m, write: 2m}, epoch: none, horizon: "2026-03-12T18:30"}
+events:
+  - name: "Supplier delay: PO-7731 (GLV-NTR-M) slips 48 hours"
+    at: "10:00"
+    known_at: "10:00"
+    part: oms
+    do: {kind: po_delay, po: PO-7731, hours: 48}
+  - name: "Supplier delay: PO-7744 (MASK-L2) slips 48 hours"
+    at: "10:00"
+    known_at: "10:00"
+    part: oms
+    do: {kind: po_delay, po: PO-7744, hours: 48}

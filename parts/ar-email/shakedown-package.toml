@@ -1,0 +1,19 @@
+kind = "integration"
+name = "ar-email"
+version = "0.1.0"
+protocol = 1
+# The AR desk's mailbox (packages/collectionsdesk, collectionsdesk.mail) over the world's emails. Reads the world's
+# data from world_data; without it (the conformance check), the repo's worlds/collections-desk folder.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "collectionsdesk.mail", "--world", "../../worlds/collections-desk"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = {} }
+
+# Tool calls the conformance check (shakedown-part-check) runs, on this world's data.
+
+[[example]]
+tool = "list_emails"
+args = {}
+
+[[example]]
+tool = "send_email"
+args = { to = "ap@quillfeather.example", subject = "Payment received", body = "Thank you: INV-24107 is paid." }

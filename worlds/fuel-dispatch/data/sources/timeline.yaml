@@ -1,0 +1,397 @@
+# Colonial Pipeline shutdown, May 2021: event timeline and North Carolina fuel outages.
+# Every entry quotes the sentence that states it, from a page fetched 2026-11-28.
+# local_copy = saved plain-text copy (HTML stripped by scripts/html2txt.py) under dl/news/ (quotes are checked against it by scripts/check_timeline.py).
+# Times are US Eastern unless marked UTC. "published" is the page's own published timestamp.
+# Outage values are GasBuddy figures as reported by the outlet (percent of stations without gasoline).
+
+events:
+  - date: 2021-05-07
+    time: null
+    what: Colonial Pipeline shuts down its entire pipeline system after a ransomware attack
+    value: null
+    source_url: https://www.energy.gov/node/4809109
+    quote: "On May 7, 2021, the Colonial Pipeline Company proactively shut down its pipeline system in response to a ransomware attack."
+    local_copy: dl/news/doe_node.txt
+
+  - date: 2021-05-09
+    time: "evening (company statement Sunday evening)"
+    what: Mainlines 1-4 still offline; some smaller lateral lines between terminals and delivery points operational
+    value: null
+    source_url: https://www.freightwaves.com/news/hours-of-service-waiver-issued-in-wake-of-pipeline-cyberattack
+    quote: "“While our mainlines (Lines 1, 2, 3 and 4) remain offline, some smaller lateral lines between terminals and delivery points are now operational,” according to the company’s latest update."
+    local_copy: dl/news/freightwaves_hos.txt
+
+  - date: 2021-05-09
+    time: null
+    what: >-
+      FMCSA Regional Emergency Declaration 2021-002 issued (Sunday). Exempts carriers/drivers giving direct
+      assistance hauling gasoline, diesel, jet fuel and other refined products from 49 CFR Parts 390-399
+      (includes hours-of-service). Covers 17 states + DC, including North Carolina. In effect until June 8
+      or until the emergency is declared over, whichever is earlier.
+    value: null
+    source_url: https://www.freightwaves.com/news/hours-of-service-waiver-issued-in-wake-of-pipeline-cyberattack
+    quote: "The shutdown that occurred on Friday and was caused by a cybersecurity ransomware attack warrants a Regional Emergency Declaration and an exemption from Parts 390 through 399 of federal motor carrier safety regulations, according to the Federal Motor Carrier Safety Administration (FMCSA). Those regulations include hours-of-service rules."
+    local_copy: dl/news/freightwaves_hos.txt
+    supporting:
+      - source_url: https://www.freightwaves.com/news/hours-of-service-waiver-issued-in-wake-of-pipeline-cyberattack
+        quote: "In addition to the District of Columbia, FMCSA’s waiver applies to the following states: Alabama, Arkansas, Delaware, Florida, Georgia, Kentucky, Louisiana, Maryland, Mississippi, New Jersey, New York, North Carolina, Pennsylvania, South Carolina, Tennessee, Texas and Virginia."
+        local_copy: dl/news/freightwaves_hos.txt
+      - source_url: https://www.freightwaves.com/news/hours-of-service-waiver-issued-in-wake-of-pipeline-cyberattack
+        quote: "This exemption is in effect until June 8 or until the emergency is declared over, whichever is earlier."
+        local_copy: dl/news/freightwaves_hos.txt
+      - source_url: https://www.natso.com/fmcsa-issues-regional-emergency-declaration-for-transporting-fuel/
+        quote: "The Federal Motor Carrier Safety Administration (FMCSA) on May 9 issued a regional emergency declaration to waive the hours-of-service (HOS) requirements for drivers hauling fuel ."
+        local_copy: dl/news/natso_hos.txt
+      - source_url: https://ttnews.com/articles/fmcsa-issues-emergency-declaration-june-8-due-pipeline-cyberattack
+        quote: "According to FMCSA, “This emergency declaration provides for regulatory relief for commercial motor vehicle operations while providing direct assistance supporting emergency relief efforts transporting gasoline, diesel, jet fuel, and other refined petroleum products into the affected states during the emergency from shortages due to the shutdown, partial shutdown, and/or manual operation of the Colonial pipeline system.”"
+        local_copy: dl/news/ttnews_hos.txt
+    note: >-
+      The FMCSA declaration page itself (fmcsa.dot.gov) returned HTTP 403 to our fetch; the text above is from
+      trade-press copies and from the recitals of NC Executive Order 213, which cites "Regional Emergency
+      Declaration 2021-002" issued May 9, 2021.
+
+  - date: 2021-05-10
+    time: "Monday night"
+    what: Line 4 (Greensboro, NC to Woodbine, MD) operated under manual control for a limited period while existing inventory lasted
+    value: null
+    source_url: https://foxbusiness.com/technology/colonial-pipeline-temporarily-resumes-line-4-operations-following-ransomware-attack
+    quote: "The Colonial Pipeline on Monday night confirmed that one of its lines is operating under manual control as it continues an incremental process of restoring full operations following a cyberattack ."
+    local_copy: dl/news/fox_line4.txt
+    supporting:
+      - source_url: https://news.cgtn.com/news/2021-05-11/Section-of-Colonial-Pipeline-resumes-operations-temporarily-company-10azJKsLXcA/index.html
+        quote: "\"We can now report that Line 4, which runs from Greensboro, N.C., to Woodbine, Md., is operating under manual control for a limited period of time while existing inventory is available,\" said the company in a statement."
+        local_copy: dl/news/cgtn_0511.txt
+
+  - date: 2021-05-10
+    time: null
+    what: >-
+      NC Governor Roy Cooper signs Executive Order No. 213 (not 199): statewide state of emergency; waives
+      NC maximum hours of service for drivers (G.S. 20-381), certain size/weight limits, registration and
+      fuel-tax filing requirements for vehicles hauling gasoline, diesel, jet fuel and other refined products.
+      Federal 49 CFR waiver does not cover CDL and insurance requirements. In effect 30 days or the duration
+      of the emergency, whichever is less.
+    value: null
+    source_url: https://governor.nc.gov/documents/files/executive-order-no-213/open
+    quote: "DPS, in conjunction with the North Carolina Department of Transportation (\"DOT\"), shall waive the maximum hours of service for drivers prescribed by DPS pursuant to N.C. Gen. Stat. § 20-381."
+    local_copy: dl/news/nc_eo213.txt
+    supporting:
+      - source_url: https://governor.nc.gov/documents/files/executive-order-no-213/open
+        quote: "This Executive Order is effective immediately and shall remain in effect for thirty (30) days or the duration of the emergency, whichever is less."
+        local_copy: dl/news/nc_eo213.txt
+      - source_url: https://www.ncdps.gov/news/press-releases/2021/05/13/governor-emergency-management-continue-monitor-fuel-supply-across
+        quote: "Governor Cooper declared a state of emergency Monday to temporarily waive registration, size and weight, hours of service and fuel tax requirements for trucks delivering fuel supplies."
+        local_copy: dl/news/ncdps_0513.txt
+    note: >-
+      EO 213 PDF is a scan; its text layer has OCR spacing errors (e.g. "May IO, 2021", "fo r"). EO quotes
+      are checked ignoring whitespace and quote-mark style. The governor's May 10 press release URL now
+      returns 404.
+
+  - date: 2021-05-10
+    time: null
+    what: NC price-gouging law (triggered by the governor's state of emergency) in effect; AG Josh Stein announcement dated May 11
+    value: null
+    source_url: https://ncdoj.gov/price-gouging-law-goes-into-effect-in-north-carolina/
+    quote: "(RALEIGH) North Carolina’s price gouging law is in effect after Gov. Roy Cooper yesterday declared a statewide state of emergency in response to the temporary shutdown of the Colonial Pipeline."
+    local_copy: dl/news/ncdoj_285357.txt
+    supporting:
+      - source_url: https://ncdoj.gov/price-gouging-law-goes-into-effect-in-north-carolina/
+        quote: "North Carolina’s law against price gouging, or charging too much in times of a crisis, goes into effect when the governor declares a state of emergency."
+        local_copy: dl/news/ncdoj_285357.txt
+    note: Page published 2021-05-11T18:59:12Z (fetched via https://ncdoj.gov/?p=285357, which redirects here).
+
+  - date: 2021-05-11
+    time: null
+    what: FMCSA amends the regional declaration to add West Virginia
+    value: null
+    source_url: https://www.energy.gov/node/4809109
+    quote: "On May 11, 2021, DOT detailed ongoing efforts to help mitigate potential impacts of the Colonial Pipeline disruption, including efforts by the Maritime Administration, the Federal Railroad Administration, the Federal Highways Administration, and the Pipeline and Hazardous Materials Safety Administration, and announced the Federal Motor Carrier Safety Administration added West Virginia to the list of states covered in the temporary hours of service exemption."
+    local_copy: dl/news/doe_node.txt
+
+  - date: 2021-05-12
+    time: "17:00"
+    what: Colonial initiates restart of pipeline operations (approximately 5 p.m. ET)
+    value: null
+    source_url: https://www.wfae.org/energy-environment/2021-05-15/pipeline-operator-says-normal-operations-have-resumed
+    quote: "As we previously reported, Colonial Pipeline initiated the restart of pipeline operations at approximately 5 p.m. ET on Wednesday, May 12."
+    local_copy: dl/news/wfae_0515.txt
+    supporting:
+      - source_url: https://www.ogj.com/pipelines-transportation/pipelines/article/14203251/colonial-pipeline-projects-service-to-all-markets-by-midday
+        quote: "Colonial initiated the restart at about 5 p.m., May 12, 2021."
+        local_copy: dl/news/ogj_0513.txt
+      - source_url: https://wjla.com/news/nation-world/scramble-on-for-new-fuel-routes-after-colonial-pipeline-hack
+        quote: "Colonial initiated the restart of pipeline operations late Wednesday, “which means that all lines, including those lateral lines that have been running manually, will return to normal operations,” the company said in a statement."
+        local_copy: dl/news/wjla_restart.txt
+
+  - date: 2021-05-13
+    time: "09:00"
+    what: Product delivery commenced in a majority of markets; each market projected to receive product by mid-day
+    value: null
+    source_url: https://wataugaonline.com/media-statement-update-colonial-pipeline-system-disruption-thursday-may-13-440-p-m
+    quote: "Colonial Pipeline has made substantial progress in safely restarting our pipeline system and can report that product delivery has commenced in a majority of the markets we service."
+    local_copy: dl/news/watauga_0513.txt
+    note: WataugaOnline republishes Colonial's media statements verbatim; colpipe.com returned HTTP 403 to our fetch.
+
+  - date: 2021-05-13
+    time: "16:40"
+    what: Entire system restarted; product delivery commenced to all markets served; several days for supply chain to return to normal
+    value: null
+    source_url: https://wataugaonline.com/media-statement-update-colonial-pipeline-system-disruption-thursday-may-13-440-p-m
+    quote: "We can now report that we have restarted our entire pipeline system and that product delivery has commenced to all markets we serve."
+    local_copy: dl/news/watauga_0513.txt
+    supporting:
+      - source_url: https://www.energy.gov/node/4809109
+        quote: "On May 13, 2021, Colonial Pipeline announced the company restarted their entire pipeline system and product delivery commenced to all markets."
+        local_copy: dl/news/doe_node.txt
+
+  - date: 2021-05-15
+    time: "morning (tweet early Saturday)"
+    what: Colonial says the system has returned to normal operations
+    value: null
+    source_url: https://www.wfae.org/energy-environment/2021-05-15/pipeline-operator-says-normal-operations-have-resumed
+    quote: "“Since that time, we have returned the system to normal operations, delivering millions of gallons per hour to the markets we serve,” Colonial Pipeline said in a tweet Saturday."
+    local_copy: dl/news/wfae_0515.txt
+    supporting:
+      - source_url: https://www.nbcnews.com/news/us-news/colonial-pipeline-returns-normal-operations-following-shutdown-n1267494
+        quote: "Colonial Pipeline officials said early Saturday morning they \" have returned the system to normal operations \" after the company was forced to shut down operations last week following one of the most disruptive cyberattacks in history ."
+        local_copy: dl/news/nbc_n1267494.txt
+
+nc_outages:
+  # scope: NC = statewide North Carolina; CLT = Charlotte metro; RDU = Raleigh/Durham metro
+  - date: 2021-05-09
+    scope: NC
+    value: null
+    note: No GasBuddy North Carolina outage percentage for May 9 found in any fetched source.
+  - date: 2021-05-10
+    scope: NC
+    value: null
+    note: No GasBuddy North Carolina outage percentage for May 10 found in any fetched source.
+
+  - date: 2021-05-11
+    time: "11:00"
+    scope: NC
+    value: 5.8
+    source_url: https://abc7ny.com/post/gas-prices-pipeline-shutdown-demand-for-stations/10616440/
+    quote: "The Virginia figure was flat from 11 am ET, while North Carolina was up from 5.8% previously."
+    local_copy: dl/news/abc7ny_10616440.txt
+    note: CNN Business story syndicated on ABC7 NY; published 2021-05-12T00:36Z.
+  - date: 2021-05-11
+    time: "16:00"
+    scope: NC
+    value: 8.5
+    source_url: https://abc7ny.com/post/gas-prices-pipeline-shutdown-demand-for-stations/10616440/
+    quote: "As of 4 pm ET Tuesday, 8.5% of gas stations in North Carolina and 7.7% in Virginia didn't have gasoline, according to outage figures reported by GasBuddy, an app that tracks fuel prices and demand."
+    local_copy: dl/news/abc7ny_10616440.txt
+  - date: 2021-05-11
+    time: null
+    scope: NC
+    value: 8.5
+    source_url: https://lasvegassun.com/news/2021/may/11/gas-stations-report-shortages-as-pipeline-shutdown/
+    quote: "In North Carolina, 8.5% of almost 5,400 stations were out, the company said."
+    local_copy: dl/news/lvsun_0511.txt
+    note: AP story; gives the NC station base (almost 5,400).
+  - date: 2021-05-11
+    time: null
+    scope: NC
+    value: 9
+    source_url: https://www.goodmorningamerica.com/news/story/pipeline-cyberattack-fuels-panic-buying-gas-shortages-hike-77629039
+    quote: "In North Carolina, 9% of gas stations were without fuel, according to GasBuddy analyst Patrick DeHaan."
+    local_copy: dl/news/gma_77629039.txt
+    note: Published 2021-05-11T22:33Z.
+  - date: 2021-05-11
+    time: "23:00"
+    scope: NC
+    value: 16
+    source_url: https://news.yahoo.com/colonial-pipeline-shutdown-causes-long-221037020.html
+    original_url: https://www.charlotteobserver.com/news/local/article251320728.html
+    quote: "About 16 percent of stations in North Carolina were out, as of 11 p.m., analyst Patrick De Haan tweeted."
+    local_copy: dl/news/yahoo_clt_lines.txt
+    note: Charlotte Observer via Yahoo; the "11 p.m." is Tuesday May 11 per article context (published 2021-05-11T22:10Z, later updated with Wednesday figures).
+
+  - date: 2021-05-12
+    time: "morning (published 07:51 ET)"
+    scope: NC
+    value: 74
+    source_url: https://news.yahoo.com/24-north-carolina-gas-stations-115145038.html
+    original_url: https://www.newsobserver.com/news/state/north-carolina/article251347653.html
+    quote: "The closure of the Colonial Pipeline, a major fuel supplier, has caused 74% of the state's gas stations to run out, De Haan said."
+    local_copy: dl/news/yahoo_74pct.txt
+    note: >-
+      News & Observer via Yahoo, published 2021-05-12T11:51:45Z. Conflicts with the 65% reported for midday
+      May 12 by the same paper; the timestamp may be an earlier version of an updated page. Treat as uncertain.
+  - date: 2021-05-12
+    time: "morning"
+    scope: RDU
+    value: 72
+    source_url: https://news.yahoo.com/24-north-carolina-gas-stations-115145038.html
+    original_url: https://www.newsobserver.com/news/state/north-carolina/article251347653.html
+    quote: "The biggest shortages were reported in the Raleigh/Durham area, with an estimated 72% of stations without gas Wednesday morning."
+    local_copy: dl/news/yahoo_74pct.txt
+  - date: 2021-05-12
+    time: "08:10"
+    scope: CLT
+    value: 71
+    source_url: https://news.yahoo.com/colonial-pipeline-shutdown-causes-long-221037020.html
+    original_url: https://www.charlotteobserver.com/news/local/article251320728.html
+    quote: "As of 8:10 a.m. Wednesday, 71% of gas stations in the Charlotte area were out of fuel, according to a GasBuddy.com analyst."
+    local_copy: dl/news/yahoo_clt_lines.txt
+    supporting:
+      - source_url: https://patch.com/north-carolina/charlotte/nearly-3-out-4-gas-stations-out-gas-charlotte-metro
+        quote: "Two days after a cyberattack led to the temporary shutdown of the Colonial Pipeline, at least 71 percent of Charlotte stations had no gas left in their tanks for sale, according to Patrick De Haan, head of petroleum analysis for GasBuddy."
+        local_copy: dl/news/patch_clt.txt
+      - source_url: https://www.wbtv.com/2021/05/12/gasbuddy-reports-nc-gas-stations-without-fuel/?outputType=amp
+        quote: "According to Gas Buddy’s Patrick De Haan, 71% percent of gas stations were out of fuel in the Charlotte metro area on Wednesday."
+        local_copy: dl/news/wbtv_0512.txt
+  - date: 2021-05-12
+    time: "12:37"
+    scope: NC
+    value: 65
+    source_url: https://news.yahoo.com/gas-supply-low-triangle-prices-182538829.html
+    original_url: https://www.newsobserver.com/news/local/article251352518.html
+    quote: "As of 12:37 p.m., 65% of gas stations statewide are out of gasoline, according to a GasBuddy analysis ."
+    local_copy: dl/news/yahoo_triangle.txt
+    supporting:
+      - source_url: https://www.wfae.org/energy-environment/2021-05-12/out-gas-out-of-luck-charlotte-scrambles-as-gas-stations-run-dry-people-make-adjustments
+        quote: "By midafternoon, 65% of stations in all of North Carolina were without gasoline, according to the app – the highest shortage of any state."
+        local_copy: dl/news/wfae_0512.txt
+      - source_url: https://www.thedrive.com/news/40578/why-the-fuel-shortage-situation-in-the-southeastern-us-is-getting-worse
+        quote: "A majority of the state of North Carolina’s stations (65 percent) are out of fuel."
+        local_copy: dl/news/thedrive_40578.txt
+
+  - date: 2021-05-13
+    time: "overnight May 12-13"
+    scope: NC
+    value: 74
+    source_url: https://wsoctv.com/news/local/more-than-70-charlotte-gas-stations-reportedly-out-fuel/EFN5C63XJNHS3BXWRUG2VGTXGE
+    quote: "Overnight, GasBuddy, a technology firm that tracks real-time fuel prices and supply across the country, reported at least 74% of gas stations across North Carolina were out of gas."
+    local_copy: dl/news/wsoc_70pct.txt
+    note: WSOC page published 2021-05-13T09:36:40Z; "overnight" read as the night of May 12-13.
+  - date: 2021-05-13
+    time: "morning"
+    scope: NC
+    value: 71
+    source_url: https://www.wunc.org/news/2021-05-12/low-supply-at-gas-pumps-continues-in-north-carolina-following-colonial-pipeline-cyberattack
+    quote: "Seventy-one percent of gas stations in North Carolina don't have any gas, according to an update Thursday morning from GasBuddy , a technology firm that tracks real-time fuel prices across the country."
+    local_copy: dl/news/wunc_0512.txt
+
+  - date: 2021-05-14
+    time: "morning"
+    scope: NC
+    value: 72
+    source_url: https://www.foxbusiness.com/markets/north-carolina-gas-stations-without-fuel
+    quote: "\"Our outage report has been updated this morning. Most recent numbers by state: DC – 86% NC – 72% GA – 51% SC – 52% VA – 53% MD – 42%,\" GasBuddy tweeted ."
+    local_copy: dl/news/foxbiz.txt
+    note: Published 2021-05-14T10:53:47-04:00. Same article says this is a 1-point increase over GasBuddy's Thursday-night report.
+  - date: 2021-05-14
+    time: "afternoon"
+    scope: NC
+    value: 65
+    source_url: https://news.yahoo.com/patience-weekend-starts-charlotte-drivers-165851107.html
+    original_url: https://www.charlotteobserver.com/news/local/article251414903.html
+    quote: "As of Friday afternoon, 65% of North Carolina gas stations were out of fuel , 66.4% of stations in Charlotte were experiencing gas outages, GasBuddy.com energy analyst Patrick DeHaan said."
+    local_copy: dl/news/yahoo_clt_patience.txt
+  - date: 2021-05-14
+    time: "afternoon"
+    scope: CLT
+    value: 66.4
+    source_url: https://news.yahoo.com/patience-weekend-starts-charlotte-drivers-165851107.html
+    original_url: https://www.charlotteobserver.com/news/local/article251414903.html
+    quote: "As of Friday afternoon, 65% of North Carolina gas stations were out of fuel , 66.4% of stations in Charlotte were experiencing gas outages, GasBuddy.com energy analyst Patrick DeHaan said."
+    local_copy: dl/news/yahoo_clt_patience.txt
+
+  - date: 2021-05-15
+    time: "09:00"
+    scope: NC
+    value: 68
+    source_url: https://www.yahoo.com/now/charlotte-gas-prices-rise-again-154253638.html
+    original_url: https://www.charlotteobserver.com/news/local/article251435548.html
+    quote: "At 1 p.m., 61% of N.C. gas stations had no fuel, according to De Haan, a strong improvement from 68% at 9 a.m."
+    local_copy: dl/news/yahoo_clt_sat.txt
+  - date: 2021-05-15
+    time: "13:00"
+    scope: NC
+    value: 61
+    source_url: https://www.yahoo.com/now/charlotte-gas-prices-rise-again-154253638.html
+    original_url: https://www.charlotteobserver.com/news/local/article251435548.html
+    quote: "At 1 p.m., 61% of N.C. gas stations had no fuel, according to De Haan, a strong improvement from 68% at 9 a.m."
+    local_copy: dl/news/yahoo_clt_sat.txt
+
+  - date: 2021-05-16
+    time: "21:00"
+    scope: NC
+    value: 57
+    source_url: https://www.wral.com/story/over-half-of-north-carolina-gas-stations-remain-without-fuel-despite-restoration-efforts/19680245/
+    quote: "GasBuddy.com reports that 57% of gas stations were showing outages at 9 p.m."
+    local_copy: dl/news/wral_19680245.txt
+    note: >-
+      Sentence before it reads "over half of North Carolina gas stations remained without fuel on Sunday
+      afternoon". Page first published 2021-05-15T18:15Z, modified 2021-05-17T02:22Z (Sunday 22:22 ET), so
+      "9 p.m." is read as Sunday May 16.
+
+  - date: 2021-05-17
+    time: "morning"
+    scope: NC
+    value: 57
+    source_url: https://www.goodmorningamerica.com/news/story/gas-hits-highest-price-years-fuel-outages-persist-77735010
+    quote: "Some 57% of gas stations in North Carolina have fuel outages as of Monday morning, according to data from fuel-price tracker Gasbuddy, marking the highest percentage of any state."
+    local_copy: dl/news/gma_77735010.txt
+  - date: 2021-05-17
+    time: "morning (ambiguous)"
+    scope: NC
+    value: 58
+    source_url: https://abc11.com/post/nc-gas-shortage-update-where-to-find-near-me-buddy-station/10643819/
+    quote: "RALEIGH (WTVD) -- The state has not seen much of a budge in the number of gas stations regaining fuel in the last day, according to GasBuddy which is now reporting 58 percent of North Carolina stations are without gas."
+    local_copy: dl/news/abc11_10643819.txt
+    note: Live-updated page, published 2021-05-16T11:33Z, modified 2021-05-17T13:08Z; the 58% is from May 16 or the morning of May 17.
+  - date: 2021-05-17
+    time: "afternoon"
+    scope: NC
+    value: 51
+    source_url: https://news.yahoo.com/finding-gas-remains-struggle-charlotte-144222170.html
+    original_url: https://www.charlotteobserver.com/news/local/article251469743.html
+    quote: "As of Monday afternoon, about 51% of North Carolina gas stations are out of fuel , GasBuddy.com energy analyst Patrick De Haan said in a tweet."
+    local_copy: dl/news/yahoo_clt_struggle.txt
+  - date: 2021-05-17
+    time: null
+    scope: NC
+    value: 50.1
+    source_url: https://www.wwaytv3.com/?p=680880
+    original_url: https://www.wwaytv3.com/gas-buddy-estimates-57-of-gas-stations-in-nc-are-still-without-fuel/
+    quote: "NC 74.9%/50.1%"
+    local_copy: dl/news/wway_half.txt
+    note: >-
+      Embedded tweet by Patrick De Haan (@GasBuddyGuy) dated May 17, 2021, introduced with "From the worst until
+      now *every* state has seen solid recovery in outages." First number = worst, second = current.
+  - date: 2021-05-17
+    time: null
+    scope: NC
+    value: 51
+    source_url: https://abc11.com/post/nc-gas-near-me-shortage-update-where-to-find/10649911/
+    quote: "RALEIGH (WTVD) -- The state has seen a minor change in the number of gas stations regaining fuel in the last day, according to GasBuddy which is now reporting 51 percent of North Carolina stations are without gas."
+    local_copy: dl/news/abc11_10649911.txt
+    note: Published 2021-05-17T13:07Z, modified 2021-05-18T14:25Z.
+
+  - date: peak (week of May 10)
+    scope: NC
+    value: 74.9
+    source_url: https://abc11.com/post/nc-gas-near-me-shortage-update-where-to-find/10649911/
+    quote: "At the peak of outages in the state last week, Gas Buddy reports 74.9 percent of gas stations were without fuel."
+    local_copy: dl/news/abc11_10649911.txt
+    note: Exact date/hour of the 74.9% peak not stated in any fetched source.
+
+  # Beyond the requested window, kept for the recovery tail
+  - date: 2021-05-18
+    time: null
+    scope: NC
+    value: 47
+    source_url: https://abc11.com/post/nc-gas-near-me-shortage-update-buddy/10656020/
+    quote: "RALEIGH (WTVD) -- The state has seen a minor change in the number of gas stations regaining fuel in the last day, according to GasBuddy which is now reporting 47 percent of North Carolina stations are without gas."
+    local_copy: dl/news/abc11_10656020.txt
+    note: Published 2021-05-18T14:24Z.
+  - date: 2021-05-18
+    time: "afternoon"
+    scope: NC
+    value: 43
+    source_url: https://news.yahoo.com/gas-prices-drop-overnight-charlotte-161716456.html
+    original_url: https://www.charlotteobserver.com/news/local/article251498673.html
+    quote: "The decrease in price comes as about 43% of North Carolina gas stations remain without fuel because of the six-day Colonial Pipeline shutdown, GasBuddy.com reported Tuesday afternoon."
+    local_copy: dl/news/yahoo_clt_pricedrop.txt

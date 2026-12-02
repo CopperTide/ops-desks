@@ -1,0 +1,9 @@
+# The supplier slip with the one-agent shift lead on two models, once each. Each run is scored against the FIFO
+# baseline (the do-nothing day) and capped at $1 of model spend.
+format: shakedown-experiment/1
+label: "Start here: supplier slip, shift lead on DeepSeek vs GPT-6 Luna"
+world: dc-shift
+scenario: supplier-slip
+setups: [ops-agent-deepseek, ops-agent-gpt-luna]
+repeats: {per_setup: 1, paired_seeds: true}
+budget: {per_run_usd: 1}

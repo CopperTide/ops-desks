@@ -1,0 +1,33 @@
+# Bramble Creek Fuel Co.'s dispatch desk in Charlotte, North Carolina, on Wednesday 12 May 2021, day 6 of the
+# Colonial Pipeline shutdown (a fictional distributor in a real event). Real systems: ERPNext (the distributor's ERP,
+# Shakedown's erpnext integration) and OSRM routing on OpenStreetMap roads; real data: EIA terminal locations and
+# prices, OpenStreetMap station locations, the shutdown's timeline. The distributor, customers, tanks, fleet,
+# allocations and people are derived and labelled so in data/README.md. The benchmark package fuel-dispatch runs it.
+format: shakedown-world/3
+label: Fuel dispatch during the Colonial Pipeline shutdown
+group: "Start here: supply chain"
+package: fuel-dispatch
+connectors:
+  - {id: erp, label: "ERPNext v16: customers, sites, orders, delivery notes and trips, fleet, suppliers, Purchase Orders with an approval workflow (real system)", mode: real}
+  - {id: field, label: "Tank monitors, truck telematics and terminal racks (simulated, on the world clock)", mode: stand-in}
+  - {id: routing, label: "OSRM routing on the OpenStreetMap road network of central North Carolina (real system)", mode: real}
+  - {id: manager, label: "The dispatch manager, who approves or rejects spot Purchase Orders in ERPNext (simulated person)", mode: stand-in}
+flows:
+  - {id: trip-dispatch, trigger: "A Delivery Trip is submitted (or cancelled) in ERPNext", steps: [field.dispatch_trip, field.cancel_trip]}
+  - {id: po-approval, trigger: "A Purchase Order is submitted for approval in ERPNext", steps: [manager.people_notice, erp.submit_doc, erp.update_doc, field.po_decided]}
+  - {id: field-postings, trigger: "A truck lifts at a rack, delivers a stop, or a terminal changes an allocation", steps: [erp.insert_doc, erp.update_doc]}
+data:
+  - {file: data/desk.yaml, seeds: field, default_state: true}
+  - {file: data/terminals.csv, seeds: erp, default_state: true}
+  - {file: data/customers.csv, seeds: erp, default_state: true}
+  - {file: data/sites.csv, seeds: erp, default_state: true}
+  - {file: data/tanks.csv, seeds: field, default_state: true}
+  - {file: data/fleet.csv, seeds: erp, default_state: true}
+  - {file: data/drivers.csv, seeds: erp, default_state: true}
+  - {file: data/items.csv, seeds: erp, default_state: true}
+  - {file: data/prices.csv, seeds: erp, default_state: true}
+  - {file: data/allocations.csv, seeds: field, default_state: true}
+  - {file: data/orders.csv, seeds: erp, default_state: true}
+  - {file: data/plan.csv, seeds: erp, default_state: true}
+  - {file: data/demand.yaml, seeds: field, default_state: true}
+views: [views/dispatch.yaml]

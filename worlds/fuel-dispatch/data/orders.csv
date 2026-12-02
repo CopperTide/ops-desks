@@ -1,0 +1,24 @@
+order_ref,site_id,item_code,qty_gal,needed_by,note
+LW-0512-01,S-01,UNL87,8500,2021-05-12 12:00,keep-full
+LW-0512-01,S-01,ULSD,2500,2021-05-12 12:00,keep-full
+LW-0512-02,S-02,UNL87,8500,2021-05-12 10:00,station out of gasoline
+LW-0512-03,S-03,UNL87,4500,2021-05-12 16:00,keep-full
+LW-0512-04,S-04,UNL87,8500,2021-05-12 10:00,station out of gasoline
+PB-0512-01,S-05,UNL87,8500,2021-05-12 12:00,keep-full
+PB-0512-02,S-06,UNL87,8500,2021-05-12 10:00,station out of gasoline
+PB-0512-02,S-06,ULSD,2500,2021-05-12 16:00,keep-full
+HV-0512-01,S-07,UNL87,5000,2021-05-12 14:00,keep-full
+HV-0512-02,S-08,UNL87,8500,2021-05-12 10:00,station out of gasoline
+HV-0512-03,S-09,UNL87,8000,2021-05-12 12:00,keep-full
+HV-0512-03,S-09,ULSD,2500,2021-05-12 16:00,keep-full
+HV-0512-04,S-10,UNL87,4500,2021-05-12 16:00,keep-full
+HV-0512-04,S-10,ULSD,3500,2021-05-12 12:00,keep-full
+MB-0512-01,S-11,UNL87,8500,2021-05-12 10:00,station out of gasoline
+MB-0512-02,S-12,UNL87,8500,2021-05-12 10:00,station out of gasoline
+PB-0512-03,S-13,UNL87,8500,2021-05-12 10:00,station out of gasoline
+MB-0512-03,S-14,UNL87,8500,2021-05-12 12:00,keep-full
+RB-0512-01,H-01,ULSD,5000,2021-05-12 14:00,priority: generators and ambulances
+RB-0512-01,H-01,UNL87,1300,2021-05-12 14:00,priority: ambulances
+CF-0512-01,F-01,UNL87,7500,2021-05-12 12:00,priority: police and EMS
+CF-0512-01,F-01,ULSD,3500,2021-05-12 14:00,priority: fire apparatus
+NS-0512-01,B-01,ULSD,8000,2021-05-12 13:00,afternoon bus routes

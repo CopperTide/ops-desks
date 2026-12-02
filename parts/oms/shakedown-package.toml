@@ -1,0 +1,17 @@
+kind = "integration"
+name = "ops-oms"
+version = "0.1.0"
+protocol = 1
+# The DC's order management system (packages/fulfillment, fulfillment.oms) over the world folder's data.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "fulfillment.oms", "--world", "../../worlds/dc-shift"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = {} }
+
+# Tool calls the conformance check (shakedown-part-check) runs, on this world's data.
+[[example]]
+tool = "list_orders"
+args = {}
+
+[[example]]
+tool = "book_carrier"
+args = { order_id = "O-1001", service = "two_day" }

@@ -1,0 +1,4 @@
+terminal_id,name,city,lat,lon,warehouse_name,supplier,rack_wait_minutes,source
+T-CLT,Charlotte (Paw Creek) terminal,Charlotte,35.279500,-80.935249,Charlotte Terminal,Tidewell Rack Supply,90,"EIA-815 terminal FID=391 (Colonial Terminals Operating Co LLC, Charlotte), EIA terminal layer (June 2023 snapshot)"
+T-GSO,Greensboro terminal,Greensboro,36.071430,-79.944470,Greensboro Terminal,Tidewell Rack Supply,60,"EIA-815 terminal FID=397 (Colonial Pipeline Company, Greensboro), EIA terminal layer (June 2023 snapshot)"
+T-SEL,Selma terminal,Selma,35.553937,-78.309780,Selma Terminal,Eastfield Spot Supply,45,"EIA-815 terminal FID=1383 (TransMontaigne Operating Company, Selma - N), EIA terminal layer (June 2023 snapshot)"

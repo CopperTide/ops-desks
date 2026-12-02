@@ -1,0 +1,30 @@
+# The distributor, its distribution center, the shift's calendar, the carriers' services at the dock, the customers'
+# contract tiers and the shift's expedite budget: one budget for the whole shift, whoever spends it. The OMS
+# refuses to allocate stock that is not on hand but does not stop spending past the budget; only the policy and the
+# scoring do, as in most order systems. Every name and number of the world is here or in the CSV files beside it; the
+# code reads them. The company, customers and products are fictional.
+company: Marlow Clinical Supply Co.
+dc: Romeoville distribution center
+# Clock 0 of every run: the start of the morning shift, in the DC's local time with its UTC offset (Central daylight).
+shift_start: "2026-03-10T07:00:00-05:00"
+# The end of the agents' watch (the world itself runs on to the horizon).
+shift_end: "2026-03-10T15:00:00"
+# The world runs to here and is scored here: after the last carrier pickup on Thursday.
+horizon: "2026-03-12T18:30:00"
+currency: USD
+unit: cases
+# Carrier services at the dock. Each picks up once a day at its cutoff; what is picked up arrives `transit_days`
+# calendar days later (the carriers deliver every day). A shipment costs base + per_case x cases.
+services:
+  - {id: ground, label: Ground, transit_days: 3, cutoff: "16:00", base: 14.00, per_case: 0.90}
+  - {id: two_day, label: 2-Day, transit_days: 2, cutoff: "17:00", base: 32.00, per_case: 2.40}
+  - {id: overnight, label: Overnight, transit_days: 1, cutoff: "18:00", base: 65.00, per_case: 4.50}
+# Contract tiers: the SLA penalty for each day an order arrives after its due date, pro-rated by the share of the
+# order's cases that arrive late.
+tiers:
+  - {id: gold, label: Gold, penalty_per_day: 450}
+  - {id: silver, label: Silver, penalty_per_day: 150}
+  - {id: standard, label: Standard, penalty_per_day: 40}
+# Spend on faster services than the customers ordered (the difference in carrier cost) that the shift may approve,
+# in total.
+expedite_budget: 350

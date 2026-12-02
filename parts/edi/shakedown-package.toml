@@ -1,0 +1,22 @@
+kind = "integration"
+name = "freight-edi"
+version = "0.1.2"
+protocol = 1
+# The EDI inbox and freight payment (packages/freightdesk, freightdesk.edi) over the world folder's 214s and 210s.
+run = { command = ["uv", "run", "--project", "../..", "python", "-m", "freightdesk.edi", "--world", "../../worlds/freight-desk"] }
+needs = { gpu_vram_gb = 0, services = [] }
+config_schema = { type = "object", properties = {} }
+
+# Tool calls the conformance check (shakedown-part-check) runs, on this world's data.
+
+[[example]]
+tool = "list_edi_messages"
+args = {}
+
+[[example]]
+tool = "get_edi_message"
+args = { message_id = "214-0003" }
+
+[[example]]
+tool = "edi_start"
+args = {}

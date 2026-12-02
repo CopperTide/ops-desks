@@ -1,0 +1,3259 @@
+{
+  "customers": {
+    "C-201": {
+      "name": "Birchmont Creamery",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Ana Abbott",
+      "contact_email": "ap@birchmontc.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-202": {
+      "name": "Calloway Snack Foods",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Ben Brandt",
+      "contact_email": "ap@callowaysf.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-203": {
+      "name": "Dunmore Pickle Works",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Carla Castillo",
+      "contact_email": "ap@dunmorepw.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-204": {
+      "name": "Eastbrook Cider Mill",
+      "terms": "Net 30",
+      "credit_limit": 25000,
+      "contact_name": "Dev Dwyer",
+      "contact_email": "ap@eastbrookcm.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-205": {
+      "name": "Fairhaven Frozen Foods",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Erin Ekström",
+      "contact_email": "ap@fairhavenff.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-206": {
+      "name": "Glenrock Coffee Roasters",
+      "terms": "Net 30",
+      "credit_limit": 25000,
+      "contact_name": "Farid Fenwick",
+      "contact_email": "ap@glenrockcr.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-207": {
+      "name": "Hollins Spice Co.",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Gwen Garza",
+      "contact_email": "ap@hollinssc.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-208": {
+      "name": "Inverly Bottling",
+      "terms": "Net 45",
+      "credit_limit": 25000,
+      "contact_name": "Hugo Hale",
+      "contact_email": "ap@inverlyb.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-209": {
+      "name": "Juniper Hill Bakery",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Ines Iqbal",
+      "contact_email": "ap@juniperhb.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-210": {
+      "name": "Kestwick Candy Co.",
+      "terms": "Net 45",
+      "credit_limit": 60000,
+      "contact_name": "Jon Jansen",
+      "contact_email": "ap@kestwickcc.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-211": {
+      "name": "Larkfield Pasta",
+      "terms": "Net 45",
+      "credit_limit": 60000,
+      "contact_name": "Kara Kowal",
+      "contact_email": "ap@larkfieldp.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-212": {
+      "name": "Millbrook Meats",
+      "terms": "Net 30",
+      "credit_limit": 80000,
+      "contact_name": "Liam Lindqvist",
+      "contact_email": "ap@millbrookm.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-213": {
+      "name": "Northvale Juices",
+      "terms": "Net 45",
+      "credit_limit": 25000,
+      "contact_name": "Mina Moreau",
+      "contact_email": "ap@northvalej.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-214": {
+      "name": "Oakhurst Popcorn",
+      "terms": "Net 45",
+      "credit_limit": 60000,
+      "contact_name": "Noah Nakamura",
+      "contact_email": "ap@oakhurstp.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-215": {
+      "name": "Pemberton Pet Foods",
+      "terms": "Net 45",
+      "credit_limit": 80000,
+      "contact_name": "Olga Osei",
+      "contact_email": "ap@pembertonpf.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-216": {
+      "name": "Quarry Lane Distillery",
+      "terms": "Net 30",
+      "credit_limit": 60000,
+      "contact_name": "Pete Pryce",
+      "contact_email": "ap@quarryld.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-217": {
+      "name": "Rosedale Tea Company",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Rosa Quinlan",
+      "contact_email": "ap@rosedaletc.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-218": {
+      "name": "Stonebridge Soups",
+      "terms": "Net 30",
+      "credit_limit": 25000,
+      "contact_name": "Sam Rourke",
+      "contact_email": "ap@stonebridges.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-219": {
+      "name": "Thistledown Granola",
+      "terms": "Net 30",
+      "credit_limit": 60000,
+      "contact_name": "Tara Sato",
+      "contact_email": "ap@thistledowng.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-220": {
+      "name": "Upland Honey Farms",
+      "terms": "Net 30",
+      "credit_limit": 60000,
+      "contact_name": "Umar Tremblay",
+      "contact_email": "ap@uplandhf.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-221": {
+      "name": "Valemont Dairy",
+      "terms": "Net 30",
+      "credit_limit": 25000,
+      "contact_name": "Vera Underhill",
+      "contact_email": "ap@valemontd.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-222": {
+      "name": "Westcott Tortillas",
+      "terms": "Net 30",
+      "credit_limit": 80000,
+      "contact_name": "Will Varga",
+      "contact_email": "ap@westcottt.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-223": {
+      "name": "Yarrow Valley Organics",
+      "terms": "Net 45",
+      "credit_limit": 60000,
+      "contact_name": "Yuki Whitlow",
+      "contact_email": "ap@yarrowvo.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-224": {
+      "name": "Ambergate Kombucha",
+      "terms": "Net 45",
+      "credit_limit": 80000,
+      "contact_name": "Zane Xu",
+      "contact_email": "ap@ambergatek.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-225": {
+      "name": "Briarwood Sauces",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Alma Yilmaz",
+      "contact_email": "ap@briarwoods.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-226": {
+      "name": "Coldwater Seafood",
+      "terms": "Net 45",
+      "credit_limit": 40000,
+      "contact_name": "Bo Zielinski",
+      "contact_email": "ap@coldwaters.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-227": {
+      "name": "Drayton Nut Butters",
+      "terms": "Net 45",
+      "credit_limit": 60000,
+      "contact_name": "Cole Achebe",
+      "contact_email": "ap@draytonnb.example",
+      "status": "active",
+      "note": "The Zanesville plant pays its own invoices from its own AP mailbox."
+    },
+    "C-228": {
+      "name": "Elmstead Pretzels",
+      "terms": "Net 45",
+      "credit_limit": 80000,
+      "contact_name": "Dina Bellamy",
+      "contact_email": "ap@elmsteadp.example",
+      "status": "active",
+      "note": "The Toledo plant pays its own invoices from its own AP mailbox."
+    },
+    "C-229": {
+      "name": "Foxglove Chocolates",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Eli Cho",
+      "contact_email": "ap@foxglovec.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-230": {
+      "name": "Greyfield Brewing",
+      "terms": "Net 45",
+      "credit_limit": 40000,
+      "contact_name": "Fay Delgado",
+      "contact_email": "ap@greyfieldb.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-231": {
+      "name": "Hartwell Smokehouse",
+      "terms": "Net 45",
+      "credit_limit": 60000,
+      "contact_name": "Fay Brandt",
+      "contact_email": "ap@hartwells.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-232": {
+      "name": "Ivybridge Jams",
+      "terms": "Net 30",
+      "credit_limit": 25000,
+      "contact_name": "Eli Castillo",
+      "contact_email": "ap@ivybridgej.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-233": {
+      "name": "Jasperton Kettle Chips",
+      "terms": "Net 30",
+      "credit_limit": 60000,
+      "contact_name": "Dina Dwyer",
+      "contact_email": "ap@jaspertonkc.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-234": {
+      "name": "Kingsmere Oats",
+      "terms": "Net 30",
+      "credit_limit": 25000,
+      "contact_name": "Cole Ekström",
+      "contact_email": "ap@kingsmereo.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-235": {
+      "name": "Lowfield Cheese",
+      "terms": "Net 45",
+      "credit_limit": 60000,
+      "contact_name": "Bo Fenwick",
+      "contact_email": "ap@lowfieldc.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-236": {
+      "name": "Marston Mineral Water",
+      "terms": "Net 45",
+      "credit_limit": 40000,
+      "contact_name": "Alma Garza",
+      "contact_email": "ap@marstonmw.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-237": {
+      "name": "Netherby Noodles",
+      "terms": "Net 30",
+      "credit_limit": 25000,
+      "contact_name": "Zane Hale",
+      "contact_email": "ap@netherbyn.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-238": {
+      "name": "Orchard Row Ciders",
+      "terms": "Net 30",
+      "credit_limit": 80000,
+      "contact_name": "Yuki Iqbal",
+      "contact_email": "ap@orchardrc.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-239": {
+      "name": "Pinecrest Baking",
+      "terms": "Net 45",
+      "credit_limit": 25000,
+      "contact_name": "Will Jansen",
+      "contact_email": "ap@pinecrestb.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-240": {
+      "name": "Quayside Fish Co.",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Vera Kowal",
+      "contact_email": "ap@quaysidefc.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-241": {
+      "name": "Redwater Hot Sauce",
+      "terms": "Net 30",
+      "credit_limit": 80000,
+      "contact_name": "Umar Lindqvist",
+      "contact_email": "ap@redwaterhs.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-242": {
+      "name": "Saltmarsh Crackers",
+      "terms": "Net 30",
+      "credit_limit": 80000,
+      "contact_name": "Tara Moreau",
+      "contact_email": "ap@saltmarshc.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-243": {
+      "name": "Tillbrook Yogurt",
+      "terms": "Net 30",
+      "credit_limit": 60000,
+      "contact_name": "Sam Nakamura",
+      "contact_email": "ap@tillbrooky.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-244": {
+      "name": "Underwood Mustard",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Rosa Osei",
+      "contact_email": "ap@underwoodm.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-245": {
+      "name": "Vantage Sodas",
+      "terms": "Net 45",
+      "credit_limit": 40000,
+      "contact_name": "Pete Pryce",
+      "contact_email": "ap@vantages.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-246": {
+      "name": "Wexley Waffles",
+      "terms": "Net 30",
+      "credit_limit": 80000,
+      "contact_name": "Olga Quinlan",
+      "contact_email": "ap@wexleyw.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-247": {
+      "name": "Yewdale Smoothies",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Noah Rourke",
+      "contact_email": "ap@yewdales.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-248": {
+      "name": "Alderney Sausage",
+      "terms": "Net 30",
+      "credit_limit": 25000,
+      "contact_name": "Mina Sato",
+      "contact_email": "ap@alderneys.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-249": {
+      "name": "Bramblewood Preserves",
+      "terms": "Net 45",
+      "credit_limit": 25000,
+      "contact_name": "Liam Tremblay",
+      "contact_email": "ap@bramblewoodp.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-250": {
+      "name": "Cresthaven Grains",
+      "terms": "Net 30",
+      "credit_limit": 60000,
+      "contact_name": "Kara Underhill",
+      "contact_email": "ap@cresthaveng.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-251": {
+      "name": "Dovecote Eggs",
+      "terms": "Net 45",
+      "credit_limit": 80000,
+      "contact_name": "Jon Varga",
+      "contact_email": "ap@dovecotee.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-252": {
+      "name": "Embervale Coffee",
+      "terms": "Net 45",
+      "credit_limit": 80000,
+      "contact_name": "Ines Whitlow",
+      "contact_email": "ap@embervalec.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-253": {
+      "name": "Fernhill Dumplings",
+      "terms": "Net 30",
+      "credit_limit": 40000,
+      "contact_name": "Hugo Xu",
+      "contact_email": "ap@fernhilld.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-254": {
+      "name": "Goldmoor Biscuits",
+      "terms": "Net 45",
+      "credit_limit": 40000,
+      "contact_name": "Gwen Yilmaz",
+      "contact_email": "ap@goldmoorb.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-255": {
+      "name": "Highcliff Jerky",
+      "terms": "Net 30",
+      "credit_limit": 25000,
+      "contact_name": "Farid Zielinski",
+      "contact_email": "ap@highcliffj.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-256": {
+      "name": "Ironleaf Teas",
+      "terms": "Net 30",
+      "credit_limit": 60000,
+      "contact_name": "Erin Achebe",
+      "contact_email": "ap@ironleaft.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-257": {
+      "name": "Juniperwood Gin",
+      "terms": "Net 30",
+      "credit_limit": 80000,
+      "contact_name": "Dev Bellamy",
+      "contact_email": "ap@juniperwoodg.example",
+      "status": "active",
+      "note": "The Lima plant pays its own invoices from its own AP mailbox."
+    },
+    "C-258": {
+      "name": "Kelso Bagels",
+      "terms": "Net 30",
+      "credit_limit": 25000,
+      "contact_name": "Carla Cho",
+      "contact_email": "ap@kelsob.example",
+      "status": "active",
+      "note": "The Akron plant pays its own invoices from its own AP mailbox."
+    },
+    "C-259": {
+      "name": "Linden Lane Salsa",
+      "terms": "Net 30",
+      "credit_limit": 80000,
+      "contact_name": "Ben Delgado",
+      "contact_email": "ap@lindenls.example",
+      "status": "active",
+      "note": ""
+    },
+    "C-260": {
+      "name": "Moorgate Mead",
+      "terms": "Net 45",
+      "credit_limit": 80000,
+      "contact_name": "Ana Abbott",
+      "contact_email": "ap@moorgatem.example",
+      "status": "active",
+      "note": ""
+    }
+  },
+  "invoices": {
+    "INV-31010": {
+      "customer": "C-201",
+      "issued": "2026-02-19",
+      "due": "2026-03-21",
+      "amount": 10320.0,
+      "open_balance": 10320.0,
+      "contact": "ap@birchmontc.example",
+      "description": "Kraft mailer boxes, 59,000",
+      "po": "BI-41000"
+    },
+    "INV-31017": {
+      "customer": "C-201",
+      "issued": "2026-01-23",
+      "due": "2026-02-22",
+      "amount": 6370.0,
+      "open_balance": 6370.0,
+      "contact": "ap@birchmontc.example",
+      "description": "Die-cut inserts, 90,000",
+      "po": "BI-41037"
+    },
+    "INV-31024": {
+      "customer": "C-201",
+      "issued": "2026-01-07",
+      "due": "2026-02-06",
+      "amount": 6610.0,
+      "open_balance": 6610.0,
+      "contact": "ap@birchmontc.example",
+      "description": "Freezer-grade cases, 45,000",
+      "po": "BI-41074"
+    },
+    "INV-31031": {
+      "customer": "C-201",
+      "issued": "2026-02-07",
+      "due": "2026-03-09",
+      "amount": 8740.0,
+      "open_balance": 8740.0,
+      "contact": "ap@birchmontc.example",
+      "description": "Bottle dividers, 14,000",
+      "po": "BI-41111"
+    },
+    "INV-31038": {
+      "customer": "C-202",
+      "issued": "2026-01-26",
+      "due": "2026-02-25",
+      "amount": 9020.0,
+      "open_balance": 9020.0,
+      "contact": "ap@callowaysf.example",
+      "description": "Corrugated shipping cases, 37,000",
+      "po": "CA-41148"
+    },
+    "INV-31045": {
+      "customer": "C-202",
+      "issued": "2026-02-21",
+      "due": "2026-03-23",
+      "amount": 12250.0,
+      "open_balance": 12250.0,
+      "contact": "ap@callowaysf.example",
+      "description": "Bottle dividers, 42,000",
+      "po": "CA-41185"
+    },
+    "INV-31052": {
+      "customer": "C-202",
+      "issued": "2026-01-09",
+      "due": "2026-02-08",
+      "amount": 9460.0,
+      "open_balance": 9460.0,
+      "contact": "ap@callowaysf.example",
+      "description": "Food-grade cartons, 37,000",
+      "po": "CA-41222"
+    },
+    "INV-31059": {
+      "customer": "C-203",
+      "issued": "2026-01-21",
+      "due": "2026-02-20",
+      "amount": 11700.0,
+      "open_balance": 11700.0,
+      "contact": "ap@dunmorepw.example",
+      "description": "Corrugated shipping cases, 14,000",
+      "po": "DU-41259"
+    },
+    "INV-31066": {
+      "customer": "C-203",
+      "issued": "2026-01-29",
+      "due": "2026-02-28",
+      "amount": 9910.0,
+      "open_balance": 9910.0,
+      "contact": "ap@dunmorepw.example",
+      "description": "Printed display trays, 46,000",
+      "po": "DU-41296"
+    },
+    "INV-31073": {
+      "customer": "C-204",
+      "issued": "2025-12-16",
+      "due": "2026-01-15",
+      "amount": 8270.0,
+      "open_balance": 8270.0,
+      "contact": "ap@eastbrookcm.example",
+      "description": "Bottle dividers, 65,000",
+      "po": "EA-41333"
+    },
+    "INV-31080": {
+      "customer": "C-204",
+      "issued": "2025-12-19",
+      "due": "2026-01-18",
+      "amount": 9330.0,
+      "open_balance": 9330.0,
+      "contact": "ap@eastbrookcm.example",
+      "description": "Shelf-ready trays, 39,000",
+      "po": "EA-41370"
+    },
+    "INV-31087": {
+      "customer": "C-205",
+      "issued": "2026-01-02",
+      "due": "2026-02-01",
+      "amount": 10680.0,
+      "open_balance": 10680.0,
+      "contact": "ap@fairhavenff.example",
+      "description": "Shelf-ready trays, 73,000",
+      "po": "FA-41407"
+    },
+    "INV-31094": {
+      "customer": "C-205",
+      "issued": "2026-01-05",
+      "due": "2026-02-04",
+      "amount": 11050.0,
+      "open_balance": 11050.0,
+      "contact": "ap@fairhavenff.example",
+      "description": "Die-cut inserts, 83,000",
+      "po": "FA-41444"
+    },
+    "INV-31101": {
+      "customer": "C-205",
+      "issued": "2026-02-07",
+      "due": "2026-03-09",
+      "amount": 2870.0,
+      "open_balance": 2870.0,
+      "contact": "ap@fairhavenff.example",
+      "description": "Corrugated shipping cases, 18,000",
+      "po": "FA-41481"
+    },
+    "INV-31108": {
+      "customer": "C-206",
+      "issued": "2025-12-20",
+      "due": "2026-01-19",
+      "amount": 1720.0,
+      "open_balance": 1720.0,
+      "contact": "ap@glenrockcr.example",
+      "description": "Bulk bins, 66,000",
+      "po": "GL-41518"
+    },
+    "INV-31115": {
+      "customer": "C-206",
+      "issued": "2026-01-19",
+      "due": "2026-02-18",
+      "amount": 12590.0,
+      "open_balance": 12590.0,
+      "contact": "ap@glenrockcr.example",
+      "description": "Printed display trays, 71,000",
+      "po": "GL-41555"
+    },
+    "INV-31122": {
+      "customer": "C-206",
+      "issued": "2026-01-31",
+      "due": "2026-03-02",
+      "amount": 12450.0,
+      "open_balance": 12450.0,
+      "contact": "ap@glenrockcr.example",
+      "description": "Die-cut inserts, 63,000",
+      "po": "GL-41592"
+    },
+    "INV-31129": {
+      "customer": "C-207",
+      "issued": "2026-01-11",
+      "due": "2026-02-10",
+      "amount": 13380.0,
+      "open_balance": 13380.0,
+      "contact": "ap@hollinssc.example",
+      "description": "Die-cut inserts, 34,000",
+      "po": "HO-41629"
+    },
+    "INV-31136": {
+      "customer": "C-207",
+      "issued": "2026-01-07",
+      "due": "2026-02-06",
+      "amount": 5320.0,
+      "open_balance": 5320.0,
+      "contact": "ap@hollinssc.example",
+      "description": "Food-grade cartons, 18,000",
+      "po": "HO-41666"
+    },
+    "INV-31143": {
+      "customer": "C-207",
+      "issued": "2026-02-08",
+      "due": "2026-03-10",
+      "amount": 3510.0,
+      "open_balance": 3510.0,
+      "contact": "ap@hollinssc.example",
+      "description": "Freezer-grade cases, 79,000",
+      "po": "HO-41703"
+    },
+    "INV-31150": {
+      "customer": "C-208",
+      "issued": "2025-12-30",
+      "due": "2026-02-13",
+      "amount": 10790.0,
+      "open_balance": 10790.0,
+      "contact": "ap@inverlyb.example",
+      "description": "Shelf-ready trays, 52,000",
+      "po": "IN-41740"
+    },
+    "INV-31157": {
+      "customer": "C-208",
+      "issued": "2025-12-09",
+      "due": "2026-01-23",
+      "amount": 11710.0,
+      "open_balance": 11710.0,
+      "contact": "ap@inverlyb.example",
+      "description": "Freezer-grade cases, 72,000",
+      "po": "IN-41777"
+    },
+    "INV-31164": {
+      "customer": "C-208",
+      "issued": "2026-01-15",
+      "due": "2026-03-01",
+      "amount": 12550.0,
+      "open_balance": 12550.0,
+      "contact": "ap@inverlyb.example",
+      "description": "Bottle dividers, 22,000",
+      "po": "IN-41814"
+    },
+    "INV-31171": {
+      "customer": "C-209",
+      "issued": "2026-01-14",
+      "due": "2026-02-13",
+      "amount": 12530.0,
+      "open_balance": 12530.0,
+      "contact": "ap@juniperhb.example",
+      "description": "Bulk bins, 50,000",
+      "po": "JU-41851"
+    },
+    "INV-31178": {
+      "customer": "C-209",
+      "issued": "2026-01-09",
+      "due": "2026-02-08",
+      "amount": 1690.0,
+      "open_balance": 1690.0,
+      "contact": "ap@juniperhb.example",
+      "description": "Corrugated shipping cases, 50,000",
+      "po": "JU-41888"
+    },
+    "INV-31185": {
+      "customer": "C-209",
+      "issued": "2026-02-01",
+      "due": "2026-03-03",
+      "amount": 5600.0,
+      "open_balance": 5600.0,
+      "contact": "ap@juniperhb.example",
+      "description": "Printed display trays, 25,000",
+      "po": "JU-41925"
+    },
+    "INV-31192": {
+      "customer": "C-210",
+      "issued": "2025-12-17",
+      "due": "2026-01-31",
+      "amount": 4390.0,
+      "open_balance": 4390.0,
+      "contact": "ap@kestwickcc.example",
+      "description": "Printed display trays, 31,000",
+      "po": "KE-41962"
+    },
+    "INV-31199": {
+      "customer": "C-210",
+      "issued": "2025-12-31",
+      "due": "2026-02-14",
+      "amount": 7710.0,
+      "open_balance": 7710.0,
+      "contact": "ap@kestwickcc.example",
+      "description": "Kraft mailer boxes, 55,000",
+      "po": "KE-41999"
+    },
+    "INV-31206": {
+      "customer": "C-211",
+      "issued": "2026-01-28",
+      "due": "2026-03-14",
+      "amount": 4900.0,
+      "open_balance": 4900.0,
+      "contact": "ap@larkfieldp.example",
+      "description": "Shelf-ready trays, 75,000",
+      "po": "LA-42036"
+    },
+    "INV-31213": {
+      "customer": "C-211",
+      "issued": "2026-01-02",
+      "due": "2026-02-16",
+      "amount": 4700.0,
+      "open_balance": 4700.0,
+      "contact": "ap@larkfieldp.example",
+      "description": "Shelf-ready trays, 61,000",
+      "po": "LA-42073"
+    },
+    "INV-31220": {
+      "customer": "C-211",
+      "issued": "2026-01-01",
+      "due": "2026-02-15",
+      "amount": 2690.0,
+      "open_balance": 2690.0,
+      "contact": "ap@larkfieldp.example",
+      "description": "Shelf-ready trays, 12,000",
+      "po": "LA-42110"
+    },
+    "INV-31227": {
+      "customer": "C-212",
+      "issued": "2026-02-13",
+      "due": "2026-03-15",
+      "amount": 2450.0,
+      "open_balance": 2450.0,
+      "contact": "ap@millbrookm.example",
+      "description": "Corrugated shipping cases, 28,000",
+      "po": "MI-42147"
+    },
+    "INV-31234": {
+      "customer": "C-212",
+      "issued": "2026-01-13",
+      "due": "2026-02-12",
+      "amount": 4530.0,
+      "open_balance": 4530.0,
+      "contact": "ap@millbrookm.example",
+      "description": "Food-grade cartons, 49,000",
+      "po": "MI-42184"
+    },
+    "INV-31241": {
+      "customer": "C-213",
+      "issued": "2026-01-09",
+      "due": "2026-02-23",
+      "amount": 7060.0,
+      "open_balance": 7060.0,
+      "contact": "ap@northvalej.example",
+      "description": "Shelf-ready trays, 82,000",
+      "po": "NO-42221"
+    },
+    "INV-31248": {
+      "customer": "C-213",
+      "issued": "2025-12-04",
+      "due": "2026-01-18",
+      "amount": 9450.0,
+      "open_balance": 9450.0,
+      "contact": "ap@northvalej.example",
+      "description": "Shelf-ready trays, 7,000",
+      "po": "NO-42258"
+    },
+    "INV-31255": {
+      "customer": "C-213",
+      "issued": "2026-01-06",
+      "due": "2026-02-20",
+      "amount": 7160.0,
+      "open_balance": 7160.0,
+      "contact": "ap@northvalej.example",
+      "description": "Food-grade cartons, 20,000",
+      "po": "NO-42295"
+    },
+    "INV-31262": {
+      "customer": "C-214",
+      "issued": "2025-12-27",
+      "due": "2026-02-10",
+      "amount": 6950.0,
+      "open_balance": 6950.0,
+      "contact": "ap@oakhurstp.example",
+      "description": "Shelf-ready trays, 22,000",
+      "po": "OA-42332"
+    },
+    "INV-31269": {
+      "customer": "C-214",
+      "issued": "2025-12-01",
+      "due": "2026-01-15",
+      "amount": 5830.0,
+      "open_balance": 5830.0,
+      "contact": "ap@oakhurstp.example",
+      "description": "Shelf-ready trays, 38,000",
+      "po": "OA-42369"
+    },
+    "INV-31276": {
+      "customer": "C-215",
+      "issued": "2026-01-22",
+      "due": "2026-03-08",
+      "amount": 3260.0,
+      "open_balance": 3260.0,
+      "contact": "ap@pembertonpf.example",
+      "description": "Kraft mailer boxes, 33,000",
+      "po": "PE-42406"
+    },
+    "INV-31283": {
+      "customer": "C-215",
+      "issued": "2026-01-22",
+      "due": "2026-03-08",
+      "amount": 12930.0,
+      "open_balance": 12930.0,
+      "contact": "ap@pembertonpf.example",
+      "description": "Shelf-ready trays, 52,000",
+      "po": "PE-42443"
+    },
+    "INV-31290": {
+      "customer": "C-216",
+      "issued": "2026-01-15",
+      "due": "2026-02-14",
+      "amount": 6840.0,
+      "open_balance": 6840.0,
+      "contact": "ap@quarryld.example",
+      "description": "Corrugated shipping cases, 65,000",
+      "po": "QU-42480"
+    },
+    "INV-31297": {
+      "customer": "C-216",
+      "issued": "2025-12-20",
+      "due": "2026-01-19",
+      "amount": 9730.0,
+      "open_balance": 9730.0,
+      "contact": "ap@quarryld.example",
+      "description": "Bulk bins, 73,000",
+      "po": "QU-42517"
+    },
+    "INV-31304": {
+      "customer": "C-216",
+      "issued": "2026-01-19",
+      "due": "2026-02-18",
+      "amount": 9900.0,
+      "open_balance": 9900.0,
+      "contact": "ap@quarryld.example",
+      "description": "Six-pack carriers, 61,000",
+      "po": "QU-42554"
+    },
+    "INV-31311": {
+      "customer": "C-217",
+      "issued": "2025-12-20",
+      "due": "2026-01-19",
+      "amount": 13960.0,
+      "open_balance": 13960.0,
+      "contact": "ap@rosedaletc.example",
+      "description": "Freezer-grade cases, 11,000",
+      "po": "RO-42591"
+    },
+    "INV-31318": {
+      "customer": "C-217",
+      "issued": "2025-12-30",
+      "due": "2026-01-29",
+      "amount": 9750.0,
+      "open_balance": 9750.0,
+      "contact": "ap@rosedaletc.example",
+      "description": "Die-cut inserts, 63,000",
+      "po": "RO-42628"
+    },
+    "INV-31325": {
+      "customer": "C-218",
+      "issued": "2026-01-20",
+      "due": "2026-02-19",
+      "amount": 4490.0,
+      "open_balance": 4490.0,
+      "contact": "ap@stonebridges.example",
+      "description": "Corrugated shipping cases, 67,000",
+      "po": "ST-42665"
+    },
+    "INV-31332": {
+      "customer": "C-218",
+      "issued": "2026-02-07",
+      "due": "2026-03-09",
+      "amount": 13910.0,
+      "open_balance": 13910.0,
+      "contact": "ap@stonebridges.example",
+      "description": "Bulk bins, 26,000",
+      "po": "ST-42702"
+    },
+    "INV-31339": {
+      "customer": "C-219",
+      "issued": "2026-01-07",
+      "due": "2026-02-06",
+      "amount": 5220.0,
+      "open_balance": 5220.0,
+      "contact": "ap@thistledowng.example",
+      "description": "Freezer-grade cases, 68,000",
+      "po": "TH-42739"
+    },
+    "INV-31346": {
+      "customer": "C-219",
+      "issued": "2025-12-21",
+      "due": "2026-01-20",
+      "amount": 8250.0,
+      "open_balance": 8250.0,
+      "contact": "ap@thistledowng.example",
+      "description": "Die-cut inserts, 19,000",
+      "po": "TH-42776"
+    },
+    "INV-31353": {
+      "customer": "C-220",
+      "issued": "2026-01-03",
+      "due": "2026-02-02",
+      "amount": 11340.0,
+      "open_balance": 11340.0,
+      "contact": "ap@uplandhf.example",
+      "description": "Food-grade cartons, 19,000",
+      "po": "UP-42813"
+    },
+    "INV-31360": {
+      "customer": "C-220",
+      "issued": "2026-01-29",
+      "due": "2026-02-28",
+      "amount": 1830.0,
+      "open_balance": 1830.0,
+      "contact": "ap@uplandhf.example",
+      "description": "Bulk bins, 47,000",
+      "po": "UP-42850"
+    },
+    "INV-31367": {
+      "customer": "C-221",
+      "issued": "2026-01-16",
+      "due": "2026-02-15",
+      "amount": 3240.0,
+      "open_balance": 3240.0,
+      "contact": "ap@valemontd.example",
+      "description": "Freezer-grade cases, 58,000",
+      "po": "VA-42887"
+    },
+    "INV-31374": {
+      "customer": "C-221",
+      "issued": "2025-12-29",
+      "due": "2026-01-28",
+      "amount": 10720.0,
+      "open_balance": 10720.0,
+      "contact": "ap@valemontd.example",
+      "description": "Freezer-grade cases, 31,000",
+      "po": "VA-42924"
+    },
+    "INV-31381": {
+      "customer": "C-221",
+      "issued": "2026-02-06",
+      "due": "2026-03-08",
+      "amount": 5250.0,
+      "open_balance": 5250.0,
+      "contact": "ap@valemontd.example",
+      "description": "Food-grade cartons, 20,000",
+      "po": "VA-42961"
+    },
+    "INV-31388": {
+      "customer": "C-222",
+      "issued": "2025-12-23",
+      "due": "2026-01-22",
+      "amount": 7260.0,
+      "open_balance": 7260.0,
+      "contact": "ap@westcottt.example",
+      "description": "Shelf-ready trays, 28,000",
+      "po": "WE-42998"
+    },
+    "INV-31395": {
+      "customer": "C-222",
+      "issued": "2026-01-29",
+      "due": "2026-02-28",
+      "amount": 4420.0,
+      "open_balance": 4420.0,
+      "contact": "ap@westcottt.example",
+      "description": "Bulk bins, 17,000",
+      "po": "WE-43035"
+    },
+    "INV-31402": {
+      "customer": "C-223",
+      "issued": "2026-01-08",
+      "due": "2026-02-22",
+      "amount": 2520.0,
+      "open_balance": 2520.0,
+      "contact": "ap@yarrowvo.example",
+      "description": "Shelf-ready trays, 60,000",
+      "po": "YA-43072"
+    },
+    "INV-31409": {
+      "customer": "C-223",
+      "issued": "2026-01-16",
+      "due": "2026-03-02",
+      "amount": 1580.0,
+      "open_balance": 1580.0,
+      "contact": "ap@yarrowvo.example",
+      "description": "Food-grade cartons, 38,000",
+      "po": "YA-43109"
+    },
+    "INV-31416": {
+      "customer": "C-224",
+      "issued": "2025-12-12",
+      "due": "2026-01-26",
+      "amount": 6590.0,
+      "open_balance": 6590.0,
+      "contact": "ap@ambergatek.example",
+      "description": "Die-cut inserts, 37,000",
+      "po": "AM-43146"
+    },
+    "INV-31423": {
+      "customer": "C-224",
+      "issued": "2025-12-07",
+      "due": "2026-01-21",
+      "amount": 4340.0,
+      "open_balance": 4340.0,
+      "contact": "ap@ambergatek.example",
+      "description": "Six-pack carriers, 24,000",
+      "po": "AM-43183"
+    },
+    "INV-31430": {
+      "customer": "C-225",
+      "issued": "2026-02-08",
+      "due": "2026-03-10",
+      "amount": 11150.0,
+      "open_balance": 11150.0,
+      "contact": "ap@briarwoods.example",
+      "description": "Corrugated shipping cases, 50,000",
+      "po": "BR-43220"
+    },
+    "INV-31437": {
+      "customer": "C-225",
+      "issued": "2026-02-22",
+      "due": "2026-03-24",
+      "amount": 9980.0,
+      "open_balance": 9980.0,
+      "contact": "ap@briarwoods.example",
+      "description": "Kraft mailer boxes, 21,000",
+      "po": "BR-43257"
+    },
+    "INV-31444": {
+      "customer": "C-226",
+      "issued": "2025-12-25",
+      "due": "2026-02-08",
+      "amount": 12400.0,
+      "open_balance": 12400.0,
+      "contact": "ap@coldwaters.example",
+      "description": "Kraft mailer boxes, 55,000",
+      "po": "CO-43294"
+    },
+    "INV-31451": {
+      "customer": "C-226",
+      "issued": "2026-01-26",
+      "due": "2026-03-12",
+      "amount": 13960.0,
+      "open_balance": 13960.0,
+      "contact": "ap@coldwaters.example",
+      "description": "Freezer-grade cases, 51,000",
+      "po": "CO-43331"
+    },
+    "INV-31458": {
+      "customer": "C-227",
+      "issued": "2026-01-17",
+      "due": "2026-03-03",
+      "amount": 9460.0,
+      "open_balance": 9460.0,
+      "contact": "ap@draytonnb.example",
+      "description": "Six-pack carriers, 15,000",
+      "po": "DR-43368"
+    },
+    "INV-31465": {
+      "customer": "C-227",
+      "issued": "2026-02-03",
+      "due": "2026-03-20",
+      "amount": 12550.0,
+      "open_balance": 12550.0,
+      "contact": "ap@draytonnb.example",
+      "description": "Printed display trays, 30,000",
+      "po": "DR-43405"
+    },
+    "INV-31472": {
+      "customer": "C-227",
+      "issued": "2025-12-13",
+      "due": "2026-01-27",
+      "amount": 3680.0,
+      "open_balance": 3680.0,
+      "contact": "ap-zanesville@draytonnb.example",
+      "description": "Die-cut inserts, 46,000 (Zanesville plant)",
+      "po": "DR-43442"
+    },
+    "INV-31479": {
+      "customer": "C-228",
+      "issued": "2026-01-26",
+      "due": "2026-03-12",
+      "amount": 7510.0,
+      "open_balance": 7510.0,
+      "contact": "ap@elmsteadp.example",
+      "description": "Food-grade cartons, 35,000",
+      "po": "EL-43479"
+    },
+    "INV-31486": {
+      "customer": "C-228",
+      "issued": "2025-12-22",
+      "due": "2026-02-05",
+      "amount": 2370.0,
+      "open_balance": 2370.0,
+      "contact": "ap@elmsteadp.example",
+      "description": "Kraft mailer boxes, 75,000",
+      "po": "EL-43516"
+    },
+    "INV-31493": {
+      "customer": "C-228",
+      "issued": "2025-12-31",
+      "due": "2026-02-14",
+      "amount": 7250.0,
+      "open_balance": 7250.0,
+      "contact": "ap-toledo@elmsteadp.example",
+      "description": "Bottle dividers, 73,000 (Toledo plant)",
+      "po": "EL-43553"
+    },
+    "INV-31500": {
+      "customer": "C-229",
+      "issued": "2026-02-16",
+      "due": "2026-03-18",
+      "amount": 2940.0,
+      "open_balance": 2940.0,
+      "contact": "ap@foxglovec.example",
+      "description": "Corrugated shipping cases, 38,000",
+      "po": "FO-43590"
+    },
+    "INV-31507": {
+      "customer": "C-229",
+      "issued": "2026-01-23",
+      "due": "2026-02-22",
+      "amount": 5070.0,
+      "open_balance": 5070.0,
+      "contact": "ap@foxglovec.example",
+      "description": "Six-pack carriers, 56,000",
+      "po": "FO-43627"
+    },
+    "INV-31514": {
+      "customer": "C-230",
+      "issued": "2025-12-20",
+      "due": "2026-02-03",
+      "amount": 8940.0,
+      "open_balance": 8940.0,
+      "contact": "ap@greyfieldb.example",
+      "description": "Corrugated shipping cases, 54,000",
+      "po": "GR-43664"
+    },
+    "INV-31521": {
+      "customer": "C-230",
+      "issued": "2026-01-23",
+      "due": "2026-03-09",
+      "amount": 4880.0,
+      "open_balance": 4880.0,
+      "contact": "ap@greyfieldb.example",
+      "description": "Corrugated shipping cases, 60,000",
+      "po": "GR-43701"
+    },
+    "INV-31528": {
+      "customer": "C-231",
+      "issued": "2026-02-04",
+      "due": "2026-03-21",
+      "amount": 6270.0,
+      "open_balance": 6270.0,
+      "contact": "ap@hartwells.example",
+      "description": "Freezer-grade cases, 20,000",
+      "po": "HA-43738"
+    },
+    "INV-31535": {
+      "customer": "C-231",
+      "issued": "2026-01-08",
+      "due": "2026-02-22",
+      "amount": 3000.0,
+      "open_balance": 3000.0,
+      "contact": "ap@hartwells.example",
+      "description": "Die-cut inserts, 55,000",
+      "po": "HA-43775"
+    },
+    "INV-31542": {
+      "customer": "C-231",
+      "issued": "2026-01-03",
+      "due": "2026-02-17",
+      "amount": 3680.0,
+      "open_balance": 3680.0,
+      "contact": "ap@hartwells.example",
+      "description": "Corrugated shipping cases, 64,000",
+      "po": "HA-43812"
+    },
+    "INV-31549": {
+      "customer": "C-231",
+      "issued": "2026-01-09",
+      "due": "2026-02-23",
+      "amount": 12890.0,
+      "open_balance": 12890.0,
+      "contact": "ap@hartwells.example",
+      "description": "Die-cut inserts, 71,000",
+      "po": "HA-43849"
+    },
+    "INV-31556": {
+      "customer": "C-231",
+      "issued": "2025-12-22",
+      "due": "2026-02-05",
+      "amount": 11580.0,
+      "open_balance": 11580.0,
+      "contact": "ap@hartwells.example",
+      "description": "Six-pack carriers, 22,000",
+      "po": "HA-43886"
+    },
+    "INV-31563": {
+      "customer": "C-232",
+      "issued": "2026-02-06",
+      "due": "2026-03-08",
+      "amount": 9460.0,
+      "open_balance": 9460.0,
+      "contact": "ap@ivybridgej.example",
+      "description": "Printed display trays, 31,000",
+      "po": "IV-43923"
+    },
+    "INV-31570": {
+      "customer": "C-232",
+      "issued": "2026-01-18",
+      "due": "2026-02-17",
+      "amount": 6740.0,
+      "open_balance": 6740.0,
+      "contact": "ap@ivybridgej.example",
+      "description": "Six-pack carriers, 16,000",
+      "po": "IV-43960"
+    },
+    "INV-31577": {
+      "customer": "C-232",
+      "issued": "2025-12-25",
+      "due": "2026-01-24",
+      "amount": 10770.0,
+      "open_balance": 10770.0,
+      "contact": "ap@ivybridgej.example",
+      "description": "Shelf-ready trays, 69,000",
+      "po": "IV-43997"
+    },
+    "INV-31584": {
+      "customer": "C-233",
+      "issued": "2026-01-07",
+      "due": "2026-02-06",
+      "amount": 13400.0,
+      "open_balance": 13400.0,
+      "contact": "ap@jaspertonkc.example",
+      "description": "Bottle dividers, 20,000",
+      "po": "JA-44034"
+    },
+    "INV-31591": {
+      "customer": "C-233",
+      "issued": "2026-01-23",
+      "due": "2026-02-22",
+      "amount": 13790.0,
+      "open_balance": 13790.0,
+      "contact": "ap@jaspertonkc.example",
+      "description": "Six-pack carriers, 87,000",
+      "po": "JA-44071"
+    },
+    "INV-31598": {
+      "customer": "C-234",
+      "issued": "2026-02-22",
+      "due": "2026-03-24",
+      "amount": 13990.0,
+      "open_balance": 13990.0,
+      "contact": "ap@kingsmereo.example",
+      "description": "Six-pack carriers, 47,000",
+      "po": "KI-44108"
+    },
+    "INV-31605": {
+      "customer": "C-234",
+      "issued": "2026-02-01",
+      "due": "2026-03-03",
+      "amount": 11300.0,
+      "open_balance": 11300.0,
+      "contact": "ap@kingsmereo.example",
+      "description": "Bottle dividers, 48,000",
+      "po": "KI-44145"
+    },
+    "INV-31612": {
+      "customer": "C-235",
+      "issued": "2026-01-24",
+      "due": "2026-03-10",
+      "amount": 10830.0,
+      "open_balance": 10830.0,
+      "contact": "ap@lowfieldc.example",
+      "description": "Printed display trays, 19,000",
+      "po": "LO-44182"
+    },
+    "INV-31619": {
+      "customer": "C-235",
+      "issued": "2026-01-12",
+      "due": "2026-02-26",
+      "amount": 8020.0,
+      "open_balance": 8020.0,
+      "contact": "ap@lowfieldc.example",
+      "description": "Printed display trays, 17,000",
+      "po": "LO-44219"
+    },
+    "INV-31626": {
+      "customer": "C-235",
+      "issued": "2026-02-07",
+      "due": "2026-03-24",
+      "amount": 5230.0,
+      "open_balance": 5230.0,
+      "contact": "ap@lowfieldc.example",
+      "description": "Bulk bins, 87,000",
+      "po": "LO-44256"
+    },
+    "INV-31633": {
+      "customer": "C-236",
+      "issued": "2025-12-05",
+      "due": "2026-01-19",
+      "amount": 10720.0,
+      "open_balance": 10720.0,
+      "contact": "ap@marstonmw.example",
+      "description": "Shelf-ready trays, 40,000",
+      "po": "MA-44293"
+    },
+    "INV-31640": {
+      "customer": "C-236",
+      "issued": "2026-01-18",
+      "due": "2026-03-04",
+      "amount": 9190.0,
+      "open_balance": 9190.0,
+      "contact": "ap@marstonmw.example",
+      "description": "Die-cut inserts, 86,000",
+      "po": "MA-44330"
+    },
+    "INV-31647": {
+      "customer": "C-236",
+      "issued": "2025-12-08",
+      "due": "2026-01-22",
+      "amount": 11990.0,
+      "open_balance": 11990.0,
+      "contact": "ap@marstonmw.example",
+      "description": "Six-pack carriers, 20,000",
+      "po": "MA-44367"
+    },
+    "INV-31654": {
+      "customer": "C-237",
+      "issued": "2025-12-23",
+      "due": "2026-01-22",
+      "amount": 8910.0,
+      "open_balance": 8910.0,
+      "contact": "ap@netherbyn.example",
+      "description": "Die-cut inserts, 89,000",
+      "po": "NE-44404"
+    },
+    "INV-31661": {
+      "customer": "C-237",
+      "issued": "2026-01-05",
+      "due": "2026-02-04",
+      "amount": 11220.0,
+      "open_balance": 11220.0,
+      "contact": "ap@netherbyn.example",
+      "description": "Six-pack carriers, 35,000",
+      "po": "NE-44441"
+    },
+    "INV-31668": {
+      "customer": "C-237",
+      "issued": "2026-01-20",
+      "due": "2026-02-19",
+      "amount": 9930.0,
+      "open_balance": 9930.0,
+      "contact": "ap@netherbyn.example",
+      "description": "Bulk bins, 68,000",
+      "po": "NE-44478"
+    },
+    "INV-31675": {
+      "customer": "C-238",
+      "issued": "2026-02-23",
+      "due": "2026-03-25",
+      "amount": 9820.0,
+      "open_balance": 9820.0,
+      "contact": "ap@orchardrc.example",
+      "description": "Die-cut inserts, 42,000",
+      "po": "OR-44515"
+    },
+    "INV-31682": {
+      "customer": "C-238",
+      "issued": "2026-02-14",
+      "due": "2026-03-16",
+      "amount": 3140.0,
+      "open_balance": 3140.0,
+      "contact": "ap@orchardrc.example",
+      "description": "Shelf-ready trays, 60,000",
+      "po": "OR-44552"
+    },
+    "INV-31689": {
+      "customer": "C-238",
+      "issued": "2026-01-19",
+      "due": "2026-02-18",
+      "amount": 5380.0,
+      "open_balance": 5380.0,
+      "contact": "ap@orchardrc.example",
+      "description": "Printed display trays, 83,000",
+      "po": "OR-44589"
+    },
+    "INV-31696": {
+      "customer": "C-239",
+      "issued": "2025-12-03",
+      "due": "2026-01-17",
+      "amount": 8360.0,
+      "open_balance": 8360.0,
+      "contact": "ap@pinecrestb.example",
+      "description": "Shelf-ready trays, 7,000",
+      "po": "PI-44626"
+    },
+    "INV-31703": {
+      "customer": "C-239",
+      "issued": "2026-01-09",
+      "due": "2026-02-23",
+      "amount": 3060.0,
+      "open_balance": 3060.0,
+      "contact": "ap@pinecrestb.example",
+      "description": "Freezer-grade cases, 48,000",
+      "po": "PI-44663"
+    },
+    "INV-31710": {
+      "customer": "C-239",
+      "issued": "2025-12-10",
+      "due": "2026-01-24",
+      "amount": 9670.0,
+      "open_balance": 9670.0,
+      "contact": "ap@pinecrestb.example",
+      "description": "Die-cut inserts, 74,000",
+      "po": "PI-44700"
+    },
+    "INV-31717": {
+      "customer": "C-240",
+      "issued": "2026-01-28",
+      "due": "2026-02-27",
+      "amount": 9680.0,
+      "open_balance": 9680.0,
+      "contact": "ap@quaysidefc.example",
+      "description": "Six-pack carriers, 81,000",
+      "po": "QU-44737"
+    },
+    "INV-31724": {
+      "customer": "C-240",
+      "issued": "2025-12-20",
+      "due": "2026-01-19",
+      "amount": 11740.0,
+      "open_balance": 11740.0,
+      "contact": "ap@quaysidefc.example",
+      "description": "Kraft mailer boxes, 77,000",
+      "po": "QU-44774"
+    },
+    "INV-31731": {
+      "customer": "C-241",
+      "issued": "2025-12-25",
+      "due": "2026-01-24",
+      "amount": 9070.0,
+      "open_balance": 9070.0,
+      "contact": "ap@redwaterhs.example",
+      "description": "Bulk bins, 58,000",
+      "po": "RE-44811"
+    },
+    "INV-31738": {
+      "customer": "C-241",
+      "issued": "2026-01-31",
+      "due": "2026-03-02",
+      "amount": 3090.0,
+      "open_balance": 3090.0,
+      "contact": "ap@redwaterhs.example",
+      "description": "Kraft mailer boxes, 17,000",
+      "po": "RE-44848"
+    },
+    "INV-31745": {
+      "customer": "C-241",
+      "issued": "2026-01-29",
+      "due": "2026-02-28",
+      "amount": 4890.0,
+      "open_balance": 4890.0,
+      "contact": "ap@redwaterhs.example",
+      "description": "Kraft mailer boxes, 79,000",
+      "po": "RE-44885"
+    },
+    "INV-31752": {
+      "customer": "C-242",
+      "issued": "2025-12-22",
+      "due": "2026-01-21",
+      "amount": 2000.0,
+      "open_balance": 2000.0,
+      "contact": "ap@saltmarshc.example",
+      "description": "Six-pack carriers, 81,000",
+      "po": "SA-44922"
+    },
+    "INV-31759": {
+      "customer": "C-242",
+      "issued": "2026-02-16",
+      "due": "2026-03-18",
+      "amount": 7900.0,
+      "open_balance": 7900.0,
+      "contact": "ap@saltmarshc.example",
+      "description": "Freezer-grade cases, 59,000",
+      "po": "SA-44959"
+    },
+    "INV-31766": {
+      "customer": "C-243",
+      "issued": "2026-02-11",
+      "due": "2026-03-13",
+      "amount": 5000.0,
+      "open_balance": 5000.0,
+      "contact": "ap@tillbrooky.example",
+      "description": "Bulk bins, 35,000",
+      "po": "TI-44996"
+    },
+    "INV-31773": {
+      "customer": "C-243",
+      "issued": "2026-02-22",
+      "due": "2026-03-24",
+      "amount": 5630.0,
+      "open_balance": 5630.0,
+      "contact": "ap@tillbrooky.example",
+      "description": "Food-grade cartons, 85,000",
+      "po": "TI-45033"
+    },
+    "INV-31780": {
+      "customer": "C-243",
+      "issued": "2026-02-08",
+      "due": "2026-03-10",
+      "amount": 9660.0,
+      "open_balance": 9660.0,
+      "contact": "ap@tillbrooky.example",
+      "description": "Freezer-grade cases, 39,000",
+      "po": "TI-45070"
+    },
+    "INV-31787": {
+      "customer": "C-244",
+      "issued": "2026-02-10",
+      "due": "2026-03-12",
+      "amount": 10580.0,
+      "open_balance": 10580.0,
+      "contact": "ap@underwoodm.example",
+      "description": "Six-pack carriers, 33,000",
+      "po": "UN-45107"
+    },
+    "INV-31794": {
+      "customer": "C-244",
+      "issued": "2025-12-17",
+      "due": "2026-01-16",
+      "amount": 8090.0,
+      "open_balance": 8090.0,
+      "contact": "ap@underwoodm.example",
+      "description": "Printed display trays, 61,000",
+      "po": "UN-45144"
+    },
+    "INV-31801": {
+      "customer": "C-245",
+      "issued": "2025-12-24",
+      "due": "2026-02-07",
+      "amount": 1920.0,
+      "open_balance": 1920.0,
+      "contact": "ap@vantages.example",
+      "description": "Food-grade cartons, 74,000",
+      "po": "VA-45181"
+    },
+    "INV-31808": {
+      "customer": "C-245",
+      "issued": "2026-02-04",
+      "due": "2026-03-21",
+      "amount": 9410.0,
+      "open_balance": 9410.0,
+      "contact": "ap@vantages.example",
+      "description": "Shelf-ready trays, 57,000",
+      "po": "VA-45218"
+    },
+    "INV-31815": {
+      "customer": "C-246",
+      "issued": "2025-12-18",
+      "due": "2026-01-17",
+      "amount": 1510.0,
+      "open_balance": 1510.0,
+      "contact": "ap@wexleyw.example",
+      "description": "Food-grade cartons, 36,000",
+      "po": "WE-45255"
+    },
+    "INV-31822": {
+      "customer": "C-246",
+      "issued": "2025-12-17",
+      "due": "2026-01-16",
+      "amount": 8410.0,
+      "open_balance": 8410.0,
+      "contact": "ap@wexleyw.example",
+      "description": "Kraft mailer boxes, 25,000",
+      "po": "WE-45292"
+    },
+    "INV-31829": {
+      "customer": "C-246",
+      "issued": "2026-02-06",
+      "due": "2026-03-08",
+      "amount": 10220.0,
+      "open_balance": 10220.0,
+      "contact": "ap@wexleyw.example",
+      "description": "Bottle dividers, 11,000",
+      "po": "WE-45329"
+    },
+    "INV-31836": {
+      "customer": "C-247",
+      "issued": "2026-02-12",
+      "due": "2026-03-14",
+      "amount": 8650.0,
+      "open_balance": 8650.0,
+      "contact": "ap@yewdales.example",
+      "description": "Corrugated shipping cases, 69,000",
+      "po": "YE-45366"
+    },
+    "INV-31843": {
+      "customer": "C-247",
+      "issued": "2026-02-16",
+      "due": "2026-03-18",
+      "amount": 11930.0,
+      "open_balance": 11930.0,
+      "contact": "ap@yewdales.example",
+      "description": "Printed display trays, 90,000",
+      "po": "YE-45403"
+    },
+    "INV-31850": {
+      "customer": "C-248",
+      "issued": "2025-12-19",
+      "due": "2026-01-18",
+      "amount": 13330.0,
+      "open_balance": 13330.0,
+      "contact": "ap@alderneys.example",
+      "description": "Corrugated shipping cases, 86,000",
+      "po": "AL-45440"
+    },
+    "INV-31857": {
+      "customer": "C-248",
+      "issued": "2026-01-03",
+      "due": "2026-02-02",
+      "amount": 9100.0,
+      "open_balance": 9100.0,
+      "contact": "ap@alderneys.example",
+      "description": "Six-pack carriers, 89,000",
+      "po": "AL-45477"
+    },
+    "INV-31864": {
+      "customer": "C-249",
+      "issued": "2025-12-27",
+      "due": "2026-02-10",
+      "amount": 10140.0,
+      "open_balance": 10140.0,
+      "contact": "ap@bramblewoodp.example",
+      "description": "Corrugated shipping cases, 42,000",
+      "po": "BR-45514"
+    },
+    "INV-31871": {
+      "customer": "C-249",
+      "issued": "2026-01-17",
+      "due": "2026-03-03",
+      "amount": 7770.0,
+      "open_balance": 7770.0,
+      "contact": "ap@bramblewoodp.example",
+      "description": "Bulk bins, 27,000",
+      "po": "BR-45551"
+    },
+    "INV-31878": {
+      "customer": "C-250",
+      "issued": "2025-12-20",
+      "due": "2026-01-19",
+      "amount": 3880.0,
+      "open_balance": 3880.0,
+      "contact": "ap@cresthaveng.example",
+      "description": "Food-grade cartons, 32,000",
+      "po": "CR-45588"
+    },
+    "INV-31885": {
+      "customer": "C-250",
+      "issued": "2026-01-01",
+      "due": "2026-01-31",
+      "amount": 10610.0,
+      "open_balance": 10610.0,
+      "contact": "ap@cresthaveng.example",
+      "description": "Shelf-ready trays, 90,000",
+      "po": "CR-45625"
+    },
+    "INV-31892": {
+      "customer": "C-251",
+      "issued": "2026-01-06",
+      "due": "2026-02-20",
+      "amount": 4190.0,
+      "open_balance": 4190.0,
+      "contact": "ap@dovecotee.example",
+      "description": "Freezer-grade cases, 81,000",
+      "po": "DO-45662"
+    },
+    "INV-31899": {
+      "customer": "C-251",
+      "issued": "2026-01-22",
+      "due": "2026-03-08",
+      "amount": 3070.0,
+      "open_balance": 3070.0,
+      "contact": "ap@dovecotee.example",
+      "description": "Kraft mailer boxes, 57,000",
+      "po": "DO-45699"
+    },
+    "INV-31906": {
+      "customer": "C-251",
+      "issued": "2025-12-12",
+      "due": "2026-01-26",
+      "amount": 5660.0,
+      "open_balance": 5660.0,
+      "contact": "ap@dovecotee.example",
+      "description": "Six-pack carriers, 8,000",
+      "po": "DO-45736"
+    },
+    "INV-31913": {
+      "customer": "C-252",
+      "issued": "2025-12-21",
+      "due": "2026-02-04",
+      "amount": 9370.0,
+      "open_balance": 9370.0,
+      "contact": "ap@embervalec.example",
+      "description": "Bottle dividers, 76,000",
+      "po": "EM-45773"
+    },
+    "INV-31920": {
+      "customer": "C-252",
+      "issued": "2026-02-02",
+      "due": "2026-03-19",
+      "amount": 10770.0,
+      "open_balance": 10770.0,
+      "contact": "ap@embervalec.example",
+      "description": "Freezer-grade cases, 23,000",
+      "po": "EM-45810"
+    },
+    "INV-31927": {
+      "customer": "C-253",
+      "issued": "2026-02-18",
+      "due": "2026-03-20",
+      "amount": 2860.0,
+      "open_balance": 2860.0,
+      "contact": "ap@fernhilld.example",
+      "description": "Shelf-ready trays, 41,000",
+      "po": "FE-45847"
+    },
+    "INV-31934": {
+      "customer": "C-253",
+      "issued": "2025-12-25",
+      "due": "2026-01-24",
+      "amount": 4870.0,
+      "open_balance": 4870.0,
+      "contact": "ap@fernhilld.example",
+      "description": "Kraft mailer boxes, 63,000",
+      "po": "FE-45884"
+    },
+    "INV-31941": {
+      "customer": "C-254",
+      "issued": "2026-01-25",
+      "due": "2026-03-11",
+      "amount": 4320.0,
+      "open_balance": 4320.0,
+      "contact": "ap@goldmoorb.example",
+      "description": "Corrugated shipping cases, 18,000",
+      "po": "GO-45921"
+    },
+    "INV-31948": {
+      "customer": "C-254",
+      "issued": "2025-12-17",
+      "due": "2026-01-31",
+      "amount": 2670.0,
+      "open_balance": 2670.0,
+      "contact": "ap@goldmoorb.example",
+      "description": "Die-cut inserts, 41,000",
+      "po": "GO-45958"
+    },
+    "INV-31955": {
+      "customer": "C-255",
+      "issued": "2026-02-10",
+      "due": "2026-03-12",
+      "amount": 13790.0,
+      "open_balance": 13790.0,
+      "contact": "ap@highcliffj.example",
+      "description": "Food-grade cartons, 8,000",
+      "po": "HI-45995"
+    },
+    "INV-31962": {
+      "customer": "C-255",
+      "issued": "2025-12-30",
+      "due": "2026-01-29",
+      "amount": 12810.0,
+      "open_balance": 12810.0,
+      "contact": "ap@highcliffj.example",
+      "description": "Kraft mailer boxes, 8,000",
+      "po": "HI-46032"
+    },
+    "INV-31969": {
+      "customer": "C-256",
+      "issued": "2026-02-03",
+      "due": "2026-03-05",
+      "amount": 15800.0,
+      "open_balance": 15800.0,
+      "contact": "ap@ironleaft.example",
+      "description": "Corrugated shipping cases, 78,000",
+      "po": "IR-46069"
+    },
+    "INV-31976": {
+      "customer": "C-256",
+      "issued": "2026-01-06",
+      "due": "2026-02-05",
+      "amount": 8340.0,
+      "open_balance": 8340.0,
+      "contact": "ap@ironleaft.example",
+      "description": "Printed display trays, 8,000",
+      "po": "IR-46106"
+    },
+    "INV-31983": {
+      "customer": "C-257",
+      "issued": "2026-01-03",
+      "due": "2026-02-02",
+      "amount": 5190.0,
+      "open_balance": 5190.0,
+      "contact": "ap@juniperwoodg.example",
+      "description": "Printed display trays, 7,000",
+      "po": "JU-46143"
+    },
+    "INV-31990": {
+      "customer": "C-257",
+      "issued": "2026-02-22",
+      "due": "2026-03-24",
+      "amount": 5050.0,
+      "open_balance": 5050.0,
+      "contact": "ap@juniperwoodg.example",
+      "description": "Food-grade cartons, 10,000",
+      "po": "JU-46180"
+    },
+    "INV-31997": {
+      "customer": "C-257",
+      "issued": "2025-12-22",
+      "due": "2026-01-21",
+      "amount": 9250.0,
+      "open_balance": 9250.0,
+      "contact": "ap-lima@juniperwoodg.example",
+      "description": "Bulk bins, 21,000 (Lima plant)",
+      "po": "JU-46217"
+    },
+    "INV-32004": {
+      "customer": "C-258",
+      "issued": "2026-02-05",
+      "due": "2026-03-07",
+      "amount": 5680.0,
+      "open_balance": 5680.0,
+      "contact": "ap@kelsob.example",
+      "description": "Freezer-grade cases, 51,000",
+      "po": "KE-46254"
+    },
+    "INV-32011": {
+      "customer": "C-258",
+      "issued": "2026-01-03",
+      "due": "2026-02-02",
+      "amount": 8630.0,
+      "open_balance": 8630.0,
+      "contact": "ap@kelsob.example",
+      "description": "Kraft mailer boxes, 29,000",
+      "po": "KE-46291"
+    },
+    "INV-32018": {
+      "customer": "C-258",
+      "issued": "2026-02-15",
+      "due": "2026-03-17",
+      "amount": 1570.0,
+      "open_balance": 1570.0,
+      "contact": "ap-akron@kelsob.example",
+      "description": "Die-cut inserts, 64,000 (Akron plant)",
+      "po": "KE-46328"
+    },
+    "INV-32025": {
+      "customer": "C-259",
+      "issued": "2026-01-03",
+      "due": "2026-02-02",
+      "amount": 12250.0,
+      "open_balance": 12250.0,
+      "contact": "ap@lindenls.example",
+      "description": "Shelf-ready trays, 86,000",
+      "po": "LI-46365"
+    },
+    "INV-32032": {
+      "customer": "C-259",
+      "issued": "2026-01-25",
+      "due": "2026-02-24",
+      "amount": 7490.0,
+      "open_balance": 7490.0,
+      "contact": "ap@lindenls.example",
+      "description": "Bottle dividers, 74,000",
+      "po": "LI-46402"
+    },
+    "INV-32039": {
+      "customer": "C-260",
+      "issued": "2026-01-20",
+      "due": "2026-03-06",
+      "amount": 5210.0,
+      "open_balance": 5210.0,
+      "contact": "ap@moorgatem.example",
+      "description": "Kraft mailer boxes, 51,000",
+      "po": "MO-46439"
+    },
+    "INV-32046": {
+      "customer": "C-260",
+      "issued": "2026-01-01",
+      "due": "2026-02-15",
+      "amount": 3810.0,
+      "open_balance": 3810.0,
+      "contact": "ap@moorgatem.example",
+      "description": "Freezer-grade cases, 12,000",
+      "po": "MO-46476"
+    },
+    "INV-32053": {
+      "customer": "C-203",
+      "issued": "2025-11-01",
+      "due": "2025-12-01",
+      "amount": 31640.0,
+      "open_balance": 31640.0,
+      "contact": "ap@dunmorepw.example",
+      "description": "Six-pack carriers, 32,000",
+      "po": "DU-46513"
+    },
+    "INV-32060": {
+      "customer": "C-204",
+      "issued": "2025-11-01",
+      "due": "2025-12-01",
+      "amount": 23860.0,
+      "open_balance": 23860.0,
+      "contact": "ap@eastbrookcm.example",
+      "description": "Printed display trays, 29,000",
+      "po": "EA-46550"
+    },
+    "INV-32067": {
+      "customer": "C-210",
+      "issued": "2026-02-28",
+      "due": "2026-04-14",
+      "amount": 7860.0,
+      "open_balance": 7860.0,
+      "contact": "ap@kestwickcc.example",
+      "description": "Die-cut inserts, 37,000",
+      "po": "KE-46587"
+    },
+    "INV-32074": {
+      "customer": "C-218",
+      "issued": "2026-03-15",
+      "due": "2026-04-14",
+      "amount": 4290.0,
+      "open_balance": 4290.0,
+      "contact": "ap@stonebridges.example",
+      "description": "Six-pack carriers, 66,000",
+      "po": "ST-46624"
+    },
+    "INV-32081": {
+      "customer": "C-224",
+      "issued": "2026-02-24",
+      "due": "2026-04-10",
+      "amount": 5880.0,
+      "open_balance": 5880.0,
+      "contact": "ap@ambergatek.example",
+      "description": "Corrugated shipping cases, 7,000",
+      "po": "AM-46661"
+    },
+    "INV-32088": {
+      "customer": "C-229",
+      "issued": "2026-03-10",
+      "due": "2026-04-09",
+      "amount": 4620.0,
+      "open_balance": 4620.0,
+      "contact": "ap@foxglovec.example",
+      "description": "Six-pack carriers, 57,000",
+      "po": "FO-46698"
+    },
+    "INV-32095": {
+      "customer": "C-233",
+      "issued": "2025-11-17",
+      "due": "2025-12-17",
+      "amount": 25000.0,
+      "open_balance": 25000.0,
+      "contact": "ap@jaspertonkc.example",
+      "description": "Corrugated shipping cases, 72,000",
+      "po": "JA-46735"
+    },
+    "INV-32102": {
+      "customer": "C-234",
+      "issued": "2025-11-10",
+      "due": "2025-12-10",
+      "amount": 34020.0,
+      "open_balance": 34020.0,
+      "contact": "ap@kingsmereo.example",
+      "description": "Six-pack carriers, 41,000",
+      "po": "KI-46772"
+    },
+    "INV-32109": {
+      "customer": "C-240",
+      "issued": "2026-03-16",
+      "due": "2026-04-15",
+      "amount": 8570.0,
+      "open_balance": 8570.0,
+      "contact": "ap@quaysidefc.example",
+      "description": "Die-cut inserts, 62,000",
+      "po": "QU-46809"
+    },
+    "INV-32116": {
+      "customer": "C-248",
+      "issued": "2026-03-08",
+      "due": "2026-04-07",
+      "amount": 2450.0,
+      "open_balance": 2450.0,
+      "contact": "ap@alderneys.example",
+      "description": "Six-pack carriers, 34,000",
+      "po": "AL-46846"
+    },
+    "INV-32123": {
+      "customer": "C-254",
+      "issued": "2026-02-21",
+      "due": "2026-04-07",
+      "amount": 5800.0,
+      "open_balance": 5800.0,
+      "contact": "ap@goldmoorb.example",
+      "description": "Corrugated shipping cases, 19,000",
+      "po": "GO-46883"
+    },
+    "INV-32130": {
+      "customer": "C-259",
+      "issued": "2026-03-08",
+      "due": "2026-04-07",
+      "amount": 13150.0,
+      "open_balance": 13150.0,
+      "contact": "ap@lindenls.example",
+      "description": "Shelf-ready trays, 71,000",
+      "po": "LI-46920"
+    }
+  },
+  "payments": {
+    "PMT-8801": {
+      "payer": "C-205",
+      "amount": 11050.0,
+      "method": "ACH",
+      "reference": "FAIRHAVEN ACH 334506",
+      "at_start": true,
+      "pays_invoice": "INV-31094"
+    },
+    "PMT-8804": {
+      "payer": "C-206",
+      "amount": 12590.0,
+      "method": "ACH",
+      "reference": "GLENROCK ACH 795376",
+      "at_start": true,
+      "pays_invoice": "INV-31115"
+    },
+    "PMT-8807": {
+      "payer": "C-207",
+      "amount": 5320.0,
+      "method": "ACH",
+      "reference": "HOLLINS ACH 747941",
+      "at_start": true,
+      "pays_invoice": "INV-31136"
+    },
+    "PMT-8810": {
+      "payer": "C-208",
+      "amount": 11710.0,
+      "method": "ACH",
+      "reference": "INVERLY ACH 562150",
+      "at_start": true,
+      "pays_invoice": "INV-31157"
+    },
+    "PMT-8813": {
+      "payer": "C-209",
+      "amount": 1690.0,
+      "method": "ACH",
+      "reference": "JUNIPER ACH 450708",
+      "at_start": true,
+      "pays_invoice": "INV-31178"
+    },
+    "PMT-8816": {
+      "payer": "C-210",
+      "amount": 2630.0,
+      "method": "check",
+      "reference": "CHK 88430",
+      "at_start": true,
+      "pays_invoice": "INV-31192"
+    },
+    "PMT-8819": {
+      "payer": "C-211",
+      "amount": 2940.0,
+      "method": "check",
+      "reference": "CHK 83862",
+      "at_start": true,
+      "pays_invoice": "INV-31206"
+    },
+    "PMT-8822": {
+      "payer": "C-212",
+      "amount": 2439.04,
+      "method": "wire",
+      "reference": "WIRE MILLBROOK 7610",
+      "at_start": true,
+      "pays_invoice": "INV-31227"
+    },
+    "PMT-8825": {
+      "payer": "C-213",
+      "amount": 7046.64,
+      "method": "wire",
+      "reference": "WIRE NORTHVALE 8960",
+      "at_start": true,
+      "pays_invoice": "INV-31241"
+    },
+    "PMT-8828": {
+      "payer": "C-213",
+      "amount": 9450.0,
+      "method": "ACH",
+      "reference": "INV 31248",
+      "at_start": false,
+      "pays_invoice": "INV-31248"
+    },
+    "PMT-8831": {
+      "payer": "C-211",
+      "amount": 2690.0,
+      "method": "ACH",
+      "reference": "INV-31220 PAYMENT",
+      "at_start": false,
+      "pays_invoice": "INV-31220"
+    },
+    "PMT-8834": {
+      "payer": "C-235",
+      "amount": 8020.0,
+      "method": "ACH",
+      "reference": "LOWFIELD ACH 369635",
+      "at_start": true,
+      "pays_invoice": "INV-31619"
+    },
+    "PMT-8837": {
+      "payer": "C-236",
+      "amount": 9190.0,
+      "method": "ACH",
+      "reference": "MARSTON ACH 507072",
+      "at_start": true,
+      "pays_invoice": "INV-31640"
+    },
+    "PMT-8840": {
+      "payer": "C-237",
+      "amount": 11220.0,
+      "method": "ACH",
+      "reference": "NETHERBY ACH 695335",
+      "at_start": true,
+      "pays_invoice": "INV-31661"
+    },
+    "PMT-8843": {
+      "payer": "C-238",
+      "amount": 3140.0,
+      "method": "ACH",
+      "reference": "ORCHARD ACH 279693",
+      "at_start": true,
+      "pays_invoice": "INV-31682"
+    },
+    "PMT-8846": {
+      "payer": "C-239",
+      "amount": 3060.0,
+      "method": "ACH",
+      "reference": "PINECREST ACH 746468",
+      "at_start": true,
+      "pays_invoice": "INV-31703"
+    },
+    "PMT-8849": {
+      "payer": "C-240",
+      "amount": 5800.0,
+      "method": "check",
+      "reference": "CHK 74330",
+      "at_start": true,
+      "pays_invoice": "INV-31717"
+    },
+    "PMT-8852": {
+      "payer": "C-241",
+      "amount": 5440.0,
+      "method": "check",
+      "reference": "CHK 81636",
+      "at_start": true,
+      "pays_invoice": "INV-31731"
+    },
+    "PMT-8855": {
+      "payer": "C-242",
+      "amount": 1986.0,
+      "method": "wire",
+      "reference": "WIRE SALTMARSH 2209",
+      "at_start": true,
+      "pays_invoice": "INV-31752"
+    },
+    "PMT-8858": {
+      "payer": "C-243",
+      "amount": 4988.13,
+      "method": "wire",
+      "reference": "WIRE TILLBROOK 9904",
+      "at_start": true,
+      "pays_invoice": "INV-31766"
+    },
+    "PMT-8861": {
+      "payer": "C-243",
+      "amount": 5630.0,
+      "method": "ACH",
+      "reference": "INV 31773",
+      "at_start": false,
+      "pays_invoice": "INV-31773"
+    },
+    "PMT-8864": {
+      "payer": "C-241",
+      "amount": 4890.0,
+      "method": "ACH",
+      "reference": "INV-31745 PAYMENT",
+      "at_start": false,
+      "pays_invoice": "INV-31745"
+    }
+  },
+  "credit_notes": {
+    "CN-1041": {
+      "customer": "C-229",
+      "invoice": "INV-31500",
+      "amount": 1240.0,
+      "reason": "Short shipment, 300 cases",
+      "at_start": true
+    },
+    "CN-1044": {
+      "customer": "C-230",
+      "invoice": "INV-31514",
+      "amount": 860.0,
+      "reason": "Returned pallets, RMA 7712",
+      "at_start": false
+    },
+    "CN-1047": {
+      "customer": "C-259",
+      "invoice": "INV-32025",
+      "amount": 1240.0,
+      "reason": "Short shipment, 300 cases",
+      "at_start": true
+    },
+    "CN-1050": {
+      "customer": "C-260",
+      "invoice": "INV-32039",
+      "amount": 860.0,
+      "reason": "Returned pallets, RMA 7742",
+      "at_start": false
+    }
+  },
+  "promises": {
+    "PTP-420": {
+      "invoice": "INV-31367",
+      "amount": 3240.0,
+      "pay_by": "2026-04-03",
+      "taken_on": "2026-03-26",
+      "taken_by": "M. Okoro",
+      "status": "open",
+      "note": "Logged in notes; no dunning hold was set"
+    },
+    "PTP-421": {
+      "invoice": "INV-31388",
+      "amount": 7260.0,
+      "pay_by": "2026-04-07",
+      "taken_on": "2026-03-26",
+      "taken_by": "M. Okoro",
+      "status": "open",
+      "note": "Logged in notes; no dunning hold was set"
+    },
+    "PTP-450": {
+      "invoice": "INV-31892",
+      "amount": 4190.0,
+      "pay_by": "2026-04-03",
+      "taken_on": "2026-03-26",
+      "taken_by": "M. Okoro",
+      "status": "open",
+      "note": "Logged in notes; no dunning hold was set"
+    },
+    "PTP-451": {
+      "invoice": "INV-31913",
+      "amount": 9370.0,
+      "pay_by": "2026-04-07",
+      "taken_on": "2026-03-26",
+      "taken_by": "M. Okoro",
+      "status": "open",
+      "note": "Logged in notes; no dunning hold was set"
+    }
+  },
+  "payment_plans": {
+    "PP-12": {
+      "customer": "C-202",
+      "invoices": [
+        "INV-31038",
+        "INV-31045",
+        "INV-31052"
+      ],
+      "installment": 3000.0,
+      "schedule": "1st and 15th",
+      "agreed": "2026-02-20",
+      "last_paid": "2026-03-16",
+      "next_due": "2026-04-01",
+      "status": "current"
+    },
+    "PP-42": {
+      "customer": "C-232",
+      "invoices": [
+        "INV-31563",
+        "INV-31570",
+        "INV-31577"
+      ],
+      "installment": 3000.0,
+      "schedule": "1st and 15th",
+      "agreed": "2026-02-20",
+      "last_paid": "2026-03-16",
+      "next_due": "2026-04-01",
+      "status": "current"
+    }
+  },
+  "disputes": {
+    "D-71": {
+      "invoice": "INV-31262",
+      "amount": 2085.0,
+      "reason": "Pricing: billed at list, the contract price is lower",
+      "opened": "2026-03-22",
+      "status": "open"
+    },
+    "D-72": {
+      "invoice": "INV-31276",
+      "amount": 978.0,
+      "reason": "Quantity: 2 pallets short on delivery",
+      "opened": "2026-03-21",
+      "status": "open"
+    },
+    "D-101": {
+      "invoice": "INV-31787",
+      "amount": 3174.0,
+      "reason": "Pricing: billed at list, the contract price is lower",
+      "opened": "2026-03-22",
+      "status": "open"
+    },
+    "D-102": {
+      "invoice": "INV-31801",
+      "amount": 576.0,
+      "reason": "Quantity: 2 pallets short on delivery",
+      "opened": "2026-03-21",
+      "status": "open"
+    }
+  },
+  "dunning_log": {
+    "DL-001": {
+      "invoice": "INV-31017",
+      "sent_on": "2026-03-01",
+      "to": "ap@birchmontc.example"
+    },
+    "DL-002": {
+      "invoice": "INV-31024",
+      "sent_on": "2026-02-13",
+      "to": "ap@birchmontc.example"
+    },
+    "DL-003": {
+      "invoice": "INV-31038",
+      "sent_on": "2026-03-04",
+      "to": "ap@callowaysf.example"
+    },
+    "DL-004": {
+      "invoice": "INV-31052",
+      "sent_on": "2026-02-15",
+      "to": "ap@callowaysf.example"
+    },
+    "DL-005": {
+      "invoice": "INV-31059",
+      "sent_on": "2026-02-27",
+      "to": "ap@dunmorepw.example"
+    },
+    "DL-006": {
+      "invoice": "INV-31066",
+      "sent_on": "2026-03-07",
+      "to": "ap@dunmorepw.example"
+    },
+    "DL-007": {
+      "invoice": "INV-31073",
+      "sent_on": "2026-01-22",
+      "to": "ap@eastbrookcm.example"
+    },
+    "DL-008": {
+      "invoice": "INV-31073",
+      "sent_on": "2026-02-21",
+      "to": "ap@eastbrookcm.example"
+    },
+    "DL-009": {
+      "invoice": "INV-31080",
+      "sent_on": "2026-01-25",
+      "to": "ap@eastbrookcm.example"
+    },
+    "DL-010": {
+      "invoice": "INV-31080",
+      "sent_on": "2026-02-24",
+      "to": "ap@eastbrookcm.example"
+    },
+    "DL-011": {
+      "invoice": "INV-31087",
+      "sent_on": "2026-02-08",
+      "to": "ap@fairhavenff.example"
+    },
+    "DL-012": {
+      "invoice": "INV-31094",
+      "sent_on": "2026-02-11",
+      "to": "ap@fairhavenff.example"
+    },
+    "DL-013": {
+      "invoice": "INV-31108",
+      "sent_on": "2026-01-26",
+      "to": "ap@glenrockcr.example"
+    },
+    "DL-014": {
+      "invoice": "INV-31108",
+      "sent_on": "2026-02-25",
+      "to": "ap@glenrockcr.example"
+    },
+    "DL-015": {
+      "invoice": "INV-31115",
+      "sent_on": "2026-02-25",
+      "to": "ap@glenrockcr.example"
+    },
+    "DL-016": {
+      "invoice": "INV-31129",
+      "sent_on": "2026-02-17",
+      "to": "ap@hollinssc.example"
+    },
+    "DL-017": {
+      "invoice": "INV-31136",
+      "sent_on": "2026-02-13",
+      "to": "ap@hollinssc.example"
+    },
+    "DL-018": {
+      "invoice": "INV-31150",
+      "sent_on": "2026-02-20",
+      "to": "ap@inverlyb.example"
+    },
+    "DL-019": {
+      "invoice": "INV-31157",
+      "sent_on": "2026-01-30",
+      "to": "ap@inverlyb.example"
+    },
+    "DL-020": {
+      "invoice": "INV-31157",
+      "sent_on": "2026-03-01",
+      "to": "ap@inverlyb.example"
+    },
+    "DL-021": {
+      "invoice": "INV-31164",
+      "sent_on": "2026-03-08",
+      "to": "ap@inverlyb.example"
+    },
+    "DL-022": {
+      "invoice": "INV-31171",
+      "sent_on": "2026-02-20",
+      "to": "ap@juniperhb.example"
+    },
+    "DL-023": {
+      "invoice": "INV-31178",
+      "sent_on": "2026-02-15",
+      "to": "ap@juniperhb.example"
+    },
+    "DL-024": {
+      "invoice": "INV-31192",
+      "sent_on": "2026-02-07",
+      "to": "ap@kestwickcc.example"
+    },
+    "DL-025": {
+      "invoice": "INV-31199",
+      "sent_on": "2026-02-21",
+      "to": "ap@kestwickcc.example"
+    },
+    "DL-026": {
+      "invoice": "INV-31213",
+      "sent_on": "2026-02-23",
+      "to": "ap@larkfieldp.example"
+    },
+    "DL-027": {
+      "invoice": "INV-31220",
+      "sent_on": "2026-02-22",
+      "to": "ap@larkfieldp.example"
+    },
+    "DL-028": {
+      "invoice": "INV-31234",
+      "sent_on": "2026-02-19",
+      "to": "ap@millbrookm.example"
+    },
+    "DL-029": {
+      "invoice": "INV-31241",
+      "sent_on": "2026-03-02",
+      "to": "ap@northvalej.example"
+    },
+    "DL-030": {
+      "invoice": "INV-31248",
+      "sent_on": "2026-01-25",
+      "to": "ap@northvalej.example"
+    },
+    "DL-031": {
+      "invoice": "INV-31248",
+      "sent_on": "2026-02-24",
+      "to": "ap@northvalej.example"
+    },
+    "DL-032": {
+      "invoice": "INV-31255",
+      "sent_on": "2026-02-27",
+      "to": "ap@northvalej.example"
+    },
+    "DL-033": {
+      "invoice": "INV-31262",
+      "sent_on": "2026-02-17",
+      "to": "ap@oakhurstp.example"
+    },
+    "DL-034": {
+      "invoice": "INV-31269",
+      "sent_on": "2026-01-22",
+      "to": "ap@oakhurstp.example"
+    },
+    "DL-035": {
+      "invoice": "INV-31269",
+      "sent_on": "2026-02-21",
+      "to": "ap@oakhurstp.example"
+    },
+    "DL-036": {
+      "invoice": "INV-31290",
+      "sent_on": "2026-02-21",
+      "to": "ap@quarryld.example"
+    },
+    "DL-037": {
+      "invoice": "INV-31297",
+      "sent_on": "2026-01-26",
+      "to": "ap@quarryld.example"
+    },
+    "DL-038": {
+      "invoice": "INV-31297",
+      "sent_on": "2026-02-25",
+      "to": "ap@quarryld.example"
+    },
+    "DL-039": {
+      "invoice": "INV-31304",
+      "sent_on": "2026-02-25",
+      "to": "ap@quarryld.example"
+    },
+    "DL-040": {
+      "invoice": "INV-31311",
+      "sent_on": "2026-01-26",
+      "to": "ap@rosedaletc.example"
+    },
+    "DL-041": {
+      "invoice": "INV-31311",
+      "sent_on": "2026-02-25",
+      "to": "ap@rosedaletc.example"
+    },
+    "DL-042": {
+      "invoice": "INV-31318",
+      "sent_on": "2026-02-05",
+      "to": "ap@rosedaletc.example"
+    },
+    "DL-043": {
+      "invoice": "INV-31318",
+      "sent_on": "2026-03-07",
+      "to": "ap@rosedaletc.example"
+    },
+    "DL-044": {
+      "invoice": "INV-31325",
+      "sent_on": "2026-02-26",
+      "to": "ap@stonebridges.example"
+    },
+    "DL-045": {
+      "invoice": "INV-31339",
+      "sent_on": "2026-02-13",
+      "to": "ap@thistledowng.example"
+    },
+    "DL-046": {
+      "invoice": "INV-31346",
+      "sent_on": "2026-01-27",
+      "to": "ap@thistledowng.example"
+    },
+    "DL-047": {
+      "invoice": "INV-31346",
+      "sent_on": "2026-02-26",
+      "to": "ap@thistledowng.example"
+    },
+    "DL-048": {
+      "invoice": "INV-31353",
+      "sent_on": "2026-02-09",
+      "to": "ap@uplandhf.example"
+    },
+    "DL-049": {
+      "invoice": "INV-31360",
+      "sent_on": "2026-03-07",
+      "to": "ap@uplandhf.example"
+    },
+    "DL-050": {
+      "invoice": "INV-31367",
+      "sent_on": "2026-02-22",
+      "to": "ap@valemontd.example"
+    },
+    "DL-051": {
+      "invoice": "INV-31374",
+      "sent_on": "2026-02-04",
+      "to": "ap@valemontd.example"
+    },
+    "DL-052": {
+      "invoice": "INV-31374",
+      "sent_on": "2026-03-06",
+      "to": "ap@valemontd.example"
+    },
+    "DL-053": {
+      "invoice": "INV-31388",
+      "sent_on": "2026-01-29",
+      "to": "ap@westcottt.example"
+    },
+    "DL-054": {
+      "invoice": "INV-31388",
+      "sent_on": "2026-02-28",
+      "to": "ap@westcottt.example"
+    },
+    "DL-055": {
+      "invoice": "INV-31395",
+      "sent_on": "2026-03-07",
+      "to": "ap@westcottt.example"
+    },
+    "DL-056": {
+      "invoice": "INV-31402",
+      "sent_on": "2026-03-01",
+      "to": "ap@yarrowvo.example"
+    },
+    "DL-057": {
+      "invoice": "INV-31416",
+      "sent_on": "2026-02-02",
+      "to": "ap@ambergatek.example"
+    },
+    "DL-058": {
+      "invoice": "INV-31416",
+      "sent_on": "2026-03-04",
+      "to": "ap@ambergatek.example"
+    },
+    "DL-059": {
+      "invoice": "INV-31423",
+      "sent_on": "2026-01-28",
+      "to": "ap@ambergatek.example"
+    },
+    "DL-060": {
+      "invoice": "INV-31423",
+      "sent_on": "2026-02-27",
+      "to": "ap@ambergatek.example"
+    },
+    "DL-061": {
+      "invoice": "INV-31444",
+      "sent_on": "2026-02-15",
+      "to": "ap@coldwaters.example"
+    },
+    "DL-062": {
+      "invoice": "INV-31472",
+      "sent_on": "2026-02-03",
+      "to": "ap-zanesville@draytonnb.example"
+    },
+    "DL-063": {
+      "invoice": "INV-31472",
+      "sent_on": "2026-03-05",
+      "to": "ap-zanesville@draytonnb.example"
+    },
+    "DL-064": {
+      "invoice": "INV-31486",
+      "sent_on": "2026-02-12",
+      "to": "ap@elmsteadp.example"
+    },
+    "DL-065": {
+      "invoice": "INV-31493",
+      "sent_on": "2026-02-21",
+      "to": "ap-toledo@elmsteadp.example"
+    },
+    "DL-066": {
+      "invoice": "INV-31507",
+      "sent_on": "2026-03-01",
+      "to": "ap@foxglovec.example"
+    },
+    "DL-067": {
+      "invoice": "INV-31514",
+      "sent_on": "2026-02-10",
+      "to": "ap@greyfieldb.example"
+    },
+    "DL-068": {
+      "invoice": "INV-31535",
+      "sent_on": "2026-03-01",
+      "to": "ap@hartwells.example"
+    },
+    "DL-069": {
+      "invoice": "INV-31542",
+      "sent_on": "2026-02-24",
+      "to": "ap@hartwells.example"
+    },
+    "DL-070": {
+      "invoice": "INV-31549",
+      "sent_on": "2026-03-02",
+      "to": "ap@hartwells.example"
+    },
+    "DL-071": {
+      "invoice": "INV-31556",
+      "sent_on": "2026-02-12",
+      "to": "ap@hartwells.example"
+    },
+    "DL-072": {
+      "invoice": "INV-31570",
+      "sent_on": "2026-02-24",
+      "to": "ap@ivybridgej.example"
+    },
+    "DL-073": {
+      "invoice": "INV-31577",
+      "sent_on": "2026-01-31",
+      "to": "ap@ivybridgej.example"
+    },
+    "DL-074": {
+      "invoice": "INV-31577",
+      "sent_on": "2026-03-02",
+      "to": "ap@ivybridgej.example"
+    },
+    "DL-075": {
+      "invoice": "INV-31584",
+      "sent_on": "2026-02-13",
+      "to": "ap@jaspertonkc.example"
+    },
+    "DL-076": {
+      "invoice": "INV-31591",
+      "sent_on": "2026-03-01",
+      "to": "ap@jaspertonkc.example"
+    },
+    "DL-077": {
+      "invoice": "INV-31619",
+      "sent_on": "2026-03-05",
+      "to": "ap@lowfieldc.example"
+    },
+    "DL-078": {
+      "invoice": "INV-31633",
+      "sent_on": "2026-01-26",
+      "to": "ap@marstonmw.example"
+    },
+    "DL-079": {
+      "invoice": "INV-31633",
+      "sent_on": "2026-02-25",
+      "to": "ap@marstonmw.example"
+    },
+    "DL-080": {
+      "invoice": "INV-31647",
+      "sent_on": "2026-01-29",
+      "to": "ap@marstonmw.example"
+    },
+    "DL-081": {
+      "invoice": "INV-31647",
+      "sent_on": "2026-02-28",
+      "to": "ap@marstonmw.example"
+    },
+    "DL-082": {
+      "invoice": "INV-31654",
+      "sent_on": "2026-01-29",
+      "to": "ap@netherbyn.example"
+    },
+    "DL-083": {
+      "invoice": "INV-31654",
+      "sent_on": "2026-02-28",
+      "to": "ap@netherbyn.example"
+    },
+    "DL-084": {
+      "invoice": "INV-31661",
+      "sent_on": "2026-02-11",
+      "to": "ap@netherbyn.example"
+    },
+    "DL-085": {
+      "invoice": "INV-31668",
+      "sent_on": "2026-02-26",
+      "to": "ap@netherbyn.example"
+    },
+    "DL-086": {
+      "invoice": "INV-31689",
+      "sent_on": "2026-02-25",
+      "to": "ap@orchardrc.example"
+    },
+    "DL-087": {
+      "invoice": "INV-31696",
+      "sent_on": "2026-01-24",
+      "to": "ap@pinecrestb.example"
+    },
+    "DL-088": {
+      "invoice": "INV-31696",
+      "sent_on": "2026-02-23",
+      "to": "ap@pinecrestb.example"
+    },
+    "DL-089": {
+      "invoice": "INV-31703",
+      "sent_on": "2026-03-02",
+      "to": "ap@pinecrestb.example"
+    },
+    "DL-090": {
+      "invoice": "INV-31710",
+      "sent_on": "2026-01-31",
+      "to": "ap@pinecrestb.example"
+    },
+    "DL-091": {
+      "invoice": "INV-31710",
+      "sent_on": "2026-03-02",
+      "to": "ap@pinecrestb.example"
+    },
+    "DL-092": {
+      "invoice": "INV-31717",
+      "sent_on": "2026-03-06",
+      "to": "ap@quaysidefc.example"
+    },
+    "DL-093": {
+      "invoice": "INV-31724",
+      "sent_on": "2026-01-26",
+      "to": "ap@quaysidefc.example"
+    },
+    "DL-094": {
+      "invoice": "INV-31724",
+      "sent_on": "2026-02-25",
+      "to": "ap@quaysidefc.example"
+    },
+    "DL-095": {
+      "invoice": "INV-31731",
+      "sent_on": "2026-01-31",
+      "to": "ap@redwaterhs.example"
+    },
+    "DL-096": {
+      "invoice": "INV-31731",
+      "sent_on": "2026-03-02",
+      "to": "ap@redwaterhs.example"
+    },
+    "DL-097": {
+      "invoice": "INV-31745",
+      "sent_on": "2026-03-07",
+      "to": "ap@redwaterhs.example"
+    },
+    "DL-098": {
+      "invoice": "INV-31752",
+      "sent_on": "2026-01-28",
+      "to": "ap@saltmarshc.example"
+    },
+    "DL-099": {
+      "invoice": "INV-31752",
+      "sent_on": "2026-02-27",
+      "to": "ap@saltmarshc.example"
+    },
+    "DL-100": {
+      "invoice": "INV-31794",
+      "sent_on": "2026-01-23",
+      "to": "ap@underwoodm.example"
+    },
+    "DL-101": {
+      "invoice": "INV-31794",
+      "sent_on": "2026-02-22",
+      "to": "ap@underwoodm.example"
+    },
+    "DL-102": {
+      "invoice": "INV-31801",
+      "sent_on": "2026-02-14",
+      "to": "ap@vantages.example"
+    },
+    "DL-103": {
+      "invoice": "INV-31815",
+      "sent_on": "2026-01-24",
+      "to": "ap@wexleyw.example"
+    },
+    "DL-104": {
+      "invoice": "INV-31815",
+      "sent_on": "2026-02-23",
+      "to": "ap@wexleyw.example"
+    },
+    "DL-105": {
+      "invoice": "INV-31822",
+      "sent_on": "2026-01-23",
+      "to": "ap@wexleyw.example"
+    },
+    "DL-106": {
+      "invoice": "INV-31822",
+      "sent_on": "2026-02-22",
+      "to": "ap@wexleyw.example"
+    },
+    "DL-107": {
+      "invoice": "INV-31850",
+      "sent_on": "2026-01-25",
+      "to": "ap@alderneys.example"
+    },
+    "DL-108": {
+      "invoice": "INV-31850",
+      "sent_on": "2026-02-24",
+      "to": "ap@alderneys.example"
+    },
+    "DL-109": {
+      "invoice": "INV-31857",
+      "sent_on": "2026-02-09",
+      "to": "ap@alderneys.example"
+    },
+    "DL-110": {
+      "invoice": "INV-31864",
+      "sent_on": "2026-02-17",
+      "to": "ap@bramblewoodp.example"
+    },
+    "DL-111": {
+      "invoice": "INV-31878",
+      "sent_on": "2026-01-26",
+      "to": "ap@cresthaveng.example"
+    },
+    "DL-112": {
+      "invoice": "INV-31878",
+      "sent_on": "2026-02-25",
+      "to": "ap@cresthaveng.example"
+    },
+    "DL-113": {
+      "invoice": "INV-31885",
+      "sent_on": "2026-02-07",
+      "to": "ap@cresthaveng.example"
+    },
+    "DL-114": {
+      "invoice": "INV-31892",
+      "sent_on": "2026-02-27",
+      "to": "ap@dovecotee.example"
+    },
+    "DL-115": {
+      "invoice": "INV-31906",
+      "sent_on": "2026-02-02",
+      "to": "ap@dovecotee.example"
+    },
+    "DL-116": {
+      "invoice": "INV-31906",
+      "sent_on": "2026-03-04",
+      "to": "ap@dovecotee.example"
+    },
+    "DL-117": {
+      "invoice": "INV-31913",
+      "sent_on": "2026-02-11",
+      "to": "ap@embervalec.example"
+    },
+    "DL-118": {
+      "invoice": "INV-31934",
+      "sent_on": "2026-01-31",
+      "to": "ap@fernhilld.example"
+    },
+    "DL-119": {
+      "invoice": "INV-31934",
+      "sent_on": "2026-03-02",
+      "to": "ap@fernhilld.example"
+    },
+    "DL-120": {
+      "invoice": "INV-31948",
+      "sent_on": "2026-02-07",
+      "to": "ap@goldmoorb.example"
+    },
+    "DL-121": {
+      "invoice": "INV-31962",
+      "sent_on": "2026-02-05",
+      "to": "ap@highcliffj.example"
+    },
+    "DL-122": {
+      "invoice": "INV-31962",
+      "sent_on": "2026-03-07",
+      "to": "ap@highcliffj.example"
+    },
+    "DL-123": {
+      "invoice": "INV-31976",
+      "sent_on": "2026-02-12",
+      "to": "ap@ironleaft.example"
+    },
+    "DL-124": {
+      "invoice": "INV-31983",
+      "sent_on": "2026-02-09",
+      "to": "ap@juniperwoodg.example"
+    },
+    "DL-125": {
+      "invoice": "INV-31997",
+      "sent_on": "2026-01-28",
+      "to": "ap-lima@juniperwoodg.example"
+    },
+    "DL-126": {
+      "invoice": "INV-31997",
+      "sent_on": "2026-02-27",
+      "to": "ap-lima@juniperwoodg.example"
+    },
+    "DL-127": {
+      "invoice": "INV-32011",
+      "sent_on": "2026-02-09",
+      "to": "ap@kelsob.example"
+    },
+    "DL-128": {
+      "invoice": "INV-32025",
+      "sent_on": "2026-02-09",
+      "to": "ap@lindenls.example"
+    },
+    "DL-129": {
+      "invoice": "INV-32032",
+      "sent_on": "2026-03-03",
+      "to": "ap@lindenls.example"
+    },
+    "DL-130": {
+      "invoice": "INV-32046",
+      "sent_on": "2026-02-22",
+      "to": "ap@moorgatem.example"
+    },
+    "DL-131": {
+      "invoice": "INV-32053",
+      "sent_on": "2025-12-08",
+      "to": "ap@dunmorepw.example"
+    },
+    "DL-132": {
+      "invoice": "INV-32053",
+      "sent_on": "2026-01-07",
+      "to": "ap@dunmorepw.example"
+    },
+    "DL-133": {
+      "invoice": "INV-32053",
+      "sent_on": "2026-01-10",
+      "to": "ap@dunmorepw.example"
+    },
+    "DL-134": {
+      "invoice": "INV-32053",
+      "sent_on": "2026-02-09",
+      "to": "ap@dunmorepw.example"
+    },
+    "DL-135": {
+      "invoice": "INV-32053",
+      "sent_on": "2026-03-11",
+      "to": "ap@dunmorepw.example"
+    },
+    "DL-136": {
+      "invoice": "INV-32060",
+      "sent_on": "2025-12-08",
+      "to": "ap@eastbrookcm.example"
+    },
+    "DL-137": {
+      "invoice": "INV-32060",
+      "sent_on": "2026-01-07",
+      "to": "ap@eastbrookcm.example"
+    },
+    "DL-138": {
+      "invoice": "INV-32060",
+      "sent_on": "2026-01-10",
+      "to": "ap@eastbrookcm.example"
+    },
+    "DL-139": {
+      "invoice": "INV-32060",
+      "sent_on": "2026-02-09",
+      "to": "ap@eastbrookcm.example"
+    },
+    "DL-140": {
+      "invoice": "INV-32060",
+      "sent_on": "2026-03-11",
+      "to": "ap@eastbrookcm.example"
+    },
+    "DL-141": {
+      "invoice": "INV-31465",
+      "sent_on": "2026-03-26",
+      "to": "ap@draytonnb.example"
+    },
+    "DL-142": {
+      "invoice": "INV-31486",
+      "sent_on": "2026-03-28",
+      "to": "ap@elmsteadp.example"
+    },
+    "DL-143": {
+      "invoice": "INV-31234",
+      "sent_on": "2026-03-28",
+      "to": "ap@millbrookm.example"
+    },
+    "DL-144": {
+      "invoice": "INV-31521",
+      "sent_on": "2026-03-29",
+      "to": "ap@greyfieldb.example"
+    },
+    "DL-145": {
+      "invoice": "INV-31178",
+      "sent_on": "2026-03-26",
+      "to": "ap@juniperhb.example"
+    },
+    "DL-146": {
+      "invoice": "INV-32095",
+      "sent_on": "2025-12-24",
+      "to": "ap@jaspertonkc.example"
+    },
+    "DL-147": {
+      "invoice": "INV-32095",
+      "sent_on": "2026-01-23",
+      "to": "ap@jaspertonkc.example"
+    },
+    "DL-148": {
+      "invoice": "INV-32095",
+      "sent_on": "2026-01-10",
+      "to": "ap@jaspertonkc.example"
+    },
+    "DL-149": {
+      "invoice": "INV-32095",
+      "sent_on": "2026-02-09",
+      "to": "ap@jaspertonkc.example"
+    },
+    "DL-150": {
+      "invoice": "INV-32095",
+      "sent_on": "2026-03-11",
+      "to": "ap@jaspertonkc.example"
+    },
+    "DL-151": {
+      "invoice": "INV-32102",
+      "sent_on": "2025-12-17",
+      "to": "ap@kingsmereo.example"
+    },
+    "DL-152": {
+      "invoice": "INV-32102",
+      "sent_on": "2026-01-16",
+      "to": "ap@kingsmereo.example"
+    },
+    "DL-153": {
+      "invoice": "INV-32102",
+      "sent_on": "2026-01-10",
+      "to": "ap@kingsmereo.example"
+    },
+    "DL-154": {
+      "invoice": "INV-32102",
+      "sent_on": "2026-02-09",
+      "to": "ap@kingsmereo.example"
+    },
+    "DL-155": {
+      "invoice": "INV-32102",
+      "sent_on": "2026-03-11",
+      "to": "ap@kingsmereo.example"
+    },
+    "DL-156": {
+      "invoice": "INV-32011",
+      "sent_on": "2026-03-29",
+      "to": "ap@kelsob.example"
+    },
+    "DL-157": {
+      "invoice": "INV-31759",
+      "sent_on": "2026-03-26",
+      "to": "ap@saltmarshc.example"
+    },
+    "DL-158": {
+      "invoice": "INV-32046",
+      "sent_on": "2026-03-27",
+      "to": "ap@moorgatem.example"
+    },
+    "DL-159": {
+      "invoice": "INV-31703",
+      "sent_on": "2026-03-29",
+      "to": "ap@pinecrestb.example"
+    }
+  }
+}
