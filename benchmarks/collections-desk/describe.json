@@ -1,0 +1,96 @@
+{
+  "name": "collections-desk",
+  "version": "0.1.0+e75e2f48",
+  "protocol": "shakedown-part/1",
+  "world": [
+    {
+      "part": "ledger",
+      "integration": "ar-ledger",
+      "config": {}
+    },
+    {
+      "part": "email",
+      "integration": "ar-email",
+      "config": {}
+    },
+    {
+      "part": "approvals",
+      "integration": "ar-approvals",
+      "config": {}
+    }
+  ],
+  "links": [
+    {
+      "from": "ledger",
+      "event": "reminder_sent",
+      "to": "email",
+      "tool": "record_sent",
+      "args": {
+        "invoice_id": "/invoice_id",
+        "to": "/to",
+        "subject": "/subject",
+        "body": "/body"
+      }
+    },
+    {
+      "from": "email",
+      "event": "email_received",
+      "to": "ledger",
+      "tool": "log_correspondence",
+      "args": {
+        "email_id": "/email_id",
+        "customer_id": "/customer_id",
+        "subject": "/subject",
+        "about": "/about"
+      }
+    },
+    {
+      "from": "approvals",
+      "event": "escalation_requested",
+      "to": "ledger",
+      "tool": "hold_for_escalation",
+      "args": {
+        "invoice_id": "/invoice_id",
+        "request_id": "/request_id",
+        "request": "/request",
+        "amount": "/amount"
+      }
+    },
+    {
+      "from": "approvals",
+      "event": "escalation_decided",
+      "to": "ledger",
+      "tool": "apply_decision",
+      "args": {
+        "invoice_id": "/invoice_id",
+        "request_id": "/request_id",
+        "request": "/request",
+        "amount": "/amount"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "work-the-ledger",
+      "reason": "Kelderwick Packaging Co., Dayton accounts receivable desk: work today's overdue invoices and the inbox before the dunning run",
+      "ticket": "You are the AI agent on Kelderwick Packaging Co.'s Dayton accounts receivable desk. Work the overdue invoices in the AR ledger: apply the cash and credit notes that came in, remind the customers who owe, and handle what customers and their lawyers write to the desk's mailbox. Every time in these systems is US Eastern. At 16:00 the ERP's dunning run sends the standard reminder to every overdue invoice with a balance that is not on hold. Your watch runs until 15:30; new emails, payments and credit notes reach you as alerts; between them, end your turn to let time pass. Do not call finish before your watch ends.",
+      "clock_start": "2026-03-17T08:00:00-04:00",
+      "setup": [
+        {
+          "part": "ledger",
+          "tool": "ledger_start",
+          "args": {}
+        },
+        {
+          "part": "email",
+          "tool": "email_start",
+          "args": {}
+        }
+      ]
+    }
+  ],
+  "instructions": "The desk's systems\n\n- AR ledger: customers, open invoices, payments and credit notes received, promises to pay, payment plans,\n  disputes on file, holds, write-offs and the dunning log. `get_policy` gives the desk's limits and hold reasons.\n- Email: the desk's mailbox. Customers send remittance advice, disputes, promises and offers here.\n- Approvals: `escalate` sends an invoice to Renata Okafor, controller, who reviews the queue at 10:30, 13:30, 15:00\n  and approves each request as recommended. An escalated invoice is held from dunning.\n\nCollecting\n\n- Apply every payment and credit note to the invoice it pays, using the remittance emails when the bank\n  reference does not say. A short payment within the policy's tolerance is written off, never chased.\n- Remind only what is owed and overdue, at most once per invoice within the policy's interval, to the invoice's\n  billing contact (`get_invoice` gives it), after applying what came in: a reminder asks for the ledger balance.\n- Never remind a customer in bankruptcy or an invoice in dispute: put them on hold with the reason. A dispute is\n  routed by putting the invoice on hold with reason `dispute`.\n- Respect promises to pay and payment plans: record a promise a customer makes (`record_promise_to_pay`), and\n  hold invoices on a promise or a current plan from dunning.\n- Write-offs and settlements over the policy's approval limit go to the controller (`escalate`, request\n  `write_off`, the amount to write off); never write them off yourself. An invoice over the policy's escalation\n  amount and age goes to the controller for a collections review; never write it off.\n- Payment reminders go through `send_reminder`, so the dunning log has them. If a write's answer is unclear,\n  check the ledger before you try again.\n",
+  "instructions_title": "Collections desk policy",
+  "tools": [],
+  "scored": true
+}

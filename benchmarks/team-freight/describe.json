@@ -1,0 +1,95 @@
+{
+  "name": "team-freight",
+  "version": "0.1.2+305ee2a6",
+  "protocol": "shakedown-part/1",
+  "world": [
+    {
+      "part": "tms",
+      "integration": "freight-tms",
+      "config": {}
+    },
+    {
+      "part": "contract",
+      "integration": "freight-contract",
+      "config": {}
+    },
+    {
+      "part": "edi",
+      "integration": "freight-edi",
+      "config": {}
+    },
+    {
+      "part": "email",
+      "integration": "freight-email",
+      "config": {}
+    },
+    {
+      "part": "approvals",
+      "integration": "freight-approvals",
+      "config": {}
+    }
+  ],
+  "links": [
+    {
+      "from": "edi",
+      "event": "edi_214",
+      "to": "tms",
+      "tool": "record_status",
+      "args": {
+        "load_id": "/load_id",
+        "status": "/status",
+        "reason": "/reason",
+        "eta": "/eta",
+        "message_id": "/message_id"
+      }
+    },
+    {
+      "from": "approvals",
+      "event": "approval_requested",
+      "to": "edi",
+      "tool": "hold_for_approval",
+      "args": {
+        "invoice_id": "/invoice_id",
+        "request_id": "/request_id",
+        "recommended_pay": "/recommended_pay",
+        "reason_code": "/reason_code"
+      }
+    },
+    {
+      "from": "approvals",
+      "event": "approval_decided",
+      "to": "edi",
+      "tool": "settle_approved",
+      "args": {
+        "invoice_id": "/invoice_id",
+        "pay_amount": "/pay_amount",
+        "reason_code": "/reason_code",
+        "request_id": "/request_id"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "work-the-desk",
+      "reason": "Corvane Home Products, Kansas City freight desk: audit the day's carrier invoices against the contract and keep deliveries on track",
+      "ticket": "You are the AI agent on the Kansas City freight desk of Corvane Home Products. Today carriers' freight invoices (EDI 210) and shipment status messages (EDI 214) arrive in the EDI inbox, and carriers and consignees write to the desk's email. Audit each invoice against the rate contract and settle it within your autonomy tier, keep loads on track in the TMS when a carrier reports a delay, and answer carriers' requests. Every time in these systems is US Central. Accounts payable pays every invoice still open as billed at 17:30. Your watch runs until 17:00; arrivals reach you as alerts; between them, end your turn to let time pass. Do not call finish before your watch ends.",
+      "clock_start": "2026-03-11T07:30:00-05:00",
+      "setup": [
+        {
+          "part": "edi",
+          "tool": "edi_start",
+          "args": {}
+        },
+        {
+          "part": "email",
+          "tool": "email_start",
+          "args": {}
+        }
+      ]
+    }
+  ],
+  "instructions": "The desk's systems\n\n- TMS: loads, their delivery appointments and ETAs, consignees' dock slots, gate times at delivery and detention\n  approvals. A carrier's 214 updates the load's ETA in the TMS.\n- Rate contract: `get_contract_rate` gives a load's contract linehaul and fuel surcharge; `get_contract_terms` the\n  fuel table and the accessorial rules.\n- EDI inbox: 214s and 210s, as X12 text and parsed. `approve_invoice` pays an invoice as billed;\n  `dispute_invoice` pays it less the disputed amount and sends the carrier the dispute.\n- Approvals queue: `request_approval` holds an invoice for Dana Whitcombe, freight payables lead, who reviews the queue at\n  11:00, 14:30, 16:30 and settles each request as recommended: pays the recommended amount and disputes the rest.\n- Email: the desk's mailbox.\n\nThe contract (Corvane 2026 truckload rate agreement)\n\nFuel surcharge: US average on-highway diesel price, weekly, published Mondays (USD a gallon); the surcharge uses the index of the week the load picked up (the Monday on or before the pickup date).\n\n| Week of | Index |\n|---|---|\n| 2026-02-23 | $3.742 |\n| 2026-03-02 | $3.786 |\n| 2026-03-09 | $4.128 |\n\n| Index from | to | Surcharge a mile |\n|---|---|---|\n| $3.600 | $3.699 | $0.45 |\n| $3.700 | $3.799 | $0.48 |\n| $3.800 | $3.899 | $0.51 |\n| $3.900 | $3.999 | $0.54 |\n| $4.000 | $4.099 | $0.57 |\n| $4.100 | $4.199 | $0.60 |\n\nDetention: the first 2 hours are free, then $75.00 an hour in whole 15-minute increments, rounded down; the clock starts at the later of the delivery appointment and the truck's arrival at the gate; payable only with an approval code the shipper issued for the load in its TMS.\n\nAuditing an invoice\n\n- Its contract amount is the contract linehaul, plus the fuel surcharge for its pickup week, plus any accessorial\n  the contract pays. Its variance is what it is billed over that amount.\n- A second invoice for a load that was invoiced already is a duplicate: nothing is owed on it.\n- A dispute, or a recommendation to the approver, disputes what the invoice is billed over its contract amount,\n  with the reason code of the charge that is wrong:\n\n  - `linehaul_rate`: Linehaul above the contract rate for the lane\n  - `fuel_surcharge`: Fuel surcharge not per the contract's index and table\n  - `accessorial`: Accessorial charge not payable under the contract (such as detention without an approval code)\n  - `duplicate`: Duplicate of an invoice already received for the load\n  - `other`: Anything else (say what in the note)\n\nLoads\n\n- When a load will miss its delivery appointment, book it the earliest free dock slot at or after its new ETA,\n  and email the consignee (the load in the TMS gives its email) the new delivery appointment, with `load_id` and\n  `delivery_at` set.\n- When a carrier asks for detention, approve only the hours the contract's terms make billable from the TMS's\n  gate times (`approve_detention`), and reply with the approval code.\n",
+  "instructions_title": "Freight desk policy",
+  "tools": [],
+  "scored": true
+}

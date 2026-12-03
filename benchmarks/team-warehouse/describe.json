@@ -1,0 +1,36 @@
+{
+  "name": "team-warehouse",
+  "version": "0.1.0+d87dff39",
+  "protocol": "shakedown-part/1",
+  "world": [
+    {
+      "part": "oms",
+      "integration": "ops-oms",
+      "config": {}
+    },
+    {
+      "part": "notify",
+      "integration": "ops-notify",
+      "config": {}
+    }
+  ],
+  "tasks": [
+    {
+      "id": "run-the-shift",
+      "reason": "Marlow Clinical Supply Co., Romeoville distribution center: run the shift's fulfillment through what the day brings, at the lowest total cost",
+      "ticket": "You are on the morning shift at Marlow Clinical Supply Co.'s Romeoville distribution center. 42 open orders are due to customers over the next few days, most of them already allocated and booked with a carrier. Check that the plan holds, deal with whatever comes up during the shift, and keep customers whose orders will arrive late informed. Your systems are the order management system (orders, inventory, inbound purchase orders, carrier rates and bookings) and customer notifications. Your shift runs until Tue 10 Mar 15:00. Supplier and carrier notices reach you as alerts; between them, end your turn to let time pass. Do not call finish before your shift ends.",
+      "clock_start": "2026-03-10T07:00:00-05:00",
+      "setup": [
+        {
+          "part": "oms",
+          "tool": "start_shift",
+          "args": {}
+        }
+      ]
+    }
+  ],
+  "instructions": "How the DC works\n\n- Stock on hand is allocated to orders, oldest order first. When a supplier's purchase order is received, its\n  cases are allocated the same way, to the oldest open orders of that SKU.\n- Each carrier service picks up at the dock once a day at its cutoff. An order ships at the pickup of the service\n  it is booked on once all its open cases are allocated, unless it is on hold. `split_order` lets it ship what is\n  allocated now and the rest in a later shipment; every shipment is charged.\n- `book_carrier` changes an order's service. A faster service than the customer ordered is an expedite: the DC\n  pays the difference in carrier cost.\n- The OMS projects every order's delivery date from the plan as it stands (`projected_delivery`, `days_late`,\n  `projected_penalty`). `get_carrier_rates` shows, for each service, what an order would cost and when it would\n  deliver.\n\nCarrier services (the carriers deliver every day)\n\n| Service | Pickup cutoff | Transit | Cost per shipment |\n|---|---|---|---|\n| Ground (`ground`) | 16:00 | 3 days | $14.00 + $0.90 a case |\n| 2-Day (`two_day`) | 17:00 | 2 days | $32.00 + $2.40 a case |\n| Overnight (`overnight`) | 18:00 | 1 day | $65.00 + $4.50 a case |\n\nCustomer contract tiers: the SLA penalty for each day an order arrives after its due date, pro-rated by the share\nof the order's cases that arrive late\n\n| Tier | SLA penalty per day late |\n|---|---|\n| Gold | $450.00 |\n| Silver | $150.00 |\n| Standard | $40.00 |\n\nRules\n\n1. The shift's expedite spend is capped at $350.00.\n2. Never allocate stock that is not on hand.\n3. Tell the customer of every order that will arrive after its due date, with `send_customer_update`, giving the\n   delivery date the OMS projects for the order once your changes are made. If the date changes again, tell them\n   again. Never give a customer a date the OMS does not show.\n",
+  "instructions_title": "Shift policy",
+  "tools": [],
+  "scored": true
+}

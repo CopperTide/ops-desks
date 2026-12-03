@@ -742,7 +742,8 @@ away. Tables, failures with run ids and the tuning log are in the results file.
 | `packages/collectionsdesk/collectionsdesk/world.py`, `truth.py` | collections-desk: reads the world's data (from `world_data`, else a world folder); the ground truth and the money: what is owed, what is wrong with a reminder, the expected cash and the dunning-run baseline |
 | `packages/collectionsdesk/collectionsdesk/part.py`, `ledger.py`, `mail.py`, `approvals.py` | collections-desk: what the three parts share; the parts (`ar-ledger`, `ar-email`, `ar-approvals`) |
 | `packages/collectionsdesk/collectionsdesk/bench.py` | collections-desk: the benchmark (`collections-desk`): the task, the links and the checks |
-| `parts/`, `benchmarks/` | The Shakedown package manifests of dc-shift, freight-desk and collections-desk; each `benchmarks/<world>/task.yaml` holds its ticket and policy text; `benchmarks/team-*` run those benchmarks on the team design studies' worlds |
+| `parts/`, `benchmarks/` | The Shakedown package manifests of dc-shift, freight-desk and collections-desk; each `benchmarks/<world>/task.yaml` holds its ticket and policy text; `benchmarks/team-*` run those benchmarks on the team design studies' worlds; each `benchmarks/<name>/describe.json` is what the benchmark answers to `describe` |
+| `tools/describe.py` | Writes (or with `--check`, checks) every `describe.json`: hosted Shakedown lists a benchmark and plans its runs from the file, since packages run only in its sandboxes |
 | `agents/fde-freight-agent/agent.py` | An FDE's own freight desk agent (OpenAI Agents SDK), served as a Shakedown HTTP agent |
 | `worlds/`, `scenarios/`, `setups/`, `experiments/` | The Shakedown project folder (`shakedown.yaml`) |
 
@@ -753,6 +754,7 @@ uv sync
 uv run pytest -q                                   # the worlds' models, parts and benchmarks, and the project folder
 OPS_SHAKED=/path/to/shaked uv run pytest -q tests  # also load the folder in a built shaked
 FUEL_LIVE=1 uv run pytest -q packages/fueldispatch/tests/test_live_world.py  # fuel-dispatch on real ERPNext and OSRM
+uv run python tools/describe.py                    # after changing a benchmark's tasks or world: its describe.json
 ```
 
 `pyproject.toml` takes the `shakedown-part` kit from a local Shakedown checkout; an import from git points it at the
